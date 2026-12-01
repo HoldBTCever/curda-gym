@@ -778,7 +778,7 @@ const UI = {
   rulesT: ['Regras do plano', 'Reglas del plan', 'Plan rules'],
   lang: ['Idioma', 'Idioma', 'Language'],
   hrT: ['Batimentos do relógio', 'Pulsaciones del reloj', 'Heart rate from your watch'],
-  hrHelp: ['Tire um print do resumo do treino no app do relógio (Fitness, Garmin, Polar…) e envie. O app lê FC média, FC máxima, calorias e duração.', 'Sacá una captura del resumen del entrenamiento en la app del reloj (Fitness, Garmin, Polar…) y enviala. La app lee FC media, FC máxima, calorías y duración.', 'Take a screenshot of the workout summary in your watch app (Fitness, Garmin, Polar…) and upload it. The app reads average and max HR, calories and duration.'],
+  hrHelp: ['Tire um print do resumo do treino no app do relógio (Fitness, Saúde, Garmin…) e envie: o app tenta ler FC média, FC máxima, calorias e duração. Confira os números; se faltar algum, digite.', 'Sacá una captura del resumen del entrenamiento en la app del reloj (Fitness, Salud, Garmin…) y enviala: la app intenta leer FC media, FC máxima, calorías y duración. Revisá los números; si falta alguno, escribilo.', 'Take a screenshot of the workout summary in your watch app (Fitness, Health, Garmin…) and upload it: the app tries to read avg HR, max HR, calories and duration. Check the numbers and type any that are missing.'],
   hrUp: ['📷 Enviar print do resumo', '📷 Enviar captura del resumen', '📷 Upload summary screenshot'],
   hrReading: ['Lendo o print…', 'Leyendo la captura…', 'Reading the screenshot…'],
   hrOk: ['Pronto. Confira os números abaixo e corrija se precisar.', 'Listo. Revisá los números y corregí si hace falta.', 'Done. Check the numbers below and fix them if needed.'],
@@ -1706,7 +1706,7 @@ function hrHTML(D) {
   const hr = D.hr || {};
   const f = (k, lab, unit) => `<label class="hrf"><span>${lab}</span><span class="fld"><input type="text" inputmode="numeric" data-hr="${k}" value="${esc(hr[k] ?? '')}" placeholder="–"><span>${unit}</span></span></label>`;
   return `<h4>${U('hrT')}</h4><p class="mini" style="margin:0 0 8px">${U('hrHelp')}</p>
-    ${window.__noAI ? '' : `<label class="btn upl">${U('hrUp')}<input type="file" accept="image/*" data-hrfile hidden></label>`}
+    <label class="btn upl">${U('hrUp')}<input type="file" accept="image/*" data-hrfile hidden></label>
     <p class="mini" id="hrst"></p>
     ${D.hrImg ? `<img class="hrimg" src="/_blob/${esc(D.hrImg)}" alt="${U('hrT')}">` : ''}
     <div class="hrg">${f('avg', U('hrAvg'), 'bpm')}${f('max', U('hrMax'), 'bpm')}${f('kcal', 'kcal', 'kcal')}</div>`;
@@ -1719,6 +1719,27 @@ async function shrink(file, mx = 1400) {
     return await new Promise(r => cv.toBlob(b => r(b || file), 'image/jpeg', .85));
   } catch (e) { return file; }
 }
+/* leitura do print no próprio celular (sem Claude): Tesseract.js, carregado só quando usado */
+function parseHR(text) {
+  const t = ' ' + String(text || '').toLowerCase().replace(/[|]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const ok = v => v >= 40 && v <= 230 ? v : null, o = {};
+  let m = t.match(/de (\d{2,3}) (?:a|até|ate|to|-) (\d{2,3}) (?:latidos|bpm|batimentos|beats|lpm)/);
+  if (m) o.max = ok(+m[2]);
+  m = t.match(/(?:m[eé]dia|promedio|average|avg|prom\.?)[^\d]{0,40}?(\d{2,3})(?!\d)/); if (m) o.avg = ok(+m[1]);
+  if (!o.max) { m = t.match(/m[aá]x(?:imo|ima|imum|\.)?[^\d]{0,40}?(\d{2,3})(?!\d)/); if (m) o.max = ok(+m[1]); }
+  m = t.match(/(\d{2,4}) ?k?cal/) || t.match(/calor[ií]as?[^\d]{0,40}?(\d{2,4})/); if (m) { const v = +m[1]; if (v >= 20 && v <= 3000) o.kcal = v; }
+  m = t.match(/(?<!\d)(\d{1,2}):(\d{2}):(\d{2})(?!\d)/); if (m) o.minutes = +m[1] * 60 + +m[2] + (+m[3] >= 30 ? 1 : 0);
+  for (const k in o) if (o[k] == null) delete o[k];
+  return Object.keys(o).length ? o : null;
+}
+const loadJS = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+async function ocrHR(file) {
+  if (!window.Tesseract) await loadJS('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  const bmp = await createImageBitmap(file), sc = Math.min(1, 1600 / bmp.width), cv = document.createElement('canvas');
+  cv.width = Math.round(bmp.width * sc); cv.height = Math.round(bmp.height * sc); const g = cv.getContext('2d'); g.drawImage(bmp, 0, 0, cv.width, cv.height);
+  const w = await Tesseract.createWorker('eng', 1, { langPath: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0' });
+  try { const { data } = await w.recognize(cv); return parseHR(data.text); } finally { w.terminate(); }
+}
 async function readHR(file) {
   const dk = dateOf(selW, selDow), D = day(dk), st = $('#hrst');
   const say = t => { const e = $('#hrst'); if (e) e.textContent = t; };
@@ -1726,7 +1747,8 @@ async function readHR(file) {
   const blob = await shrink(file);
   try { const assets = await window.claude.use('assets'); if (assets) { const a = await assets.upload(blob); D.hrImg = a.id; persist(dk); } } catch (e) {}
   let got = null;
-  try {
+  if (window.__noAI) { try { got = await ocrHR(file); } catch (e) { console.warn(e); got = null; } }
+  else try {
     const sample = await window.claude.use('sample');
     if (sample && (await sample.limits()).images) {
       got = await sample.json('This is a screenshot of a workout summary from a heart-rate app (Apple Watch Fitness/Workout, Garmin, Polar, Samsung, Strava or similar), possibly in Portuguese, Spanish or English. Read it and answer ONLY with JSON: {"avg": average heart rate in bpm or null, "max": maximum heart rate in bpm or null, "kcal": active calories or total calories (prefer active) or null, "minutes": total workout duration in whole minutes or null}. Use numbers only. If a value is not visible, use null. Do not guess.', { images: [blob] });
