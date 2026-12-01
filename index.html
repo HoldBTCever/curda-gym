@@ -270,6 +270,11 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .cmc svg{width:100%;height:auto}.cmf label{display:grid;gap:4px;font-size:13px;font-weight:600}.cmf input,.cmf select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;font-size:16px;color:var(--ink)}
 .cmv h3{display:flex;justify-content:space-between;align-items:baseline}.cmv h3 a{color:var(--gold-d,#8a6d00)}
 .inv input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;font-size:14px;color:var(--ink);margin:6px 0 8px}
+.kseg,.invr{grid-template-columns:repeat(3,1fr);margin-bottom:8px}.kseg button,.invr button{font-size:13px;padding:0 4px}
+.kb{border-left:5px solid var(--ok)}.kb.limitado{border-left-color:#d4a017;background:light-dark(#fdf6dc,#33290f)}.kb.lesionado{border-left-color:var(--warn);background:var(--warnbg)}.kb p{margin:2px 0}
+.kdot{font-style:normal;font-size:11px;margin-left:6px}.src{color:var(--mut);font-style:italic}
+.kal ul{margin:4px 0;padding-left:18px}.kalp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:8px 0;font:inherit;color:inherit}.kalp span{font-size:13px;color:var(--mut)}
+.eqp .cmbar{display:block;margin-top:4px;max-width:160px}
 .man textarea{min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font:inherit;font-size:14px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -1019,11 +1024,32 @@ Object.assign(UI, {
 
 Object.assign(UI, {
   invT: ['Convidar para a comissão técnica', 'Invitar al cuerpo técnico', 'Invite coaching staff'],
-  invTx: ['Gere um link e mande para a pessoa. Quem abrir o link e criar a conta (ou entrar) fica como treinador e vê os dados de todos. Cada link vale para uma pessoa e por 7 dias.', 'Generá un link y mandáselo a la persona. Quien abra el link y cree su cuenta (o entre) queda como entrenador y ve los datos de todos. Cada link sirve para una persona y por 7 días.', 'Create a link and send it. Whoever opens it and signs up (or signs in) becomes a coach and sees everyone\'s data. Each link works for one person, for 7 days.'],
+  invTx: ['Escolha a função, gere o link e mande para a pessoa. Quem abrir o link e criar a conta (ou entrar) entra na comissão técnica com essa função. Cada link vale para uma pessoa e por 7 dias.', 'Elegí la función, generá el link y mandáselo a la persona. Quien abra el link y cree su cuenta (o entre) entra al cuerpo técnico con esa función. Cada link sirve para una persona y por 7 días.', 'Pick the role, create the link and send it. Whoever opens it and signs up (or signs in) joins the staff with that role. Each link works for one person, for 7 days.'],
   invNew: ['Gerar link de convite', 'Generar link de invitación', 'Create invite link'],
   invCopy: ['Copiar link', 'Copiar link', 'Copy link'], invShare: ['Compartilhar', 'Compartir', 'Share'], invCopied: ['Link copiado.', 'Link copiado.', 'Link copied.'],
   invShareTx: ['Convite para a comissão técnica do CURDA Gym', 'Invitación al cuerpo técnico de CURDA Gym', 'Invitation to the CURDA Gym coaching staff'],
   invFail: ['Não deu certo. Tente de novo.', 'No funcionó. Probá de nuevo.', 'Something went wrong. Try again.'],
+});
+
+Object.assign(UI, {
+  stFail: ['Não salvou. Confira a internet e tente de novo.', 'No se guardó. Revisá la conexión y probá de nuevo.', 'Not saved. Check the connection and try again.'],
+  nutriTx: ['Você entra como nutricionista. Na aba Plantel aparece cada jogador com peso, gordura, músculo e o progresso das metas. Abra um jogador para lançar a avaliação, definir metas e subir o plano alimentar ou o informe. O jogador vê tudo marcado com o seu nome.', 'Entrás como nutricionista. En Plantel ves a cada jugador con peso, grasa, músculo y el avance de las metas. Abrí un jugador para cargar la evaluación, poner metas y subir el plan alimentario o el informe. El jugador lo ve marcado con tu nombre.', 'You are in as the nutritionist. The squad list shows each player\'s weight, fat, muscle and goal progress. Open a player to add an assessment, set goals and upload the meal plan or report. The player sees it marked with your name.'],
+  kineTx: ['Você entra como kinesiologia. Em Plantel aparecem primeiro os alertas (dor muscular alta no bem-estar, notas com dor ou incômodo, ACWR no vermelho). Abra um jogador para registrar lesão ou incômodo, o estado (Disponível, Limitado, Lesionado) e as restrições. O jogador vê o aviso no treino do dia e o treinador vê a bolinha de cor no Equipo.', 'Entrás como kinesiología. En Plantel ves primero las alertas (mucho dolor muscular en el bienestar, notas con dolor o molestia, ACWR en rojo). Abrí un jugador para registrar lesión o molestia, el estado (Disponible, Limitado, Lesionado) y las restricciones. El jugador ve el aviso en el entreno del día y el entrenador ve el puntito de color en Equipo.', 'You are in as physio. The squad list shows alerts first (high soreness in wellness, notes mentioning pain, red ACWR). Open a player to record an injury or discomfort, the status (Available, Limited, Injured) and restrictions. The player sees the warning on the day\'s training and the coach sees a coloured dot in Team.'],
+  stPos: ['Como aparece seu nome para os jogadores', 'Cómo aparece tu nombre para los jugadores', 'How players see your name'], stPosPh: ['ex.: Lic. Daiana González', 'ej.: Lic. Daiana González', 'e.g. Dr. Jane Smith'],
+  stBy: ['carregado por', 'cargado por', 'added by'],
+  stNut: ['Plantel · Nutrição', 'Plantel · Nutrición', 'Squad · Nutrition'], stKine: ['Plantel · Kinesiologia', 'Plantel · Kinesiología', 'Squad · Physio'],
+  stNutTx: ['Última avaliação de cada jogador e o progresso médio das metas. Toque num jogador para lançar dados.', 'Última evaluación de cada jugador y el avance promedio de las metas. Tocá un jugador para cargar datos.', 'Each player\'s latest assessment and average goal progress. Tap a player to add data.'],
+  stKineTx: ['Alertas dos últimos dias e o estado de cada jogador. Toque num jogador para registrar.', 'Alertas de los últimos días y el estado de cada jugador. Tocá un jugador para registrar.', 'Recent alerts and each player\'s status. Tap a player to record.'],
+  stNoNut: ['Ainda sem plano alimentar nem informe.', 'Todavía sin plan alimentario ni informe.', 'No meal plan or report yet.'], stNutUp: ['Subir plano alimentar ou informe', 'Subir plan alimentario o informe', 'Upload meal plan or report'],
+  stNoEval: ['sem avaliação', 'sin evaluación', 'no assessment'], stNoPlan: ['sem plano', 'sin plan', 'no plan'],
+  kT: ['Kinesiologia', 'Kinesiología', 'Physio'],
+  kSt: { disponible: ['Disponível', 'Disponible', 'Available'], limitado: ['Limitado', 'Limitado', 'Limited'], lesionado: ['Lesionado', 'Lesionado', 'Injured'] },
+  kArea: ['Onde', 'Dónde', 'Where'], kAreaPh: ['ex.: isquiotibial direito', 'ej.: isquiotibial derecho', 'e.g. right hamstring'],
+  kSince: ['desde', 'desde', 'since'], kRestr: ['Restrição', 'Restricción', 'Restriction'], kRestrPh: ['ex.: sem saltos por 2 semanas', 'ej.: sin saltos por 2 semanas', 'e.g. no jumping for 2 weeks'],
+  kNotes: ['Observações', 'Observaciones', 'Notes'], kAl: ['Alertas', 'Alertas', 'Alerts'], kNoAl: ['Sem alertas nos últimos dias.', 'Sin alertas en los últimos días.', 'No alerts in recent days.'], kSaved: ['Salvo. O jogador já vê.', 'Guardado. El jugador ya lo ve.', 'Saved. The player can see it.'],
+  invAs: ['Link para', 'Link para', 'Link for'], invR_coach: ['Treinador', 'Entrenador', 'Coach'], invR_nutri: ['Nutricionista', 'Nutricionista', 'Nutritionist'], invR_kine: ['Kinesiologia', 'Kinesiología', 'Physio'],
+  kHist: ['Histórico de lesões', 'Historial de lesiones', 'Injury history'],
+  invAgain: ['Gerar outro link', 'Generar otro link', 'Create another link'],
 });
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
@@ -1285,13 +1311,14 @@ const day = k => S.d[k] || (S.d[k] = { t: {}, n: {} });
 let db = null, uid = null, cloud = 'local', isOwn = S.own !== false, booted = false, ROSTER = [];
 const timers = {}, chains = {};
 const FABIO = { name: 'Fábio', pos: 'Hooker', role: 'player', plan: 'curda', maxes: { agach: { kg: 210, r: 1 }, supino: { kg: 120, r: 1 }, clean: { kg: 96, r: 1 }, frontal: { kg: 80, r: 5 }, snatch: { kg: 55, r: 5 }, terra: { kg: 150, r: 5 } } };
-function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(S, (k, v) => k === 'nutri' ? undefined : v)); } catch (e) {} }
+function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(S, (k, v) => k === 'nutri' || k === 'kine' ? undefined : v)); } catch (e) {} }
 function sesMeta(k) {
   if (P.empty) return null; const ses = sesAt(k); if (!ses) return null;
   const nm = {}; for (const id in (S.d[k] || {}).t || {}) { const f = findItem(id); if (f) nm[id] = f.it.n; }
   return { t: ses.t, w: weekOf(k), nm };
 }
 function persist(k) {
+  if (SUBJ && (k === 'comp' || k === 'nutri')) return saveFor(SUBJ, k, k === 'comp' ? S.comp : S.nutri);
   if (/^\d{4}-/.test(k) && P && P.flex && S.d[k] && S.d[k].fx == null && hasAct(S.d[k])) { const pk = flexPick(k); if (pk != null) S.d[k].fx = pk; }
   if (/^\d{4}-/.test(k) && S.d[k] && S.d[k].t && Object.keys(S.d[k].t).length) { const m = sesMeta(k); if (m) S.d[k].ses = m; }
   saveLocal();
@@ -1310,6 +1337,13 @@ function persist(k) {
     chains[k] = (chains[k] || Promise.resolve()).then(() => ref.set(JSON.parse(JSON.stringify(body)))).then(() => setCloud('nuvem')).catch(e => { setCloud(e && e.code === 'quota_exceeded' ? 'cheio' : 'local'); });
   }, k === 'prof' || k === 'plan' ? 50 : 900);
 }
+let SUBJ = null;
+const staffName = () => ((S.prof && (S.prof.pos || S.prof.name)) || '').trim();
+function saveFor(p, k, body) {
+  if (!body || !db) return; body.u = Date.now(); const snap = JSON.parse(JSON.stringify(body)), key = 's:' + p.id + ':' + k;
+  chains[key] = (chains[key] || Promise.resolve()).then(() => db.collection('team/all/' + p.id).doc(k).set(snap)).then(() => setCloud('nuvem')).catch(() => { setCloud('local'); toast(U('stFail')); });
+}
+function withSubj(p, fn) { const c0 = S.comp, n0 = S.nutri; S.comp = p.comp; S.nutri = p.nutri; SUBJ = p; try { return fn(); } finally { p.comp = S.comp; p.nutri = S.nutri; S.comp = c0; S.nutri = n0; SUBJ = null; } }
 function setCloud(c) { cloud = c; const el = $('#sync'); if (el) el.textContent = c === 'nuvem' ? U('saved') : c === 'cheio' ? '!' : U('savedLocal'); }
 const withTime = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r('t'), 10000))]);
 (async () => {
@@ -1332,6 +1366,7 @@ const withTime = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(
       const v = doc.data(); if (!v) return;
       if (doc.id === 'cfg') { if ((v.u || 0) > (S.cfg.u || 0)) S.cfg = JSON.parse(JSON.stringify(v)); }
       else if (doc.id === 'nutri') { S.nutri = v; }
+      else if (doc.id === 'kine') { S.kine = v; }
       else if (doc.id === 'comp') { if ((v.u || 0) > ((S.comp || {}).u || 0)) S.comp = JSON.parse(JSON.stringify(v)); }
       else if (doc.id === 'plan') { if ((v.u || 0) > ((S.plan || {}).u || 0)) S.plan = v.none ? null : JSON.parse(JSON.stringify(v)); }
       else if (doc.id.startsWith('d-')) { const k = doc.id.slice(2); if (!S.d[k] || (v.u || 0) > (S.d[k].u || 0)) S.d[k] = JSON.parse(JSON.stringify(v)); }
@@ -1375,8 +1410,10 @@ const TABICON = {
   nutricao: '<path d="M7 2v8a3 3 0 0 0 6 0V2M10 2v20M18 2c-2 2-3 5-3 8h3v12"/>',
   equipe: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-6 6.5-6s6 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2c3 0 5 2 5.5 5.3"/>' };
 const canCoach = () => window.__role === undefined || !!window.__role;
+const SPEC = () => window.__role === 'nutri' || window.__role === 'kine' ? window.__role : null;
+const canInvite = () => window.__role === 'admin' || window.__role === 'coach';
 const role = () => !S.prof ? null : S.prof.role === 'coach' && canCoach() ? 'coach' : 'player';
-function myTabs() { if (!booted) return []; const r = role(); if (!r) return []; if (r === 'coach') return ['equipe', 'cronometro']; return isOwn ? ['treino', 'cronometro', 'nutricao', 'equipe'] : ['treino', 'cronometro', 'nutricao']; }
+function myTabs() { if (!booted) return []; const r = role(); if (!r) return []; if (r === 'coach') return SPEC() ? ['equipe'] : ['equipe', 'cronometro']; return isOwn ? ['treino', 'cronometro', 'nutricao', 'equipe'] : ['treino', 'cronometro', 'nutricao']; }
 function route() {
   const h = (location.hash || '').slice(1), tabs = myTabs();
   let v = !booted ? 'carregando' : !role() ? 'perfil' : (VIEWS.includes(h) && h !== 'carregando' && (tabs.includes(h) || h === 'perfil')) ? h : tabs[0];
@@ -1509,7 +1546,7 @@ function renderTreino() {
   if (P.empty) { $('#v-treino').innerHTML = emptyPlanHTML(); return; }
   const dk = dateOf(selW, selDow), ses = sesW(selW, selDow), D = day(dk), w = selW;
   const wk = P.weeks[w - 1];
-  let h = `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
+  let h = kineBanner() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
     <div class="chips dy">${[1, 2, 3, 4, 5, 6, 0].map(d => { const k = dateOf(w, d); const dd = S.d[k]; return `<button data-d="${d}" aria-pressed="${d === selDow}" class="${k === TODAY ? 'today' : ''}${dd && dd.done ? ' fin' : ''}">${UI.dshort[LIX()][d]}<small>${br(k)}</small></button>`; }).join('')}</div>`;
   if (realWeek > nW() && w === nW()) h += `<p class="note">${P.builtin ? U('noWeeks') : U('noWeeks2')}</p>`;
   const fl = P.flex && P.flex[w];
@@ -2120,13 +2157,13 @@ function cmGoalHTML(g, ev, i, edit) {
   let pct = 0, txt;
   if (g.dir === 0) { const ok = cur != null && Math.abs(cur - g.base) <= (g.amt || 1); pct = ok ? 100 : 0; txt = `${U('cmKeep')} ${cmName(g.k).toLowerCase()} ${fk(g.base)} ± ${fk(g.amt || 1)} ${u} · ${cur != null ? (ok ? '✓ ' : '') + U('cmNow') + ' ' + fk(cur) + ' ' + u : ''}`; }
   else { const done = cur == null ? 0 : g.dir * (cur - g.base); pct = Math.max(0, Math.min(100, Math.round(done / g.amt * 100))); txt = `${g.dir < 0 ? U('cmDown') : U('cmUp')} ${fk(g.amt)} ${u} ${U('cmOf')} ${cmName(g.k).toLowerCase()} · ${U('cmSoFar')} ${done >= 0 ? '' : '−'}${fk(Math.abs(Math.round(done * 10) / 10))} ${u} (${pct}%)`; }
-  return `<li class="cmg"><div><span>${esc(txt)}${g.by ? ` <small>· ${U('cmBy')} ${br(g.by)}</small>` : ''}</span>${edit ? `<button data-cmgrm="${i}" aria-label="${U('remove')}">×</button>` : ''}</div><div class="cmbar"><span style="width:${pct}%"></span></div></li>`;
+  return `<li class="cmg"><div><span>${esc(txt)}${g.by ? ` <small>· ${U('cmBy')} ${br(g.by)}</small>` : ''}${g.src ? ` <small class="src">· ${U('stBy')} ${esc(g.src)}</small>` : ''}</span>${edit ? `<button data-cmgrm="${i}" aria-label="${U('remove')}">×</button>` : ''}</div><div class="cmbar"><span style="width:${pct}%"></span></div></li>`;
 }
 function compViewHTML(c, edit) {
   const ev = cmEvals(c), last = ev[ev.length - 1], prev = ev[ev.length - 2], goals = (c && c.goals) || [];
   if (!ev.length && !goals.length) return '';
   let h = '';
-  if (last) h += `<p class="mini">${U('cmLast')} ${br(last.d)}${prev ? ' · ' + U('cmVs') + ' ' + br(prev.d) : ''}</p><div class="kpis cmk">${CMK.filter(k => cmVal(last, k) != null).map(k => { const v = cmVal(last, k), p = cmVal(prev, k), d = p != null ? Math.round((v - p) * 10) / 10 : null; return `<div><b>${fk(v)}<small> ${CMU[k]}</small></b><small>${cmName(k)}${d ? ` <i class="${(k === 'musculo' ? d > 0 : d < 0) ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${fk(Math.abs(d))}</i>` : ''}</small></div>`; }).join('')}</div>`;
+  if (last) h += `<p class="mini">${U('cmLast')} ${br(last.d)}${prev ? ' · ' + U('cmVs') + ' ' + br(prev.d) : ''}${last.src ? ` · <span class="src">${U('stBy')} ${esc(last.src)}</span>` : ''}</p><div class="kpis cmk">${CMK.filter(k => cmVal(last, k) != null).map(k => { const v = cmVal(last, k), p = cmVal(prev, k), d = p != null ? Math.round((v - p) * 10) / 10 : null; return `<div><b>${fk(v)}<small> ${CMU[k]}</small></b><small>${cmName(k)}${d ? ` <i class="${(k === 'musculo' ? d > 0 : d < 0) ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${fk(Math.abs(d))}</i>` : ''}</small></div>`; }).join('')}</div>`;
   if (goals.length) h += `<h4>${U('cmGoals')}</h4><ul class="cmgl">${goals.map((g, i) => cmGoalHTML(g, ev, i, edit)).join('')}</ul>`;
   if (ev.length > 1) h += ['grasa', 'musculo', 'peso'].map(k => cmSpark(ev, k)).join('');
   return h;
@@ -2162,26 +2199,27 @@ const CM_PROMPT = () => `Leé el informe de antropometría / nutrición que adju
 Usá null en lo que no esté en el informe. Usá números con punto decimal. Los objetivos sacalos solo de lo que el informe diga (por ejemplo "bajar 2 kg de masa adiposa").`;
 function cmClick(t) {
   const c = S.comp = S.comp || { evals: [], goals: [] }; c.evals = c.evals || []; c.goals = c.goals || [];
-  const done = () => { persist('comp'); renderPerfil(); renderNutri(); };
-  if (t.dataset.cmnew != null) { CM = { form: 'eval', pre: null, ai: null, msg: '' }; renderPerfil(); return true; }
-  if (t.dataset.cmgoal != null) { CM = { form: 'goal', pre: null, ai: null, msg: '' }; renderPerfil(); return true; }
-  if (t.dataset.cmai != null) { CM = { form: null, pre: null, ai: 1, msg: '' }; renderPerfil(); return true; }
-  if (t.dataset.cmcancel != null) { CM = { form: null, pre: null, ai: null, msg: '' }; renderPerfil(); return true; }
+  const cmR = () => SUBJ ? setTimeout(renderEquipe) : renderPerfil();
+  const done = () => { persist('comp'); cmR(); if (!SUBJ) renderNutri(); };
+  if (t.dataset.cmnew != null) { CM = { form: 'eval', pre: null, ai: null, msg: '' }; cmR(); return true; }
+  if (t.dataset.cmgoal != null) { CM = { form: 'goal', pre: null, ai: null, msg: '' }; cmR(); return true; }
+  if (t.dataset.cmai != null) { CM = { form: null, pre: null, ai: 1, msg: '' }; cmR(); return true; }
+  if (t.dataset.cmcancel != null) { CM = { form: null, pre: null, ai: null, msg: '' }; cmR(); return true; }
   if (t.dataset.cmaicopy != null) { const txt = CM_PROMPT(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { t.textContent = '✓ ' + U('manCopied'); }).catch(() => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); t.textContent = '✓ ' + U('manCopied'); } catch (e) {} ta.remove(); }); return true; }
-  if (t.dataset.cmaiuse != null) { const raw = ($('[data-cmpaste]') || {}).value || ''; try { const j = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)); const pre = { d: /^\d{4}-\d\d-\d\d$/.test(j.d || '') ? j.d : TODAY, goals: [] }; for (const k of CMK) pre[k] = cmNum(j[k]); for (const g of j.goals || []) if (CMK.includes(g.k) && [-1, 0, 1].includes(+g.dir)) pre.goals.push({ k: g.k, dir: +g.dir, amt: cmNum(g.amt) || (+g.dir ? null : 1) }); pre.goals = pre.goals.filter(g => g.amt); if (!CMK.some(k => pre[k] != null)) throw 0; CM = { form: 'eval', pre, ai: null, msg: '' }; } catch (e) { CM.msg = U('manBad'); } renderPerfil(); return true; }
+  if (t.dataset.cmaiuse != null) { const raw = ($('[data-cmpaste]') || {}).value || ''; try { const j = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)); const pre = { d: /^\d{4}-\d\d-\d\d$/.test(j.d || '') ? j.d : TODAY, goals: [] }; for (const k of CMK) pre[k] = cmNum(j[k]); for (const g of j.goals || []) if (CMK.includes(g.k) && [-1, 0, 1].includes(+g.dir)) pre.goals.push({ k: g.k, dir: +g.dir, amt: cmNum(g.amt) || (+g.dir ? null : 1) }); pre.goals = pre.goals.filter(g => g.amt); if (!CMK.some(k => pre[k] != null)) throw 0; CM = { form: 'eval', pre, ai: null, msg: '' }; } catch (e) { CM.msg = U('manBad'); } cmR(); return true; }
   if (t.dataset.cmsave != null) {
     const e = { d: ($('[data-cm=d]') || {}).value || TODAY }; for (const k of CMK) { const v = cmNum(($(`[data-cm=${k}]`) || {}).value); if (v != null) e[k] = v; }
-    if (!CMK.some(k => e[k] != null)) { CM.msg = U('cmEmpty'); renderPerfil(); return true; }
-    c.evals = c.evals.filter(x => x.d !== e.d); c.evals.push(e);
-    for (const g of (CM.pre && CM.pre.goals) || []) { const b = cmVal(e, g.k); if (b != null) c.goals.push({ ...g, base: b }); }
+    if (!CMK.some(k => e[k] != null)) { CM.msg = U('cmEmpty'); cmR(); return true; }
+    if (SUBJ && staffName()) e.src = staffName(); c.evals = c.evals.filter(x => x.d !== e.d); c.evals.push(e);
+    for (const g of (CM.pre && CM.pre.goals) || []) { const b = cmVal(e, g.k); if (b != null) c.goals.push({ ...g, base: b, ...(e.src ? { src: e.src } : {}) }); }
     CM = { form: null, pre: null, ai: null, msg: '' }; done(); return true;
   }
   if (t.dataset.cmgsave != null) {
     const g = { dir: +($('[data-cmg=dir]') || {}).value, k: ($('[data-cmg=k]') || {}).value, amt: cmNum(($('[data-cmg=amt]') || {}).value), by: ($('[data-cmg=by]') || {}).value || null };
     const ev = cmEvals(c); const b = cmVal(ev[ev.length - 1], g.k);
-    if (b == null) { CM.msg = U('cmNeedEval'); renderPerfil(); return true; }
-    if (!g.amt) { if (g.dir === 0) g.amt = 1; else { CM.msg = U('cmNeedAmt'); renderPerfil(); return true; } }
-    g.base = b; c.goals.push(g); CM = { form: null, pre: null, ai: null, msg: '' }; done(); return true;
+    if (b == null) { CM.msg = U('cmNeedEval'); cmR(); return true; }
+    if (!g.amt) { if (g.dir === 0) g.amt = 1; else { CM.msg = U('cmNeedAmt'); cmR(); return true; } }
+    g.base = b; if (SUBJ && staffName()) g.src = staffName(); c.goals.push(g); CM = { form: null, pre: null, ai: null, msg: '' }; done(); return true;
   }
   if (t.dataset.cmgrm) { c.goals.splice(+t.dataset.cmgrm, 1); done(); return true; }
   if (t.dataset.cmerm) { c.evals = c.evals.filter(x => x.d !== t.dataset.cmerm); done(); return true; }
@@ -2189,7 +2227,7 @@ function cmClick(t) {
 }
 
 function nutriFilesHTML(files, who, rm) {
-  return `<ul class="fl nf">${files.map((f, i) => `<li><span>${/^image\//.test(f.type) ? '🖼️' : '📄'} ${esc(f.name)}</span><button data-nf="${who}:${i}">${U('nutOpen')}</button>${rm ? `<button data-nutrm="${i}" aria-label="${U('remove')}">×</button>` : ''}</li>`).join('')}</ul>`;
+  return `<ul class="fl nf">${files.map((f, i) => `<li><span>${/^image\//.test(f.type) ? '🖼️' : '📄'} ${esc(f.name)}${f.src ? ` <small class="src">${U('stBy')} ${esc(f.src)}</small>` : ''}</span><button data-nf="${who}:${i}">${U('nutOpen')}</button>${rm ? `<button data-nutrm="${i}" aria-label="${U('remove')}">×</button>` : ''}</li>`).join('')}</ul>`;
 }
 function nutriCardHTML() {
   const N = S.nutri, files = (N && N.files) || [];
@@ -2212,6 +2250,17 @@ async function addNutri(list) {
     S.nutri.files.push({ name: f.name, type: img ? 'image/jpeg' : (f.type || 'application/pdf'), data: await toDataURL(b) });
   }
   S.nutri.none = 0; NUTMSG = big ? U('nutBig') : ''; persist('nutri'); renderPerfil(); renderNutri();
+}
+async function addNutriFor(p, list) {
+  const N = p.nutri = p.nutri || { files: [] }; N.files = N.files || [];
+  NUTMSG = U('nutSaving'); renderEquipe(); let big = false;
+  for (const f of list) {
+    const img = /^image\//.test(f.type) || /\.(heic|jpe?g|png|webp)$/i.test(f.name);
+    const b = img ? await shrink(f, 1800) : f;
+    if (b.size > 5 * 1024 * 1024) { big = true; continue; }
+    N.files.push({ name: f.name, type: img ? 'image/jpeg' : (f.type || 'application/pdf'), data: await toDataURL(b), src: staffName() });
+  }
+  N.none = 0; NUTMSG = big ? U('nutBig') : ''; saveFor(p, 'nutri', N); renderEquipe();
 }
 function openNF(f) {
   try { const [h, b64] = f.data.split(','); const bin = atob(b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
@@ -2252,20 +2301,48 @@ function planPreview(pl) {
   return `<p class="mini">${c.weeks.length} ${U('weeksL')} · ${U('startL')} ${br(c.start)}</p>${h}`;
 }
 
+/* ----- kinesiología ----- */
+const KST = ['disponible', 'limitado', 'lesionado'], KDOT = { disponible: '🟢', limitado: '🟡', lesionado: '🔴' };
+const kName = k => UI.kSt[k][LIX()];
+const kineOn = K => K && K.status && (K.status !== 'disponible' || (K.restr || '').trim());
+function kineLine(K) { return `${KDOT[K.status] || ''} <b>${kName(K.status)}</b>${K.area ? ' · ' + esc(K.area) : ''}${K.since ? ' · ' + U('kSince') + ' ' + br(K.since) : ''}${K.restr ? `<br>${U('kRestr')}: <b>${esc(K.restr)}</b>` : ''}${K.notes ? `<br><span class="mini">${esc(K.notes)}</span>` : ''}${K.src ? ` <small class="src">· ${esc(K.src)}${K.u ? ', ' + br(new Date(K.u).toISOString().slice(0, 10)) : ''}</small>` : ''}`; }
+function kineHist(K) { const H = (K && K.hist) || []; return H.length ? `<details class="pv"><summary><b>${U('kHist')}</b> (${H.length})</summary><ul class="kh">${H.map(x => `<li>${KDOT[x.status] || ''} ${esc(x.area || kName(x.status))} · ${x.since ? br(x.since) : '?'} → ${br(x.to)}${x.restr ? ` · ${esc(x.restr)}` : ''}${x.notes ? `<br><small>${esc(x.notes)}</small>` : ''}${x.src ? ` <small class="src">· ${esc(x.src)}</small>` : ''}</li>`).join('')}</ul></details>` : ''; }
+function kineBanner() { const K = S.kine; if (!kineOn(K)) return ''; return `<section class="card kb ${K.status}"><p>🩺 <b>${U('kT')}</b></p><p>${kineLine(K)}</p></section>`; }
+const MOL = /dol|duel|molest|dor\b|doí|doe|lesi|pain|sore|hurt|incomod|contract|tir[oó]n|pinch|puntada/i;
+function kineAlerts(p) {
+  const a = [];
+  const wk = Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -4) && p.days[k].wb && p.days[k].wb.dor && p.days[k].wb.dor <= 2).sort().pop();
+  if (wk) a.push(`💢 ${UI.wbN.dor[LIX()]} ${p.days[wk].wb.dor}/5 · ${br(wk)}`);
+  for (const k of Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -8)).sort().reverse()) for (const id in p.days[k].t || {}) { const n = (p.days[k].t[id] || {}).note || ''; if (MOL.test(n)) a.push(`📝 “${esc(n.slice(0, 90))}” · ${br(k)}`); }
+  const ac = acwrOf(p.days); if (ac.r != null && ac.r > 1.5) a.push(`📈 ACWR ${fk(Math.round(ac.r * 100) / 100)}`);
+  return a;
+}
+let KF = { msg: '' };
+function kineCardHTML(p) {
+  const K = p.kine || {}, st = K.status || 'disponible';
+  return `<section class="card pf" id="kine"><h3>🩺 ${U('kT')}</h3>${kineOn(K) ? `<p>${kineLine(K)}</p>` : ''}
+    <div class="seg kseg">${KST.map(k => `<button data-kst="${k}" aria-pressed="${st === k}">${KDOT[k]} ${kName(k)}</button>`).join('')}</div>
+    <label>${U('kArea')}<input type="text" data-kf="area" value="${esc(K.area || '')}" placeholder="${U('kAreaPh')}"></label>
+    <label>${U('kSince')}<input type="date" data-kf="since" value="${esc(K.since || '')}"></label>
+    <label>${U('kRestr')}<input type="text" data-kf="restr" value="${esc(K.restr || '')}" placeholder="${U('kRestrPh')}"></label>
+    <label>${U('kNotes')}<textarea data-kf="notes" rows="2">${esc(K.notes || '')}</textarea></label>
+    <button class="btn pri" data-ksave>${U('cmSave')}</button>${KF.msg ? `<p class="mini" role="status">${esc(KF.msg)}</p>` : ''}${kineHist(K)}</section>`;
+}
+
 /* ----- perfil ----- */
 let PF = { role: null };
-if (window.__role === 'coach') PF.role = 'coach'; else if (window.__role !== undefined && !window.__role) PF.role = 'player';
+if (window.__role === 'coach' || SPEC()) PF.role = 'coach'; else if (window.__role !== undefined && !window.__role) PF.role = 'player';
 function renderPerfil() {
   const p = S.prof, el = $('#v-perfil'); if (!el) return;
   const r = p ? p.role : PF.role;
   let h = '';
   if (!p) h += `<section class="hero"><p class="eyebrow">CURDA 2027</p><h2>${U('welcome')}</h2><p>${U('welcomeTx')}</p></section>`;
   else h += `<h2 class="pt">${U('perfilT')}</h2>`;
-  h += `<section class="card pf"><h3>${U('whoT')}</h3>${canCoach() ? `<div class="seg"><button data-role="player" aria-pressed="${r === 'player'}">${U('rolePlayer')}</button><button data-role="coach" aria-pressed="${r === 'coach'}">${U('roleCoach')}</button></div>` : ''}
+  h += `<section class="card pf"><h3>${U('whoT')}</h3>${canCoach() && !SPEC() ? `<div class="seg"><button data-role="player" aria-pressed="${r === 'player'}">${U('rolePlayer')}</button><button data-role="coach" aria-pressed="${r === 'coach'}">${U('roleCoach')}</button></div>` : ''}
     <label>${U('nameL')}<input type="text" data-pf="name" value="${esc(p ? p.name : PF.name || '')}" autocomplete="name"></label>
-    ${r !== 'coach' ? `<label>${U('posL')}<input type="text" data-pf="pos" value="${esc(p ? p.pos || '' : PF.pos || '')}" placeholder="${U('posPh')}"></label>` : ''}
+    ${r !== 'coach' || SPEC() ? `<label>${U(SPEC() ? 'stPos' : 'posL')}<input type="text" data-pf="pos" value="${esc(p ? p.pos || '' : PF.pos || '')}" placeholder="${U(SPEC() ? 'stPosPh' : 'posPh')}"></label>` : ''}
     ${!p ? `<button class="btn pri" data-pfsave ${r ? '' : 'disabled'}>${U('continue')}</button>` : `<p class="mini">${U('autoSave')}</p>`}</section>`;
-  if (p && p.role === 'coach') h += `<p class="note">${U('coachTx')}</p>`;
+  if (p && p.role === 'coach') h += `<p class="note">${U(SPEC() === 'nutri' ? 'nutriTx' : SPEC() === 'kine' ? 'kineTx' : 'coachTx')}</p>`;
   if (p && p.role !== 'coach') {
     h += `<section class="card pf"><h3>${U('maxT')}</h3><p class="mini" style="margin:0 0 8px">${U('maxTx')}</p><div class="mx">
       <span></span><span>kg</span><span>reps</span><span>${U('est1')}</span>
@@ -2319,6 +2396,7 @@ $('#v-perfil').addEventListener('click', e => {
   if (t.dataset.impdrop != null) { IMP.draft = null; IMP.msg = ''; renderPerfil(); return; }
   if (t.dataset.impuse != null) { S.plan = IMP.draft; IMP = { files: [], busy: false, msg: '', draft: null, extra: '', open: false }; persist('plan'); setPlan(planFor()); renderTreino(); location.hash = '#treino'; return; }
 });
+$('#v-equipe').addEventListener('change', e => { const t = e.target; if (t.dataset.nutfilesx != null) { const sp = TEAM && TEAM.find(x => x.id === eqSel); if (sp) addNutriFor(sp, [...t.files]); t.value = ''; } });
 $('#v-perfil').addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.nutfiles != null) { addNutri([...t.files]); t.value = ''; return; }
@@ -2339,7 +2417,7 @@ async function loadTeam() {
   try {
     const r = await withTime(db.collection('roster').get());
     const ps = r.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.role !== 'coach');
-    await Promise.all(ps.map(async p => { p.days = {}; try { const s = await withTime(db.collection('team/all/' + p.id).get()); for (const d of s.docs) if (d.id.startsWith('d-')) p.days[d.id.slice(2)] = d.data(); else if (d.id === 'plan') { p.planDoc = d.data() || {}; p.planT = (fullPlan(p.planDoc) || {}).title; } else if (d.id === 'nutri') p.nutri = d.data(); else if (d.id === 'comp') p.comp = d.data(); } catch (e) { p.err = 1; } }));
+    await Promise.all(ps.map(async p => { p.days = {}; try { const s = await withTime(db.collection('team/all/' + p.id).get()); for (const d of s.docs) if (d.id.startsWith('d-')) p.days[d.id.slice(2)] = d.data(); else if (d.id === 'plan') { p.planDoc = d.data() || {}; p.planT = (fullPlan(p.planDoc) || {}).title; } else if (d.id === 'nutri') p.nutri = d.data(); else if (d.id === 'comp') p.comp = d.data(); else if (d.id === 'kine') p.kine = d.data(); } catch (e) { p.err = 1; } }));
     if (uid && S.prof && S.prof.role !== 'coach' && !ps.some(p => p.id === uid)) { const mine = { id: uid, ...S.prof, days: {} }; for (const k in S.d) mine.days[k] = S.d[k]; ps.push(mine); }
     TEAM = ps.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   } catch (e) { TEAM = TEAM || []; }
@@ -2355,7 +2433,16 @@ function renderEquipe() {
     const ks = Object.keys(p.days).filter(k => { const D = p.days[k]; return D.done || D.borg != null || Object.keys(D.t || {}).length || (D.hr && D.hr.avg); }).sort().reverse();
     const wl = Array.from({ length: 6 }, (_, i) => { const m = addDays(wk0, -7 * (5 - i)); let s = 0, n = 0; for (const k of ks) if (k >= m && k < addDays(m, 7)) { const u = uaOf(p.days[k]); if (u) { s += u; n++; } } return { m, s, n }; });
     const top = Math.max(1, ...wl.map(x => x.s));
-    let h = `<button class="btn back" data-eqback>‹ ${U('team')}</button><section class="hero"><p class="eyebrow">${esc(p.pos || '')}</p><h2>${esc(p.name || '–')}</h2>${p.planT || p.plan === 'curda' ? `<p>${esc(p.plan === 'curda' ? U('planCurdaS') : p.planT)}</p>` : ''}</section>`;
+    let h = `<button class="btn back" data-eqback>‹ ${U(SPEC() === 'nutri' ? 'stNut' : SPEC() === 'kine' ? 'stKine' : 'team')}</button><section class="hero"><p class="eyebrow">${esc(p.pos || '')}</p><h2>${KDOT[(p.kine || {}).status] && kineOn(p.kine) ? KDOT[p.kine.status] + ' ' : ''}${esc(p.name || '–')}</h2>${p.planT || p.plan === 'curda' ? `<p>${esc(p.plan === 'curda' ? U('planCurdaS') : p.planT)}</p>` : ''}</section>`;
+    if (SPEC() === 'nutri') {
+      h += withSubj(p, compCardHTML);
+      const files = (p.nutri && p.nutri.files) || [];
+      h += `<section class="card pf"><h3>${U('nutT')}</h3>${files.length ? nutriFilesHTML(files, p.id, true) : `<p class="mini">${U('stNoNut')}</p>`}<label class="btn ${files.length ? '' : 'pri '}upl">${U('stNutUp')}<input type="file" multiple accept="application/pdf,image/*" data-nutfilesx hidden></label>${NUTMSG ? `<p class="mini" role="status">${esc(NUTMSG)}</p>` : ''}</section>`;
+      if (kineOn(p.kine)) h += `<section class="card"><h3>🩺 ${U('kT')}</h3><p>${kineLine(p.kine)}</p></section>`;
+      el.innerHTML = h; return;
+    }
+    if (SPEC() === 'kine') { const al = kineAlerts(p); h += kineCardHTML(p); if (al.length) h += `<section class="card kal"><h3>⚠️ ${U('kAl')}</h3><ul>${al.map(x => `<li>${x}</li>`).join('')}</ul></section>`; }
+    else if (kineOn(p.kine) || ((p.kine || {}).hist || []).length) h += `<section class="card kb ${p.kine.status}"><p>🩺 <b>${U('kT')}</b></p>${kineOn(p.kine) ? `<p>${kineLine(p.kine)}</p>` : `<p>${KDOT.disponible} ${kName('disponible')}</p>`}${kineHist(p.kine)}</section>`;
     const ac = acwrOf(p.days), ad = adherenceOf(p);
     h += `<section class="card"><div class="kpis"><div class="${acwrCls(ac.r)}"><b>${ac.r != null ? fk(Math.round(ac.r * 100) / 100) : '–'}</b><small>ACWR</small></div><div><b>${ac.a || '–'}</b><small>${U('acute')}</small></div><div><b>${ac.ch || '–'}</b><small>${U('chronic')}</small></div><div><b>${ad ? ad.pct + '%' : '–'}</b><small>${U('adh')}${ad ? ` ${ad.done}/${ad.plan}` : ''}</small></div></div><p class="mini">${ac.r == null ? U('acwrNone') : ac.r > 1.5 ? U('acwrBad') : ac.r > 1.3 ? U('acwrHigh') : ac.r < 0.8 ? U('acwrLow') : U('acwrOk')}</p><p class="mini">${U('acwrHelp')}</p></section>`;
     const prs = []; for (const k of Object.keys(p.days).sort().reverse()) for (const id in p.days[k].t || {}) for (const sx of p.days[k].t[id].L || []) if (sx && sx.pr) prs.push({ k, n: nameOf(k, id, p.days), kg: sx.kg, r: sx.r });
@@ -2375,21 +2462,40 @@ function renderEquipe() {
         ${ex ? `<ul class="eqx">${ex}</ul>` : ''}${D.hrImg ? `<img class="hrimg" src="/_blob/${esc(D.hrImg)}" alt="">` : ''}</details>`; }).join('');
     el.innerHTML = h; return;
   }
-  let h = `<div class="eqh"><h2 class="pt">${U('team')}</h2><button class="btn" data-eqre>${eqBusy ? '…' : U('refresh')}</button></div><p class="mini" style="margin:-4px 0 10px">${U('eqTx')}</p>`;
+  if (SPEC() === 'kine') { const al = TEAM.map(p => ({ p, a: kineAlerts(p) })).filter(x => x.a.length); var KAL = al.length ? `<section class="card kal"><h3>⚠️ ${U('kAl')}</h3>${al.map(x => `<button class="kalp" data-eqp="${esc(x.p.id)}"><b>${esc(x.p.name || '–')}</b><span>${x.a.join('<br>')}</span></button>`).join('')}</section>` : `<p class="mini">✓ ${U('kNoAl')}</p>`; }
+  let h = `<div class="eqh"><h2 class="pt">${U(SPEC() === 'nutri' ? 'stNut' : SPEC() === 'kine' ? 'stKine' : 'team')}</h2><button class="btn" data-eqre>${eqBusy ? '…' : U('refresh')}</button></div><p class="mini" style="margin:-4px 0 10px">${U(SPEC() === 'nutri' ? 'stNutTx' : SPEC() === 'kine' ? 'stKineTx' : 'eqTx')}</p>`;
+  if (SPEC() === 'kine') h += KAL;
   if (!TEAM.length) h += `<p class="note">${U('eqEmpty')}</p>`;
   h += TEAM.map(p => { const ks = Object.keys(p.days); const wk = ks.filter(k => k >= wk0 && k < addDays(wk0, 7)); const ua = wk.reduce((a, k) => a + (uaOf(p.days[k]) || 0), 0); const ses = wk.filter(k => p.days[k].done || p.days[k].borg != null).length; const last = ks.filter(k => { const D = p.days[k]; return D.done || D.borg != null || Object.keys(D.t || {}).length; }).sort().pop();
     const ac = acwrOf(p.days), wbK = Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -3) && wbSum(p.days[k].wb) != null).sort().pop(), wbT = wbK ? p.days[wbK].wb : null;
-    return `<button class="card eqp" data-eqp=""${esc(p.id)}"><span class="av">${esc((p.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(p.name || '–')}</b><small>${esc(p.pos || '')}${last ? ` · ${U('lastL')} ${br(last)}` : ''}</small></span><span class="eqs"><b>${ua || '–'}</b><small>${U('ua')} · ${ses} ${ses === 1 ? U('sesWk1') : U('sesWk')}</small>${ac.r != null ? `<i class="chip ${acwrCls(ac.r)}">ACWR ${fk(Math.round(ac.r * 100) / 100)}</i>` : ''}${wbSum(wbT) != null ? `<i class="chip ${wbLow(wbT) ? 'mid' : 'good'}">🩺 ${wbSum(wbT)}/20</i>` : ''}</span></button>`; }).join('');
-  if (window.__invite && window.__role) h += `<section class="card inv"><h3>${U('invT')}</h3><p class="mini">${U('invTx')}</p>${INV.link ? `<input type="text" readonly value="${esc(INV.link)}" data-invl><div class="row2"><button class="btn pri" data-invcopy>📋 ${U('invCopy')}</button>${navigator.share ? `<button class="btn" data-invshare>📤 ${U('invShare')}</button>` : ''}</div>` : `<button class="btn" data-invnew ${INV.busy ? 'disabled' : ''}>${INV.busy ? '…' : U('invNew')}</button>`}${INV.msg ? `<p class="mini" role="status">${esc(INV.msg)}</p>` : ''}</section>`;
+    const dot = p.kine && p.kine.status ? `<i class="kdot" title="${kName(p.kine.status)}">${KDOT[p.kine.status]}</i>` : '';
+    if (SPEC() === 'nutri') { const ev = cmEvals(p.comp), l = ev[ev.length - 1], gs = (p.comp && p.comp.goals) || [];
+      const gp = gs.map(g => { const cur = cmVal(l, g.k); if (g.dir === 0) return cur != null && Math.abs(cur - g.base) <= (g.amt || 1) ? 100 : 0; return Math.max(0, Math.min(100, Math.round((cur == null ? 0 : g.dir * (cur - g.base)) / g.amt * 100))); });
+      const avg = gp.length ? Math.round(gp.reduce((a, b) => a + b, 0) / gp.length) : null;
+      return `<button class="card eqp" data-eqp="${esc(p.id)}"><span class="av">${esc((p.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(p.name || '–')}${dot}</b><small>${l ? ['peso', 'grasa', 'musculo'].filter(k => cmVal(l, k) != null).map(k => `${cmName(k)} ${fk(cmVal(l, k))} ${CMU[k]}`).join(' · ') + ' · ' + br(l.d) : U('stNoEval')}</small>${avg != null ? `<span class="cmbar"><span style="width:${avg}%"></span></span>` : ''}</span><span class="eqs">${avg != null ? `<b>${avg}%</b><small>${U('cmGoals').toLowerCase()}</small>` : ''}${(p.nutri && (p.nutri.files || []).length) ? `<i class="chip good">📄 ${p.nutri.files.length}</i>` : `<i class="chip mid">${U('stNoPlan')}</i>`}</span></button>`; }
+    return `<button class="card eqp" data-eqp="${esc(p.id)}"><span class="av">${esc((p.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(p.name || '–')}${dot}</b><small>${esc(p.pos || '')}${last ? ` · ${U('lastL')} ${br(last)}` : ''}</small></span><span class="eqs"><b>${ua || '–'}</b><small>${U('ua')} · ${ses} ${ses === 1 ? U('sesWk1') : U('sesWk')}</small>${ac.r != null ? `<i class="chip ${acwrCls(ac.r)}">ACWR ${fk(Math.round(ac.r * 100) / 100)}</i>` : ''}${wbSum(wbT) != null ? `<i class="chip ${wbLow(wbT) ? 'mid' : 'good'}">🩺 ${wbSum(wbT)}/20</i>` : ''}</span></button>`; }).join('');
+  if (window.__invite && canInvite()) h += `<section class="card inv"><h3>${U('invT')}</h3><p class="mini">${U('invTx')}</p>${INV.link ? `<p class="mini"><b>${U('invAs')}: ${U('invR_' + INV.r)}</b></p>` : `<div class="seg invr">${['coach', 'nutri', 'kine'].map(r => `<button data-invr="${r}" aria-pressed="${INV.r === r}">${U('invR_' + r)}</button>`).join('')}</div>`}${INV.link ? `<input type="text" readonly value="${esc(INV.link)}" data-invl><div class="row2"><button class="btn pri" data-invcopy>📋 ${U('invCopy')}</button>${navigator.share ? `<button class="btn" data-invshare>📤 ${U('invShare')}</button>` : ''}</div><button class="btn" data-invagain>${U('invAgain')}</button>` : `<button class="btn" data-invnew ${INV.busy ? 'disabled' : ''}>${INV.busy ? '…' : U('invNew')}</button>`}${INV.msg ? `<p class="mini" role="status">${esc(INV.msg)}</p>` : ''}</section>`;
   el.innerHTML = h;
 }
-let INV = { link: '', busy: false, msg: '' };
+let INV = { link: '', busy: false, msg: '', r: 'coach' };
 $('#v-equipe').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.invnew != null) { INV = { link: '', busy: true, msg: '' }; renderEquipe(); window.__invite().then(l => { INV = { link: l, busy: false, msg: '' }; }).catch(() => { INV = { link: '', busy: false, msg: U('invFail') }; }).then(renderEquipe); return; }
+  if (t.dataset.invr) { INV = { link: '', busy: false, msg: '', r: t.dataset.invr }; renderEquipe(); return; }
+  if (t.dataset.invnew != null) { const r = INV.r; INV = { link: '', busy: true, msg: '', r }; renderEquipe(); window.__invite(r).then(l => { INV = { link: l, busy: false, msg: '', r }; }).catch(() => { INV = { link: '', busy: false, msg: U('invFail'), r }; }).then(renderEquipe); return; }
+  if (t.dataset.invagain != null) { INV = { link: '', busy: false, msg: '', r: INV.r }; renderEquipe(); return; }
   if (t.dataset.invcopy != null) { const inp = $('[data-invl]'); (navigator.clipboard ? navigator.clipboard.writeText(INV.link) : Promise.reject()).catch(() => { inp.select(); document.execCommand('copy'); }).finally(() => { INV.msg = U('invCopied'); renderEquipe(); }); return; }
   if (t.dataset.invshare != null) { navigator.share({ title: 'CURDA Gym', text: U('invShareTx'), url: INV.link }).catch(() => {}); return; }
-  if (t.dataset.eqp) { eqSel = t.dataset.eqp; renderEquipe(); window.scrollTo(0, 0); return; }
+  const sp = eqSel && TEAM && TEAM.find(x => x.id === eqSel);
+  if (sp && SPEC() === 'nutri') { if (withSubj(sp, () => cmClick(t))) return; if (t.dataset.nutrm) { sp.nutri.files.splice(+t.dataset.nutrm, 1); saveFor(sp, 'nutri', sp.nutri); renderEquipe(); return; } }
+  if (sp && SPEC() === 'kine') {
+    if (t.dataset.kst) { $$('[data-kst]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
+    if (t.dataset.ksave != null) { const st = ($('[data-kst][aria-pressed=true]') || {}).dataset?.kst || 'disponible', v = k => (($(`[data-kf=${k}]`) || {}).value || '').trim();
+      const K = { status: st, area: v('area'), since: v('since') || (st === 'disponible' ? '' : TODAY), restr: v('restr'), notes: v('notes'), src: staffName() };
+      if (st === 'disponible' && !K.restr) { K.area = ''; K.since = ''; }
+      const P0 = sp.kine || {}; K.hist = (P0.hist || []).slice(); if (kineOn(P0) && (P0.area !== K.area || st === 'disponible')) K.hist.unshift({ status: P0.status, area: P0.area, since: P0.since, restr: P0.restr, notes: P0.notes, src: P0.src, to: TODAY });
+      sp.kine = K; saveFor(sp, 'kine', K); KF.msg = U('kSaved'); renderEquipe(); setTimeout(() => { KF.msg = ''; }, 3000); return; }
+  }
+  if (t.dataset.eqp) { eqSel = t.dataset.eqp; CM = { form: null, pre: null, ai: null, msg: '' }; NUTMSG = ''; KF.msg = ''; renderEquipe(); window.scrollTo(0, 0); return; }
   if (t.dataset.eqback != null) { eqSel = null; renderEquipe(); return; }
   if (t.dataset.eqre != null) { loadTeam(); renderEquipe(); return; }
 });
@@ -2447,7 +2553,7 @@ window.__nutriUp = true;
     sub: ['Treino, cargas, RPE e bem-estar do plantel.', 'Entreno, cargas, RPE y bienestar del plantel.', 'Training, loads, RPE and wellness for the squad.'],
   };
   const t = k => T[k][L()];
-  T.inv = ['Convite para a comissão técnica: crie sua conta ou entre, e você fica como treinador.', 'Invitación al cuerpo técnico: creá tu cuenta o entrá y quedás como entrenador.', 'Coaching staff invitation: sign up or sign in and you will be a coach.'];
+  T.inv = ['Convite para a comissão técnica: crie sua conta ou entre.', 'Invitación al cuerpo técnico: creá tu cuenta o entrá.', 'Coaching staff invitation: sign up or sign in.'];
   T.invOk = ['Pronto, você agora é da comissão técnica.', 'Listo, ya sos parte del cuerpo técnico.', 'Done, you are now coaching staff.'];
   T.invBad = ['Esse convite já foi usado ou venceu. Peça um novo.', 'Esa invitación ya se usó o venció. Pedí una nueva.', 'That invitation was used or expired. Ask for a new one.'];
   try { const q = new URLSearchParams(location.search).get('convite'); if (q) { localStorage.setItem('curda-inv', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
@@ -2488,8 +2594,9 @@ window.__nutriUp = true;
     if (invTok()) { try { const r = await sb.rpc('redeem_staff_invite', { t: invTok() }); invMsg = r.data === 'ok' ? t('invOk') : r.data === 'invalid' ? t('invBad') : ''; } catch (e) {} try { localStorage.removeItem('curda-inv'); } catch (e) {} }
     let role = null; try { const r = await sb.rpc('my_role'); role = r.data || null; } catch (e) {}
     window.__role = role;
-    window.__invite = async () => { const r = await sb.rpc('create_staff_invite'); if (r.error || !r.data) throw r.error || new Error('x'); return location.origin + location.pathname + '?convite=' + r.data; };
+    window.__invite = async r0 => { const r = await sb.rpc('create_staff_invite', { r: r0 || 'coach' }); if (r.error || !r.data) throw r.error || new Error('x'); return location.origin + location.pathname + '?convite=' + r.data; };
     if (invMsg) setTimeout(() => { const el = document.getElementById('toast'); if (el) { el.textContent = invMsg; el.hidden = false; el.classList.add('on'); setTimeout(() => { el.classList.remove('on'); el.hidden = true; }, 5000); } else alert(invMsg); }, 1200);
+    const ownerOf = p => { const m = /^team\/all\/([^/]+)\//.exec(p); return m ? m[1] : uid; };
     const DB = {
       collection: path => ({
         get: async () => {
@@ -2498,7 +2605,7 @@ window.__nutriUp = true;
           if (error) throw error;
           return { docs: data.filter(r => !r.path.slice(pre.length).includes('/')).map(r => ({ id: r.path.slice(pre.length), data: () => r.data })) };
         },
-        doc: id => ({ set: async v => { const { error } = await sb.from('docs').upsert({ path: path + '/' + id, owner: uid, data: v, updated_at: new Date().toISOString() }); if (error) throw error; } }),
+        doc: id => ({ set: async v => { const { error } = await sb.from('docs').upsert({ path: path + '/' + id, owner: ownerOf(path + '/' + id), data: v, updated_at: new Date().toISOString() }); if (error) throw error; } }),
       }),
     };
     const USER = { id: async () => uid, isOwner: async () => role === 'admin' };
