@@ -291,7 +291,11 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .xj{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;width:70px;color:#fff}
 .xj b{width:40px;height:40px;border-radius:12px 12px 16px 16px;display:grid;place-items:center;font-size:17px;background:#fff;color:#1b1b1b;box-shadow:0 2px 4px rgba(0,0,0,.35);border:3px solid #fff}
 .xj span{font-size:11.5px;font-weight:700;line-height:1.15;text-align:center;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(0,0,0,.45);border-radius:6px;padding:1px 5px}
-.xj.ok b{background:var(--gold)}.xj.mid b{background:#f6d860;border-color:#d4a017}.xj.bad b{background:#ff9a6b;border-color:#c0392b}.xj.emp b{background:rgba(255,255,255,.25);color:#fff;border-style:dashed}.xj.sel b{outline:3px solid #fff;outline-offset:2px;transform:scale(1.1)}
+.xj b{position:relative}.xj b em{position:absolute;top:-9px;right:-11px;font-style:normal;font-size:14px;line-height:1}
+.xj.kn b{background:#151515;color:#f5c518;border:3px solid #f5c518}.xj.ka b{background:#f5c518;color:#151515;border:3px solid #151515}
+.xj.emp b{background:rgba(255,255,255,.25);color:#fff;border:3px dashed #fff}.xj.sel b{outline:3px solid #fff;outline-offset:2px;transform:scale(1.1)}
+.xj.bad b{box-shadow:0 0 0 3px #e74c3c}
+.xkit{grid-template-columns:auto 1fr 1fr;align-items:center;margin-bottom:8px}.xkit span{font-size:13px;font-weight:700;padding:0 8px;color:var(--mut)}.xkit .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}.sw.kn{background:#151515;border:2px solid #f5c518}.sw.ka{background:#f5c518;border:2px solid #151515}
 .bench{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#22492a;border-radius:12px;padding:10px 4px;margin-bottom:10px}.bench .xj{width:auto}
 .xback{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
 .xsheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:12px 14px 24px;z-index:41;box-shadow:0 -6px 20px rgba(0,0,0,.25);max-width:600px;margin:0 auto}
@@ -1099,6 +1103,7 @@ Object.assign(UI, {
   xNoPos: ['Ninguém marcou esta posição. Veja os outros.', 'Nadie marcó este puesto. Mirá los demás.', 'Nobody has this position. See the others.'],
   xOthers: ['Outros jogadores', 'Otros jugadores', 'Other players'], xUsed: ['já escalado', 'ya convocado', 'already picked'],
 });
+Object.assign(UI, { xKit: ['Camisa', 'Camiseta', 'Kit'], xKit_n: ['Preta', 'Negra', 'Black'], xKit_a: ['Amarela', 'Amarilla', 'Yellow'] });
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
 const START = '2026-11-30';
@@ -2562,10 +2567,12 @@ function guessPos(t) { t = (t || '').toLowerCase(); const r = []; const T = [[/h
 const canLineup = () => window.__role === 'admin' || window.__role === 'coach';
 let XP = null, XL = {}, XPUB = {}, XD = null, XT = 0, XBusy = false, XEdit = null, XMsg = '', XV = 'campo', XSel = null;
 const XPOS = { 1: [27, 10], 2: [50, 10], 3: [73, 10], 4: [38, 22], 5: [62, 22], 6: [14, 30], 8: [50, 33], 7: [86, 30], 9: [62, 45], 10: [36, 53], 12: [52, 63], 13: [72, 68], 11: [10, 76], 14: [90, 76], 15: [50, 88] };
+const xKit = (L, ti) => L.teams[ti].kit || (ti === 1 ? 'a' : 'n');
 function xFieldHTML(L, ps) {
-  const S0 = L.teams[XT].s, cell = i => { const id = S0[i], p = id && ps.find(x => x.id === id), K = p && p.kine, w = id && xWarn(L, XT, i), cls = !id ? 'emp' : (K && K.status === 'lesionado') || /bad/.test(w || '') ? 'bad' : K && K.status === 'limitado' ? 'mid' : 'ok';
-    return `<button class="xj ${cls}${XSel === i ? ' sel' : ''}" data-xj="${i}"><b>${i + 1}</b><span>${p ? esc((p.name || '').split(' ')[0]) : i < 15 ? esc(posName(i + 1)) : '+'}</span></button>`; };
-  let h = `<div class="pitch"><i class="l22 a"></i><i class="l10"></i><i class="lh"></i>${Array.from({ length: 15 }, (_, i) => `<div class="xp" style="left:${XPOS[i + 1][0]}%;top:${XPOS[i + 1][1]}%">${cell(i)}</div>`).join('')}</div>`;
+  const S0 = L.teams[XT].s, kit = xKit(L, XT), cell = i => { const id = S0[i], p = id && ps.find(x => x.id === id), K = p && p.kine, w = id && xWarn(L, XT, i), cls = !id ? 'emp' : (K && K.status === 'lesionado') || /bad/.test(w || '') ? 'bad' : K && K.status === 'limitado' ? 'mid' : 'ok';
+    const bd = !id ? '' : /bad/.test(w || '') && !(K && K.status === 'lesionado') ? '⚠️' : K && K.status && K.status !== 'disponible' ? KDOT[K.status] : '';
+    return `<button class="xj ${cls} k${kit}${XSel === i ? ' sel' : ''}" data-xj="${i}"><b>${i + 1}${bd ? `<em>${bd}</em>` : ''}</b><span>${p ? esc((p.name || '').split(' ')[0]) : i < 15 ? esc(posName(i + 1)) : '+'}</span></button>`; };
+  let h = `<div class="seg xkit"><span>${U('xKit')}</span>${['n', 'a'].map(k => `<button data-xkit="${k}" aria-pressed="${kit === k}"><i class="sw k${k}"></i>${U('xKit_' + k)}</button>`).join('')}</div><div class="pitch"><i class="l22 a"></i><i class="l10"></i><i class="lh"></i>${Array.from({ length: 15 }, (_, i) => `<div class="xp" style="left:${XPOS[i + 1][0]}%;top:${XPOS[i + 1][1]}%">${cell(i)}</div>`).join('')}</div>`;
   h += `<p class="xsub">${U('xSubs')}</p><div class="bench">${Array.from({ length: 8 }, (_, k) => cell(15 + k)).join('')}</div>`;
   if (XSel != null) {
     const n = XSel + 1, fit = n <= 15 ? [n] : XS[n], cur = S0[XSel];
@@ -2637,6 +2644,7 @@ $('#v-escala').addEventListener('click', e => {
   if (t.dataset.xd) { XD = t.dataset.xd; XT = 0; XMsg = ''; renderX(); return; }
   if (t.dataset.xnew != null) { const d = ($('[data-xnd]') || {}).value; if (!d) return; if (!XL[d]) { XL[d] = newL(d); xTouch(XL[d]); } XD = d; XT = 0; XMsg = ''; renderX(); return; }
   if (t.dataset.xt) { XT = +t.dataset.xt; XSel = null; renderX(); return; }
+  if (t.dataset.xkit && L) { L.teams[XT].kit = t.dataset.xkit; xTouch(L); renderX(); return; }
   if (t.dataset.xv) { XV = t.dataset.xv; XSel = null; renderX(); return; }
   if (t.dataset.xj) { XSel = +t.dataset.xj; renderX(); return; }
   if (t.dataset.xclose != null) { XSel = null; renderX(); return; }
