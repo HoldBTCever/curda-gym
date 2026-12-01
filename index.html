@@ -284,6 +284,7 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .xsub{font-weight:800;margin:12px 0 2px}.xpp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.xpp div:first-child{display:flex;flex-direction:column}.xpp small{color:var(--mut);font-size:12px}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .xpc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;margin:4px 0}.xpc button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;color:var(--ink)}.xpc button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .conv{background:var(--okbg);border-left:5px solid var(--ok)}.conv p{margin:2px 0}.plab{margin:10px 0 2px}
+.evo{border-top:1px solid var(--line,#e5e0d6);padding:8px 0}.evo summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;align-items:baseline;flex-wrap:wrap}.evo summary::-webkit-details-marker{display:none}.evo summary small{font-weight:600;margin-left:4px}.evo small.up{color:var(--ok,#2a7a3a)}.evo small.dn{color:#b3261e}
 .avisos{padding-bottom:6px}.avisos>h3{margin-bottom:4px}.avisos>.card{box-shadow:none;border:0;border-top:1px solid var(--line);border-left:0;border-radius:0;margin:0;padding:10px 0 6px;background:none}.avisos>.card.conv p:first-child{color:var(--ok)}.avisos>.card.kb.limitado,.avisos>.card.kb.lesionado{background:none}.avisos>details.card summary{padding:0}
 .xmode{margin-bottom:12px}.agw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.agw b{font-size:16px}
 .agd{padding:6px 0;border-top:1px solid var(--line)}.agd:first-child{border-top:0}.agd>b{display:block;font-size:14px;margin-bottom:2px}.agd.hoy>b{color:var(--gold)}
@@ -1160,6 +1161,7 @@ Object.assign(UI, {
 });
 
 Object.assign(UI, { voz: ['Voz (espanhol)', 'Voz', 'Voice (Spanish)'] });
+Object.assign(UI, { evoT: ['Minha evolução', 'Mi evolución', 'My progress'], evoTx: ['Máximo estimado (1RM) por exercício: junta as cargas máximas que você cadastra (com data) e o melhor de cada treino registrado. Toque para ver o gráfico.', 'Máximo estimado (1RM) por ejercicio: junta las cargas máximas que cargás (con fecha) y lo mejor de cada entreno registrado. Tocá para ver el gráfico.', 'Estimated max (1RM) per lift: combines the maxes you enter (dated) and the best of each logged session. Tap to see the chart.'], evoNone: ['Cadastre uma carga máxima acima ou registre um treino com peso para começar.', 'Cargá una carga máxima arriba o registrá un entreno con peso para empezar.', 'Enter a max above or log a session with weights to start.'], evoSince: ['desde', 'desde', 'since'] });
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
 const START = '2026-11-30';
@@ -2458,6 +2460,39 @@ function kineCardHTML(p) {
     <button class="btn pri" data-ksave>${U('cmSave')}</button>${KF.msg ? `<p class="mini" role="status">${esc(KF.msg)}</p>` : ''}${kineHist(K)}</section>`;
 }
 
+/* ----- evolução das cargas máximas ----- */
+const LIFT_RX = { agach: /agachamento (livre|traseiro|costas)|sentadilla trasera|back squat/, frontal: /agachamento frontal|sentadilla frontal|front squat/, supino: /supino reto|press de banca|bench press/, terra: /levantamento terra|terra hex|peso muerto|deadlift/, clean: /power clean|cargada/, snatch: /snatch|arranque|arranco/, jerk: /push jerk|segundo t(iempo|empo)/, desenv: /desenvolvimento|press militar|overhead press/, barra: /barra fixa|dominadas?|pull-?up/, fondos: /paralelas|fondos|dips/, remada: /remada|\bremo\b|\brow\b/ };
+const LIFT_NO = /unilateral|halter|mancuerna|dumbbell|salto|meio|landmine|abdominal|lombar|romeno|rumano|inclinad|declinad/;
+function mxLog(k, m) {
+  const H = (S.prof.mxh = S.prof.mxh || {}), L = (H[k] = H[k] || []);
+  const i = L.findIndex(x => x.k === TODAY);
+  if (!(+m.kg > 0)) { if (i >= 0) L.splice(i, 1); return; }
+  const o = { k: TODAY, kg: +m.kg, r: +m.r || 1 };
+  if (i >= 0) L[i] = o; else L.push(o);
+}
+function mxSeed() { // cargas já cadastradas antes do histórico entram como primeiro ponto
+  if (!S.prof || S.prof.role === 'coach') return; let ch = false; const H = (S.prof.mxh = S.prof.mxh || {});
+  for (const k of LIFTS) { const m = (S.prof.maxes || {})[k]; if (m && +m.kg > 0 && !(H[k] || []).length) { H[k] = [{ k: S.prof.mxd || TODAY, kg: +m.kg, r: +m.r || 1 }]; ch = true; } }
+  if (ch) persist('prof');
+}
+function liftHist(k) {
+  const pts = {};
+  for (const x of ((S.prof || {}).mxh || {})[k] || []) { const v = est1(x); if (v) pts[x.k] = Math.max(pts[x.k] || 0, v); }
+  const names = new Set();
+  for (const dk of Object.keys(S.d || {})) for (const id in (S.d[dk].t || {})) names.add(nameOf(dk, id));
+  for (const n of names) { const l = nmKey(n); if (!LIFT_RX[k].test(l) || LIFT_NO.test(l)) continue; if (k === 'agach' && /frontal/.test(l)) continue;
+    for (const x of histOf(n)) pts[x.k] = Math.max(pts[x.k] || 0, x.best); }
+  return Object.keys(pts).sort().map(d => ({ k: d, best: pts[d] }));
+}
+function evoCardHTML() {
+  const rows = LIFTS.map(k => ({ k, h: liftHist(k) })).filter(x => x.h.length);
+  let h = `<section class="card pf" id="evo"><h3>📈 ${U('evoT')}</h3><p class="mini">${U('evoTx')}</p>`;
+  if (!rows.length) return h + `<p class="mini">${U('evoNone')}</p></section>`;
+  h += rows.map(({ k, h: hh }) => { const a = hh[0], z = hh[hh.length - 1], d = Math.round(z.best - a.best);
+    return `<details class="evo"><summary><b>${UI.lift[k][LIX()]}</b><span>${fk(Math.round(z.best))} kg${hh.length > 1 ? ` <small class="${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '+' : ''}${d} kg ${U('evoSince')} ${br(a.k)}</small>` : ''}</span></summary>${chartSVG(hh)}</details>`; }).join('');
+  return h + `</section>`;
+}
+
 /* ----- vendagem ----- */
 const TPH = ['necesita', 'prefiere', 'solo'], TPI = { necesita: '🆘', prefiere: '🙋', solo: '✋' };
 let TPF = { how: 'solo', open: false };
@@ -2513,6 +2548,7 @@ function renderPerfil() {
       <span></span><span>kg</span><span>reps</span><span>${U('est1')}</span>
       ${LIFTS.map(k => { const m = (p.maxes || {})[k] || {}; const e1 = est1(m); return `<span class="mxn">${UI.lift[k][LIX()]}</span><span class="fld"><input type="text" inputmode="decimal" data-mx="${k}" data-mf="kg" value="${esc(fk(m.kg))}" placeholder="–"></span><span class="fld"><input type="text" inputmode="numeric" data-mx="${k}" data-mf="r" value="${esc(m.r ?? '')}" placeholder="1"></span><b class="e1">${e1 ? fk(Math.round(e1)) : '–'}</b>`; }).join('')}
       </div><label>${U('maxOther')}<input type="text" data-pf="maxNote" value="${esc(p.maxNote || '')}"></label></section>`;
+    mxSeed(); h += evoCardHTML();
     h += `<section class="card pf"><h3>${U('planT')}</h3>`;
     if (p.plan === 'curda') h += `<p>${U('planCurda')}</p>`;
     else {
@@ -2571,7 +2607,7 @@ $('#v-perfil').addEventListener('change', e => {
   if (t.dataset.impfiles != null) { IMP.files.push(...t.files); IMP.msg = [...t.files].some(f => /\.(pdf|xls|numbers)$/i.test(f.name)) ? U('impPdf') : ''; renderPerfil(); return; }
   if (!S.prof) return;
   if (t.dataset.pf) { S.prof[t.dataset.pf] = t.value.trim(); persist('prof'); chrome(); return; }
-  if (t.dataset.mx) { const m = ((S.prof.maxes = S.prof.maxes || {})[t.dataset.mx] = S.prof.maxes[t.dataset.mx] || {}); m[t.dataset.mf] = num(t.value); if (m.kg === '' && (m.r === '' || m.r == null)) delete S.prof.maxes[t.dataset.mx]; persist('prof'); setPlan(planFor()); renderTreino(); const y = window.scrollY; renderPerfil(); window.scrollTo(0, y); return; }
+  if (t.dataset.mx) { const m = ((S.prof.maxes = S.prof.maxes || {})[t.dataset.mx] = S.prof.maxes[t.dataset.mx] || {}); m[t.dataset.mf] = num(t.value); mxLog(t.dataset.mx, m); if (m.kg === '' && (m.r === '' || m.r == null)) delete S.prof.maxes[t.dataset.mx]; persist('prof'); setPlan(planFor()); renderTreino(); const y = window.scrollY; renderPerfil(); window.scrollTo(0, y); return; }
   if (t.dataset.pstart != null && t.value) { S.plan.start = mondayOf(t.value); persist('plan'); setPlan(planFor()); renderTreino(); renderPerfil(); return; }
   if (t.dataset.dstart != null && t.value) { IMP.draft.start = mondayOf(t.value); renderPerfil(); return; }
 });
