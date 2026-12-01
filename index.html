@@ -269,6 +269,7 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .cmbar{height:10px;border-radius:6px;background:var(--band);overflow:hidden;margin-top:6px}.cmbar span{display:block;height:100%;background:var(--gold);border-radius:6px}
 .cmc svg{width:100%;height:auto}.cmf label{display:grid;gap:4px;font-size:13px;font-weight:600}.cmf input,.cmf select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;font-size:16px;color:var(--ink)}
 .cmv h3{display:flex;justify-content:space-between;align-items:baseline}.cmv h3 a{color:var(--gold-d,#8a6d00)}
+.inv input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;font-size:14px;color:var(--ink);margin:6px 0 8px}
 .man textarea{min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font:inherit;font-size:14px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -1014,6 +1015,15 @@ Object.assign(UI, {
   cmEmpty: ['Coloque pelo menos um número.', 'Poné al menos un número.', 'Enter at least one number.'],
   cmNeedEval: ['Primeiro salve uma avaliação com essa medida.', 'Primero guardá una evaluación con esa medida.', 'First save an assessment with that measure.'],
   cmNeedAmt: ['Diga quanto quer baixar ou subir.', 'Decí cuánto querés bajar o subir.', 'Say how much to lose or gain.'],
+});
+
+Object.assign(UI, {
+  invT: ['Convidar para a comissão técnica', 'Invitar al cuerpo técnico', 'Invite coaching staff'],
+  invTx: ['Gere um link e mande para a pessoa. Quem abrir o link e criar a conta (ou entrar) fica como treinador e vê os dados de todos. Cada link vale para uma pessoa e por 7 dias.', 'Generá un link y mandáselo a la persona. Quien abra el link y cree su cuenta (o entre) queda como entrenador y ve los datos de todos. Cada link sirve para una persona y por 7 días.', 'Create a link and send it. Whoever opens it and signs up (or signs in) becomes a coach and sees everyone\'s data. Each link works for one person, for 7 days.'],
+  invNew: ['Gerar link de convite', 'Generar link de invitación', 'Create invite link'],
+  invCopy: ['Copiar link', 'Copiar link', 'Copy link'], invShare: ['Compartilhar', 'Compartir', 'Share'], invCopied: ['Link copiado.', 'Link copiado.', 'Link copied.'],
+  invShareTx: ['Convite para a comissão técnica do CURDA Gym', 'Invitación al cuerpo técnico de CURDA Gym', 'Invitation to the CURDA Gym coaching staff'],
+  invFail: ['Não deu certo. Tente de novo.', 'No funcionó. Probá de nuevo.', 'Something went wrong. Try again.'],
 });
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
@@ -2369,11 +2379,16 @@ function renderEquipe() {
   if (!TEAM.length) h += `<p class="note">${U('eqEmpty')}</p>`;
   h += TEAM.map(p => { const ks = Object.keys(p.days); const wk = ks.filter(k => k >= wk0 && k < addDays(wk0, 7)); const ua = wk.reduce((a, k) => a + (uaOf(p.days[k]) || 0), 0); const ses = wk.filter(k => p.days[k].done || p.days[k].borg != null).length; const last = ks.filter(k => { const D = p.days[k]; return D.done || D.borg != null || Object.keys(D.t || {}).length; }).sort().pop();
     const ac = acwrOf(p.days), wbK = Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -3) && wbSum(p.days[k].wb) != null).sort().pop(), wbT = wbK ? p.days[wbK].wb : null;
-    return `<button class="card eqp" data-eqp="${esc(p.id)}"><span class="av">${esc((p.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(p.name || '–')}</b><small>${esc(p.pos || '')}${last ? ` · ${U('lastL')} ${br(last)}` : ''}</small></span><span class="eqs"><b>${ua || '–'}</b><small>${U('ua')} · ${ses} ${ses === 1 ? U('sesWk1') : U('sesWk')}</small>${ac.r != null ? `<i class="chip ${acwrCls(ac.r)}">ACWR ${fk(Math.round(ac.r * 100) / 100)}</i>` : ''}${wbSum(wbT) != null ? `<i class="chip ${wbLow(wbT) ? 'mid' : 'good'}">🩺 ${wbSum(wbT)}/20</i>` : ''}</span></button>`; }).join('');
+    return `<button class="card eqp" data-eqp=""${esc(p.id)}"><span class="av">${esc((p.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(p.name || '–')}</b><small>${esc(p.pos || '')}${last ? ` · ${U('lastL')} ${br(last)}` : ''}</small></span><span class="eqs"><b>${ua || '–'}</b><small>${U('ua')} · ${ses} ${ses === 1 ? U('sesWk1') : U('sesWk')}</small>${ac.r != null ? `<i class="chip ${acwrCls(ac.r)}">ACWR ${fk(Math.round(ac.r * 100) / 100)}</i>` : ''}${wbSum(wbT) != null ? `<i class="chip ${wbLow(wbT) ? 'mid' : 'good'}">🩺 ${wbSum(wbT)}/20</i>` : ''}</span></button>`; }).join('');
+  if (window.__invite && window.__role) h += `<section class="card inv"><h3>${U('invT')}</h3><p class="mini">${U('invTx')}</p>${INV.link ? `<input type="text" readonly value="${esc(INV.link)}" data-invl><div class="row2"><button class="btn pri" data-invcopy>📋 ${U('invCopy')}</button>${navigator.share ? `<button class="btn" data-invshare>📤 ${U('invShare')}</button>` : ''}</div>` : `<button class="btn" data-invnew ${INV.busy ? 'disabled' : ''}>${INV.busy ? '…' : U('invNew')}</button>`}${INV.msg ? `<p class="mini" role="status">${esc(INV.msg)}</p>` : ''}</section>`;
   el.innerHTML = h;
 }
+let INV = { link: '', busy: false, msg: '' };
 $('#v-equipe').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.invnew != null) { INV = { link: '', busy: true, msg: '' }; renderEquipe(); window.__invite().then(l => { INV = { link: l, busy: false, msg: '' }; }).catch(() => { INV = { link: '', busy: false, msg: U('invFail') }; }).then(renderEquipe); return; }
+  if (t.dataset.invcopy != null) { const inp = $('[data-invl]'); (navigator.clipboard ? navigator.clipboard.writeText(INV.link) : Promise.reject()).catch(() => { inp.select(); document.execCommand('copy'); }).finally(() => { INV.msg = U('invCopied'); renderEquipe(); }); return; }
+  if (t.dataset.invshare != null) { navigator.share({ title: 'CURDA Gym', text: U('invShareTx'), url: INV.link }).catch(() => {}); return; }
   if (t.dataset.eqp) { eqSel = t.dataset.eqp; renderEquipe(); window.scrollTo(0, 0); return; }
   if (t.dataset.eqback != null) { eqSel = null; renderEquipe(); return; }
   if (t.dataset.eqre != null) { loadTeam(); renderEquipe(); return; }
@@ -2432,9 +2447,15 @@ window.__nutriUp = true;
     sub: ['Treino, cargas, RPE e bem-estar do plantel.', 'Entreno, cargas, RPE y bienestar del plantel.', 'Training, loads, RPE and wellness for the squad.'],
   };
   const t = k => T[k][L()];
+  T.inv = ['Convite para a comissão técnica: crie sua conta ou entre, e você fica como treinador.', 'Invitación al cuerpo técnico: creá tu cuenta o entrá y quedás como entrenador.', 'Coaching staff invitation: sign up or sign in and you will be a coach.'];
+  T.invOk = ['Pronto, você agora é da comissão técnica.', 'Listo, ya sos parte del cuerpo técnico.', 'Done, you are now coaching staff.'];
+  T.invBad = ['Esse convite já foi usado ou venceu. Peça um novo.', 'Esa invitación ya se usó o venció. Pedí una nueva.', 'That invitation was used or expired. Ask for a new one.'];
+  try { const q = new URLSearchParams(location.search).get('convite'); if (q) { localStorage.setItem('curda-inv', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
+  const invTok = () => { try { return localStorage.getItem('curda-inv'); } catch (e) { return null; } };
+
   const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   window.__sb = sb;
-  let mode = 'in', started = false;
+  let mode = invTok() ? 'up' : 'in', started = false;
   function form(msg) {
     const el = $('#login'); el.hidden = false;
     const reset = location.hash.includes('type=recovery') || mode === 'reset';
@@ -2443,7 +2464,7 @@ window.__nutriUp = true;
       `<label>${t('email')}<input name="e" type="email" autocomplete="email" required></label><label>${t('pass')}<input name="p" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}" required minlength="6"></label>
       <button class="btn pri">${mode === 'up' ? t('up') : t('in')}</button>`}</form>
       ${reset ? '' : `<button class="lnk" data-m="${mode === 'up' ? 'in' : 'up'}">${mode === 'up' ? t('toIn') : t('toUp')}</button>${mode === 'in' ? `<button class="lnk" data-m="forgot">${t('forgot')}</button>` : ''}`}
-      <p class="lgm" role="status">${msg || ''}</p></div>`;
+      <p class="lgm" role="status">${msg || (invTok() ? t('inv') : '')}</p></div>`;
   }
   document.addEventListener('click', async e => {
     const b = e.target.closest('#login [data-m]'); if (!b) return;
@@ -2463,8 +2484,12 @@ window.__nutriUp = true;
     if (started) return; started = true;
     $('#login').hidden = true;
     const uid = session.user.id; window.__email = session.user.email;
+    let invMsg = '';
+    if (invTok()) { try { const r = await sb.rpc('redeem_staff_invite', { t: invTok() }); invMsg = r.data === 'ok' ? t('invOk') : r.data === 'invalid' ? t('invBad') : ''; } catch (e) {} try { localStorage.removeItem('curda-inv'); } catch (e) {} }
     let role = null; try { const r = await sb.rpc('my_role'); role = r.data || null; } catch (e) {}
     window.__role = role;
+    window.__invite = async () => { const r = await sb.rpc('create_staff_invite'); if (r.error || !r.data) throw r.error || new Error('x'); return location.origin + location.pathname + '?convite=' + r.data; };
+    if (invMsg) setTimeout(() => { const el = document.getElementById('toast'); if (el) { el.textContent = invMsg; el.hidden = false; el.classList.add('on'); setTimeout(() => { el.classList.remove('on'); el.hidden = true; }, 5000); } else alert(invMsg); }, 1200);
     const DB = {
       collection: path => ({
         get: async () => {
