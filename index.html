@@ -1205,7 +1205,7 @@ const LS = 'curda-app-v1';
 let S = { cfg: {}, d: {} };
 try { const j = JSON.parse(localStorage.getItem(LS) || 'null'); if (j && j.d) S = j; } catch (e) {}
 const NAVL = (navigator.language || 'pt').slice(0, 2);
-LANG = ['pt', 'es', 'en'].includes(S.cfg.lang) ? S.cfg.lang : ['es', 'en'].includes(NAVL) ? NAVL : 'pt';
+LANG = ['pt', 'es', 'en'].includes(S.cfg.lang) ? S.cfg.lang : window.__defLang || (['es', 'en'].includes(NAVL) ? NAVL : 'pt');
 const LIX = () => LANG === 'pt' ? 0 : LANG === 'es' ? 1 : 2;
 const tmName = k => { const v = TIMERS[k]; if (!v) return ['', '']; if (LANG === 'pt') return [v.n, v.d]; return TIMERS_T[k][LI()]; };
 const day = k => S.d[k] || (S.d[k] = { t: {}, n: {} });
@@ -2155,7 +2155,7 @@ function planFor() {
   return { start: mondayOf(TODAY), weeks: [{ n: 1, et: '', r: '' }], sess: {}, empty: true };
 }
 function boot() { booted = true; setPlan(planFor()); renderAll(); route(); }
-$('#langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LANG = b.dataset.lang; S.cfg.lang = LANG; persist('cfg'); renderAll(); });
+$('#langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LANG = b.dataset.lang; S.cfg.lang = LANG; try { localStorage.setItem('curda-lang', LANG); } catch (e) {} persist('cfg'); renderAll(); });
 loadTimer('int15');
 $('#v-carregando').innerHTML = `<p class="loading">${U('loading')}</p>`;
 if (S.prof && S.uid) { booted = true; setPlan(planFor()); }
@@ -2170,9 +2170,10 @@ setCloud(cloud);
 /* ===== CURDA Gym · login e banco (Supabase) ===== */
 const SB_URL = 'https://gzdglmexxqyoqzzgjdln.supabase.co', SB_KEY = 'sb_publishable_Y-jrh_t3iGsPIgij5D38bw_aVCRHoca';
 window.__noAI = true;
+window.__defLang = 'es';
 (function () {
   const $ = s => document.querySelector(s);
-  const L = () => { const l = (localStorage.getItem('curda-lang') || navigator.language || 'pt').slice(0, 2); return l === 'es' ? 1 : l === 'en' ? 2 : 0; };
+  const L = () => { const l = (localStorage.getItem('curda-lang') || 'es').slice(0, 2); return l === 'es' ? 1 : l === 'en' ? 2 : 0; };
   const T = {
     t: ['Entre na sua conta', 'Entrá a tu cuenta', 'Sign in'], email: ['E-mail', 'E-mail', 'Email'], pass: ['Senha', 'Contraseña', 'Password'],
     in: ['Entrar', 'Entrar', 'Sign in'], up: ['Criar conta', 'Crear cuenta', 'Create account'], toUp: ['Primeira vez? Criar conta', '¿Primera vez? Crear cuenta', 'First time? Create account'], toIn: ['Já tenho conta', 'Ya tengo cuenta', 'I have an account'],
