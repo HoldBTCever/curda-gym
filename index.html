@@ -2104,24 +2104,55 @@ function summaryOf(dk, days) {
 function summaryHTML(dk) {
   const s = summaryOf(dk);
   return `<section class="sum" id="sum"><h3>🏁 ${esc(D_SHOUT(dk))}</h3><p class="mini" style="margin:-4px 0 8px">${U('sumT')}</p><div class="sumg">
-    <div><b>${s.min ?? '–'}</b><small>min</small></div><div><b>${s.vol ? (LANG === 'en' ? s.vol.toLocaleString('en') : s.vol.toLocaleString('pt-BR')) : '–'}</b><small>kg ${U('volL')}</small></div><div><b>${s.sets}</b><small>${U('setsL').toLowerCase()}</small></div>
-    <div><b>${s.rpe ?? '–'}</b><small>RPE</small></div><div><b>${s.ua ?? '–'}</b><small>${U('ua')}</small></div><div><b>${s.hr.avg || '–'}</b><small>bpm</small></div></div>
+    ${[[s.min, 'min'], [s.vol ? (LANG === 'en' ? s.vol.toLocaleString('en') : s.vol.toLocaleString('pt-BR')) : null, 'kg ' + U('volL')], [s.sets || null, U('setsL').toLowerCase()], [s.rpe, 'RPE'], [s.ua, U('ua')], [s.hr.avg, 'bpm']].filter(x => x[0] != null && x[0] !== '').map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>
     ${s.prs.length ? `<p class="prl">🏆 ${s.prs.map(p => `${esc(TX(p.n))} ${fk(p.kg)}×${fk(p.r)}`).join(' · ')}</p>` : ''}
     <button class="btn pri" data-share>📤 ${U('shareB')}</button><div id="shareOut"></div></section>`;
 }
 async function shareCard(dk) {
-  const s = summaryOf(dk), ses = sesAt(dk) || {}, W = 1080, H = 1350;
+  const s = summaryOf(dk), ses = sesAt(dk) || {}, W = 1080, H = 1350, M = 80, Y = '#fac413', BG = '#1c1414', TILE = '#2b2525', MUT = '#d9d1c7';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   try { await document.fonts.ready; } catch (e) {}
-  c.fillStyle = '#1c1414'; c.fillRect(0, 0, W, H); c.fillStyle = '#fac413'; c.fillRect(0, 0, W, 18); c.fillRect(0, H - 18, W, 18);
-  const cr = $('.crest'); if (cr && cr.complete) { const h = 190, w = h * cr.naturalWidth / cr.naturalHeight; c.drawImage(cr, 80, 90, w, h); }
-  c.fillStyle = '#fff'; c.font = '800 92px "Roboto Slab", Georgia, serif'; c.fillText('CURDA', 290, 190); c.fillStyle = '#fac413'; c.fillText('Gym', 290 + c.measureText('CURDA ').width, 190);
-  c.font = '600 40px Inter, system-ui, sans-serif'; c.fillStyle = '#d9d1c7'; c.fillText(`${(S.prof || {}).name || ''} · ${UI.days[LIX()][dowOf(dk)]} ${br(dk)}`, 290, 250);
-  c.fillStyle = '#fac413'; c.font = '800 44px Inter, system-ui, sans-serif'; c.fillText(D_SHOUT(dk), 80, 340); c.fillStyle = '#fff'; c.font = '800 76px "Roboto Slab", Georgia, serif'; c.fillText(String(TX(ses.t || U('sumT'))).slice(0, 26), 80, 430);
-  if (s.prs.length) { const img = $('#owlsrc'); try { const w = 560, h = w * img.naturalHeight / img.naturalWidth; c.save(); c.beginPath(); c.roundRect ? c.roundRect(W - w - 60, H - h - 60, w, h, 24) : c.rect(W - w - 60, H - h - 60, w, h); c.clip(); c.drawImage(img, W - w - 60, H - h - 60, w, h); c.restore(); } catch (e) {} }
-  const st = [[s.min ?? '–', 'min'], [s.vol ? s.vol.toLocaleString('pt-BR') : '–', 'kg ' + U('volL')], [s.sets, U('setsL').toLowerCase()], [s.rpe ?? '–', 'RPE'], [s.ua ?? '–', U('ua')], [s.hr.avg || '–', 'bpm']];
-  st.forEach(([v, l], i) => { const x = 80 + (i % 3) * 320, y = 500 + Math.floor(i / 3) * 230; c.fillStyle = '#2b2525'; c.beginPath(); c.roundRect ? c.roundRect(x, y, 290, 200, 24) : c.rect(x, y, 290, 200); c.fill(); c.fillStyle = '#fac413'; c.font = '800 84px Inter, system-ui, sans-serif'; c.fillText(String(v), x + 28, y + 110); c.fillStyle = '#d9d1c7'; c.font = '600 34px Inter, system-ui, sans-serif'; c.fillText(l, x + 28, y + 165); });
-  let y = 1020; if (s.prs.length) { c.fillStyle = '#fac413'; c.font = '800 46px Inter, system-ui, sans-serif'; c.fillText('🏆 ' + U('prT'), 80, y); c.fillStyle = '#fff'; c.font = '600 38px Inter, system-ui, sans-serif'; for (const p of s.prs.slice(0, 4)) { y += 58; c.fillText(`${String(TX(p.n)).slice(0, 34)}  ${fk(p.kg)} kg × ${fk(p.r)}`, 80, y); } }
+  const SANS = 'Inter, system-ui, sans-serif', SLAB = '"Roboto Slab", Georgia, serif';
+  const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); };
+  const fit = (txt, wt, fam, max, min, w) => { let z = max; c.font = `${wt} ${z}px ${fam}`; while (z > min && c.measureText(txt).width > w) { z -= 2; c.font = `${wt} ${z}px ${fam}`; } return z; };
+  const nf = v => Number(v).toLocaleString(LANG === 'en' ? 'en' : 'es');
+  c.fillStyle = BG; c.fillRect(0, 0, W, H); c.fillStyle = Y; c.fillRect(0, 0, W, 16); c.fillRect(0, H - 16, W, 16);
+  // cabeçalho
+  const cr = $('.crest'); let hx = M; if (cr && cr.complete) { const h = 150, w = h * cr.naturalWidth / cr.naturalHeight; c.drawImage(cr, M, 70, w, h); hx = M + w + 36; }
+  c.textBaseline = 'alphabetic'; c.fillStyle = '#fff'; c.font = `800 80px ${SLAB}`; c.fillText('CURDA', hx, 150); c.fillStyle = Y; c.fillText('Gym', hx + c.measureText('CURDA ').width, 150);
+  c.fillStyle = MUT; fit(`${(S.prof || {}).name || ''} · ${UI.days[LIX()][dowOf(dk)]} ${br(dk)}`, 600, SANS, 38, 24, W - hx - M); c.fillText(`${(S.prof || {}).name || ''} · ${UI.days[LIX()][dowOf(dk)]} ${br(dk)}`, hx, 205);
+  // título
+  let y = 320; c.fillStyle = Y; fit(D_SHOUT(dk), 800, SANS, 42, 26, W - 2 * M); c.fillText(D_SHOUT(dk), M, y);
+  const title = String(TX(ses.t || U('sumT'))); c.fillStyle = '#fff'; fit(title, 800, SLAB, 72, 40, W - 2 * M); c.fillText(title, M, y += 84);
+  // destaque: carga da sessão (ou minutos)
+  y += 48;
+  const st = [];
+  if (s.ua && s.min) st.push([String(s.min), 'min']);
+  if (s.vol) st.push([s.vol >= 10000 ? nf(Math.round(s.vol / 100) / 10) + ' t' : nf(s.vol) + ' kg', U('volL')]);
+  if (s.sets && (s.ua || s.min)) st.push([String(s.sets), U('setsL').toLowerCase()]);
+  if (s.hr.avg) st.push([String(s.hr.avg), 'bpm ' + U('hrAvg').replace(/^FC\s*/i, '').toLowerCase()]);
+  if (s.hr.max) st.push([String(s.hr.max), 'bpm ' + U('hrMax').replace(/^FC\s*/i, '').toLowerCase()]);
+  if (s.hr.kcal) st.push([nf(s.hr.kcal), 'kcal']);
+  const n = st.length, cols = n <= 2 ? n : n === 4 ? 2 : 3, gap = 28, tw = cols ? (W - 2 * M - gap * (cols - 1)) / cols : 0, rows = cols ? Math.ceil(n / cols) : 0;
+  const prsH = s.prs.length ? 60 + 54 * Math.min(3, s.prs.length) : 0;
+  let heroH = 300, th = n > 3 ? 190 : 210; const spare = (H - 130) - y - (heroH + 36 + rows * (th + gap) + prsH);
+  if (spare > 0) { heroH += Math.min(220, spare * (rows ? .5 : 1)); if (rows) th = Math.min(330, th + (spare - (heroH - 300)) / rows * .8); }
+  const used = heroH + 36 + rows * (th + gap) + prsH; y += Math.max(0, ((H - 130) - y - used) / 2);
+  c.fillStyle = Y; rr(M, y, W - 2 * M, heroH, 32); c.fill();
+  const hero = s.ua ? [nf(s.ua), U('ua') + ' · ' + U('load').toLowerCase(), s.rpe != null && s.min ? `RPE ${s.rpe} × ${s.min} min` : ''] : s.min ? [String(s.min), 'min', s.rpe != null ? `RPE ${s.rpe}` : ''] : [String(s.sets), U('setsL').toLowerCase(), ''];
+  c.fillStyle = BG; const hz = fit(hero[0], 900, SANS, Math.min(260, heroH * .62), 90, 560); c.fillText(hero[0], M + 48, y + heroH / 2 + hz * 0.36);
+  const rx = M + 48 + Math.min(560, c.measureText(hero[0]).width) + 40, rw = W - M - 40 - rx;
+  fit(hero[1], 800, SANS, 44, 26, rw); c.fillText(hero[1], rx, y + heroH / 2 - (hero[2] ? 10 : -14));
+  if (hero[2]) { c.fillStyle = 'rgba(28,20,20,.72)'; fit(hero[2], 600, SANS, 36, 22, rw); c.fillText(hero[2], rx, y + heroH / 2 + 46); }
+  y += heroH + 36;
+  st.forEach(([v, l], i) => { const r0 = Math.floor(i / cols), inRow = Math.min(cols, n - r0 * cols), tw = (W - 2 * M - gap * (inRow - 1)) / inRow, x = M + (i % cols) * (tw + gap), ty = y + r0 * (th + gap); c.fillStyle = TILE; rr(x, ty, tw, th, 26); c.fill();
+    c.fillStyle = Y; const z = fit(v, 800, SANS, Math.min(cols === 3 ? 96 : 130, th * .5), 40, tw - 56); c.fillText(v, x + 28, ty + (th - 50) / 2 + z * 0.38); c.fillStyle = MUT; fit(l, 600, SANS, 32, 20, tw - 56); c.fillText(l, x + 28, ty + th - 34); });
+  if (n) y += Math.ceil(n / cols) * (th + gap) + 8;
+  // recordes
+  if (s.prs.length && y < H - 200) { c.fillStyle = Y; c.font = `800 42px ${SANS}`; c.fillText('🏆 ' + U('prT'), M, y += 50); c.fillStyle = '#fff';
+    for (const p of s.prs.slice(0, 3)) { if (y > H - 140) break; const t = `${TX(p.n)}  ${fk(p.kg)} kg × ${fk(p.r)}`; fit(t, 600, SANS, 36, 22, W - 2 * M); c.fillText(t, M, y += 54); } }
+  // rodapé
+  c.fillStyle = MUT; c.font = `600 30px ${SANS}`; c.fillText('CURDA · Asunción', M, H - 62); c.textAlign = 'right'; c.fillStyle = Y; c.fillText('#VamosCURDA', W - M, H - 62); c.textAlign = 'left';
   const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
   const file = new File([blob], `curda-${dk}.png`, { type: 'image/png' });
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'CURDA Gym' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
