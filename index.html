@@ -284,6 +284,8 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .xsub{font-weight:800;margin:12px 0 2px}.xpp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.xpp div:first-child{display:flex;flex-direction:column}.xpp small{color:var(--mut);font-size:12px}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .xpc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;margin:4px 0}.xpc button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;color:var(--ink)}.xpc button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .conv{background:var(--okbg);border-left:5px solid var(--ok)}.conv p{margin:2px 0}.plab{margin:10px 0 2px}
+.mf label{display:block;margin:6px 0}.mf label input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;color:var(--ink);margin-top:4px}.mfq{font-weight:700;margin:10px 0 4px;font-size:14px}.mfc{flex-wrap:wrap;overflow:visible}.mfc button{min-width:13%;padding:4px 8px;flex:1 0 auto}.mfc button small{font-size:11px}.mf.done{border-left:5px solid var(--ok)}
+.mft td small{display:block;color:var(--mut);font-size:11px}.mft td{vertical-align:top;font-size:13px}
 .xvw{margin-bottom:10px}
 .pitch{position:relative;height:560px;border-radius:14px;background:repeating-linear-gradient(180deg,#2f7d3a 0 56px,#2a7234 56px 112px);overflow:hidden;margin:4px 0;border:2px solid #fff}
 .pitch i{position:absolute;left:0;right:0;border-top:2px solid rgba(255,255,255,.7)}.pitch .l22{top:24%}.pitch .l10{top:42%;border-top-style:dashed}.pitch .lh{top:3%}
@@ -1104,6 +1106,19 @@ Object.assign(UI, {
   xOthers: ['Outros jogadores', 'Otros jugadores', 'Other players'], xUsed: ['já escalado', 'ya convocado', 'already picked'],
 });
 Object.assign(UI, { xKit: ['Camisa', 'Camiseta', 'Kit'], xKit_n: ['Preta', 'Negra', 'Black'], xKit_a: ['Amarela', 'Amarilla', 'Yellow'] });
+Object.assign(UI, {
+  yes: ['Sim', 'Sí', 'Yes'], no: ['Não', 'No', 'No'],
+  mfT: ['Pós-jogo', 'Post-partido', 'Post-match'], mfTx: ['Responda depois do jogo. Volte no dia seguinte para marcar o regenerativo.', 'Respondé después del partido. Volvé al día siguiente para marcar la actividad regenerativa.', 'Answer after the match. Come back the next day to log your recovery activity.'],
+  mfMin: ['Minutos jogados', 'Minutos jugados', 'Minutes played'], mfRpe: ['Esforço do jogo (RPE 0 a 10)', 'Esfuerzo del partido (RPE 0 a 10)', 'Match effort (RPE 0–10)'],
+  mfFeel: ['Como você se sente agora?', '¿Cómo te sentís ahora?', 'How do you feel now?'], mfPain: ['Está com dor?', '¿Tenés dolor?', 'Any pain?'],
+  mfWhere: ['Onde?', '¿Dónde?', 'Where?'], mfInt: ['Intensidade da dor (1 a 10)', 'Intensidad del dolor (1 a 10)', 'Pain intensity (1–10)'],
+  mfRegQ: ['Dia seguinte: fez alguma atividade regenerativa?', 'Día siguiente: ¿hiciste actividad regenerativa?', 'Next day: any recovery activity?'],
+  mfRegMin: ['Quantos minutos?', '¿Cuántos minutos?', 'How many minutes?'],
+  mfReg: { no: ['Não', 'No', 'No'], cam: ['Caminhada', 'Caminata', 'Walk'], cin: ['Esteira', 'Cinta', 'Treadmill'], bic: ['Bicicleta', 'Bici', 'Bike'], pil: ['Piscina', 'Pileta', 'Pool'], otr: ['Outra', 'Otra', 'Other'] },
+  mfSend: ['Enviar', 'Enviar', 'Send'], mfOk: ['Enviado. A comissão já vê.', 'Enviado. El cuerpo técnico ya lo ve.', 'Sent. Staff can see it.'], mfNeed: ['Falta minutos e RPE.', 'Faltan minutos y RPE.', 'Minutes and RPE are missing.'],
+  mfFeelS: ['sente-se', 'se siente', 'feels'], mfPainS: ['dor', 'dolor', 'pain'], mfNoPain: ['sem dor', 'sin dolor', 'no pain'], mfRegS: ['regenerativo', 'regenerativo', 'recovery'], mfNone: ['não', 'no', 'none'],
+  mfPend: ['não respondeu', 'sin responder', 'not answered'], mfPainA: ['Dor no jogo', 'Dolor en el partido', 'Match pain'],
+});
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
 const START = '2026-11-30';
@@ -1602,7 +1617,7 @@ function renderTreino() {
   if (P.empty) { $('#v-treino').innerHTML = emptyPlanHTML(); return; }
   const dk = dateOf(selW, selDow), ses = sesW(selW, selDow), D = day(dk), w = selW;
   const wk = P.weeks[w - 1];
-  let h = convBanner() + kineBanner() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
+  let h = convBanner() + matchFormHTML() + kineBanner() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
     <div class="chips dy">${[1, 2, 3, 4, 5, 6, 0].map(d => { const k = dateOf(w, d); const dd = S.d[k]; return `<button data-d="${d}" aria-pressed="${d === selDow}" class="${k === TODAY ? 'today' : ''}${dd && dd.done ? ' fin' : ''}">${UI.dshort[LIX()][d]}<small>${br(k)}</small></button>`; }).join('')}</div>`;
   if (realWeek > nW() && w === nW()) h += `<p class="note">${P.builtin ? U('noWeeks') : U('noWeeks2')}</p>`;
   const fl = P.flex && P.flex[w];
@@ -2370,6 +2385,7 @@ function kineAlerts(p) {
   const wk = Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -4) && p.days[k].wb && p.days[k].wb.dor && p.days[k].wb.dor <= 2).sort().pop();
   if (wk) a.push(`💢 ${UI.wbN.dor[LIX()]} ${p.days[wk].wb.dor}/5 · ${br(wk)}`);
   for (const k of Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -8)).sort().reverse()) for (const id in p.days[k].t || {}) { const n = (p.days[k].t[id] || {}).note || ''; if (MOL.test(n)) a.push(`📝 “${esc(n.slice(0, 90))}” · ${br(k)}`); }
+  for (const k of Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -8))) { const M = p.days[k].match; if (M && M.sent && M.pain) a.push(`🏉 ${U('mfPainA')} ${M.painI || '?'}/10${M.painW ? ' · ' + esc(M.painW) : ''} · ${br(k)}`); }
   const ac = acwrOf(p.days); if (ac.r != null && ac.r > 1.5) a.push(`📈 ACWR ${fk(Math.round(ac.r * 100) / 100)}`);
   return a;
 }
@@ -2469,7 +2485,7 @@ $('#v-perfil').addEventListener('change', e => {
 /* ----- equipe (treinador) ----- */
 let TEAM = null, eqSel = null, eqBusy = false;
 const minsOf = D => { if (D.min !== '' && D.min != null) return +D.min; const ts = Object.values(D.t || {}).flatMap(x => [x.t0, x.t1]).filter(Boolean); return ts.length > 1 ? Math.round((Math.max(...ts) - Math.min(...ts)) / 60000) : null; };
-const uaOf = D => D.borg != null && minsOf(D) ? D.borg * minsOf(D) : null;
+const uaOf = D => { const g = D.borg != null && minsOf(D) ? D.borg * minsOf(D) : 0, m = D.match && D.match.sent && D.match.rpe != null && D.match.min ? D.match.rpe * D.match.min : 0; return g + m || null; };
 async function loadTeam() {
   if (!db || eqBusy) return; eqBusy = true;
   try {
@@ -2488,7 +2504,7 @@ function renderEquipe() {
   const wk0 = mondayOf(TODAY);
   if (eqSel) {
     const p = TEAM.find(x => x.id === eqSel); if (!p) { eqSel = null; return renderEquipe(); }
-    const ks = Object.keys(p.days).filter(k => { const D = p.days[k]; return D.done || D.borg != null || Object.keys(D.t || {}).length || (D.hr && D.hr.avg); }).sort().reverse();
+    const ks = Object.keys(p.days).filter(k => { const D = p.days[k]; return (D.match && D.match.sent) || D.done || D.borg != null || Object.keys(D.t || {}).length || (D.hr && D.hr.avg); }).sort().reverse();
     const wl = Array.from({ length: 6 }, (_, i) => { const m = addDays(wk0, -7 * (5 - i)); let s = 0, n = 0; for (const k of ks) if (k >= m && k < addDays(m, 7)) { const u = uaOf(p.days[k]); if (u) { s += u; n++; } } return { m, s, n }; });
     const top = Math.max(1, ...wl.map(x => x.s));
     let h = `<button class="btn back" data-eqback>‹ ${U(SPEC() === 'nutri' ? 'stNut' : SPEC() === 'kine' ? 'stKine' : 'team')}</button><section class="hero"><p class="eyebrow">${esc(p.pos || '')}</p><h2>${KDOT[(p.kine || {}).status] && kineOn(p.kine) ? KDOT[p.kine.status] + ' ' : ''}${esc(p.name || '–')}</h2>${p.planT || p.plan === 'curda' ? `<p>${esc(p.plan === 'curda' ? U('planCurdaS') : p.planT)}</p>` : ''}</section>`;
@@ -2514,10 +2530,10 @@ function renderEquipe() {
     if (!ks.length) h += `<p class="note">${U('eqNoData')}</p>`;
     h += ks.slice(0, 40).map(k => { const D = p.days[k], ses = D.ses || {}, u = uaOf(D), mi = minsOf(D);
       const ex = Object.entries(D.t || {}).map(([id, x]) => { const L = (x.L || []).filter(s => s && s.ok); const c = (x.c || []).filter(Boolean).length; if (!L.length && !c) return ''; return `<li><b>${esc((ses.nm || {})[id] || id)}</b> ${L.length ? L.map(s => (s.kg !== '' && s.kg != null ? esc(fk(s.kg)) + '×' : '') + esc(fk(s.r))).join(', ') : c + ' ✓'}</li>`; }).join('');
-      return `<details class="card eqd"><summary><span><b>${UI.dshort[LIX()][dowOf(k)]} ${br(k)}</b> ${esc(ses.t || '')}${D.done ? ' <i class="okc">✓</i>' : ''}</span><span class="eqm">${wbLow(D.wb) ? '⚠️ ' : ''}${D.borg != null ? `${EMO[D.borg]} ${D.borg}` : ''}${mi ? ` · ${mi}′` : ''}${u ? ` · <b>${u}</b>` : ''}</span></summary>
+      return `<details class="card eqd"><summary><span><b>${UI.dshort[LIX()][dowOf(k)]} ${br(k)}</b> ${esc(ses.t || '')}${D.done ? ' <i class="okc">✓</i>' : ''}${D.match && D.match.sent ? ` <i class="chip good">🏉 ${D.match.min || '–'}′</i>` : ''}</span><span class="eqm">${wbLow(D.wb) ? '⚠️ ' : ''}${D.borg != null ? `${EMO[D.borg]} ${D.borg}` : ''}${mi ? ` · ${mi}′` : ''}${u ? ` · <b>${u}</b>` : ''}</span></summary>
         ${wbSum(D.wb) != null ? `<p class="mini">🩺 ${U('wbT')} <b>${wbSum(D.wb)}/20</b>${wbLow(D.wb) ? ' ⚠️' : ''} · ${WB.map(k => `${UI.wbN[k][LIX()]} ${D.wb[k]}`).join(' · ')}</p>` : ''}${(() => { const sm = summaryOf(k, p.days); return sm.vol ? `<p class="mini">${U('volL')}: ${sm.vol.toLocaleString('pt-BR')} kg · ${sm.sets} ${U('setsL').toLowerCase()}</p>` : ''; })()}
         <p class="mini">RPE ${D.borg ?? '–'} · ${mi ?? '–'} min · ${U('load')} ${u ?? '–'} ${U('ua')}${D.hr && (D.hr.avg || D.hr.max) ? ` · ❤️ ${D.hr.avg || '–'}/${D.hr.max || '–'} bpm${D.hr.kcal ? ' · ' + D.hr.kcal + ' kcal' : ''}` : ''}</p>
-        ${ex ? `<ul class="eqx">${ex}</ul>` : ''}${D.hrImg ? `<img class="hrimg" src="/_blob/${esc(D.hrImg)}" alt="">` : ''}</details>`; }).join('');
+        ${D.match && D.match.sent ? `<p class="mini">${mfLine(D.match)}</p>` : ''}${ex ? `<ul class="eqx">${ex}</ul>` : ''}${D.hrImg ? `<img class="hrimg" src="/_blob/${esc(D.hrImg)}" alt="">` : ''}</details>`; }).join('');
     el.innerHTML = h; return;
   }
   if (SPEC() === 'kine') { const al = TEAM.map(p => ({ p, a: kineAlerts(p) })).filter(x => x.a.length); var KAL = al.length ? `<section class="card kal"><h3>⚠️ ${U('kAl')}</h3>${al.map(x => `<button class="kalp" data-eqp="${esc(x.p.id)}"><b>${esc(x.p.name || '–')}</b><span>${x.a.join('<br>')}</span></button>`).join('')}</section>` : `<p class="mini">✓ ${U('kNoAl')}</p>`; }
@@ -2627,6 +2643,8 @@ function renderX() {
       <div class="seg xvw"><button data-xv="campo" aria-pressed="${XV === 'campo'}">🏉 ${U('xField')}</button><button data-xv="lista" aria-pressed="${XV === 'lista'}">☰ ${U('xList')}</button></div>
       ${XV === 'campo' ? xFieldHTML(L, ps) : xListHTML(L, ps)}
       <div class="row2"><button class="btn pri" data-xpub>${L.pubAt && L.ed <= L.pubAt ? U('xPubAgain') : U('xPub')}</button><button class="btn" data-xwa>📋 ${U('xWa')}</button></div>${XMsg ? `<p class="mini" role="status">${esc(XMsg)}</p>` : ''}</section>`;
+    if (L.d <= TODAY && XPUB[L.d]) { const rows = []; for (const t of XPUB[L.d].teams || []) for (const x of t.s || []) { const p = TEAM.find(q => q.id === x.id); const M = p && p.days[L.d] && p.days[L.d].match; rows.push(`<tr><td><b>${esc(x.name)}</b><small>${esc(t.n)} · ${x.n}</small></td><td>${M && M.sent ? mfLine(M) : `<i class="chip mid">${U('mfPend')}</i>`}</td></tr>`); }
+      h += `<section class="card"><h3>🏉 ${U('mfT')}</h3><table class="eqt mft">${rows.join('')}</table></section>`; }
   } else h += `<p class="note">${U('xNone')}</p>`;
   // posições de cada jogador
   h += `<details class="card pv xpos"${XEdit ? ' open' : ''}><summary><b>${U('xPosT')}</b></summary><p class="mini">${U('xPosTx')}</p>${ps.map(p => `<div class="xpp"><div><b>${esc(p.name || '–')}</b><small>${posOf(p).map(n => n + ' ' + posName(n)).join(' · ') || '–'}</small></div>${XEdit === p.id ? `<div class="xpc">${Array.from({ length: 15 }, (_, i) => i + 1).map(n => `<button data-xpn="${n}" aria-pressed="${posOf(p).includes(n)}" title="${posName(n)}">${n}</button>`).join('')}</div><button class="btn" data-xpok>${U('xOk')}</button>` : `<button class="btn sm" data-xpe="${esc(p.id)}">${U('xEdit')}</button>`}</div>`).join('')}</details>`;
@@ -2660,6 +2678,34 @@ $('#v-escala').addEventListener('change', e => {
   if (t.dataset.xs != null) { L.teams[XT].s[+t.dataset.xs] = t.value; XMsg = ''; xTouch(L); renderX(); return; }
   if (t.dataset.xtn != null) { L.teams[XT].n = t.value.trim() || L.teams[XT].n; xTouch(L); renderX(); return; }
 });
+const REGEN = ['no', 'cam', 'cin', 'bic', 'pil', 'otr'];
+function mfLine(M) { return `🏉 ${M.min ?? '–'} min · RPE ${M.rpe ?? '–'}${M.rpe != null && M.min ? ` · <b>${M.rpe * M.min}</b> ${U('ua')}` : ''} · ${U('mfFeelS')} ${M.feel ? WBE[M.feel - 1] : '–'} · ${M.pain ? `${U('mfPainS')} ${M.painI || '?'}/10${M.painW ? ' (' + esc(M.painW) + ')' : ''}` : U('mfNoPain')} · ${U('mfRegS')}: ${M.regen && M.regen !== 'no' ? UI.mfReg[M.regen][LIX()] + (M.regenMin ? ' ' + M.regenMin + ' min' : '') : U('mfNone')}`; }
+function myMatches() { const out = []; for (const d of Object.keys(S.pub || {}).sort()) { if (d > TODAY || d < addDays(TODAY, -4)) continue; for (const t of S.pub[d].teams || []) for (const x of t.s || []) if (x.id === uid) out.push({ d, team: t.n, n: x.n }); } return out; }
+let MFE = {};
+function matchFormHTML() {
+  return myMatches().map(m => { const D = day(m.d), M = D.match || {};
+    const hd = `<h3>🏉 ${U('mfT')} · ${UI.days[LIX()][dowOf(m.d)]} ${br(m.d)}</h3><p class="mini">${esc(m.team)} · ${U('xNum')} ${m.n}</p>`;
+    if (M.sent && !MFE[m.d]) return `<section class="card mf done">${hd}<p class="mini">${mfLine(M)}</p><button class="btn sm" data-mfedit="${m.d}">${U('xEdit')}</button></section>`;
+    const ch = (k, vals, lab) => `<div class="chips mfc">${vals.map((v, i) => `<button data-mf="${m.d}|${k}|${v}" aria-pressed="${M[k] === v}">${lab ? lab(v, i) : v}</button>`).join('')}</div>`;
+    return `<section class="card mf">${hd}<p class="mini">${U('mfTx')}</p>
+      <label>${U('mfMin')}<input type="number" inputmode="numeric" min="0" max="120" data-mfi="${m.d}|min" value="${esc(M.min ?? '')}" placeholder="80"></label>
+      <p class="mfq">${U('mfRpe')}</p>${ch('rpe', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], v => `${EMO[v]}<small>${v}</small>`)}
+      <p class="mfq">${U('mfFeel')}</p>${ch('feel', [1, 2, 3, 4, 5], v => `${WBE[v - 1]}<small>${v}</small>`)}
+      <p class="mfq">${U('mfPain')}</p>${ch('pain', [0, 1], v => v ? U('yes') : U('no'))}
+      ${M.pain ? `<label>${U('mfWhere')}<input type="text" data-mfi="${m.d}|painW" value="${esc(M.painW || '')}" placeholder="${U('kAreaPh')}"></label><p class="mfq">${U('mfInt')}</p>${ch('painI', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])}` : ''}
+      <p class="mfq">${U('mfRegQ')}</p>${ch('regen', REGEN, v => UI.mfReg[v][LIX()])}
+      ${M.regen && M.regen !== 'no' ? `<label>${U('mfRegMin')}<input type="number" inputmode="numeric" data-mfi="${m.d}|regenMin" value="${esc(M.regenMin ?? '')}" placeholder="30"></label>` : ''}
+      <button class="btn pri" data-mfsend="${m.d}">${U('mfSend')}</button>${MFE.msg ? `<p class="mini" role="status">${esc(MFE.msg)}</p>` : ''}</section>`; }).join('');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-mf],[data-mfsend],[data-mfedit]'); if (!t || !$('#v-treino').contains(t)) return; e.stopPropagation();
+  const y = window.scrollY;
+  if (t.dataset.mfedit) { MFE[t.dataset.mfedit] = 1; }
+  else if (t.dataset.mfsend) { const d = t.dataset.mfsend, M = day(d).match || {}; if (!M.min || M.rpe == null) { MFE.msg = U('mfNeed'); } else { M.sent = Date.now(); const m = myMatches().find(x => x.d === d) || {}; M.team = m.team; M.num = m.n; day(d).match = M; delete MFE[d]; MFE.msg = ''; persist(d); toast(U('mfOk')); } }
+  else { const [d, k, v] = t.dataset.mf.split('|'); const D = day(d), M = D.match = D.match || {}; M[k] = k === 'regen' ? v : +v; if (k === 'pain' && !M.pain) { delete M.painW; delete M.painI; } persist(d); }
+  renderTreino(); window.scrollTo(0, y);
+}, true);
+document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.mfi) return; const [d, k] = t.dataset.mfi.split('|'); const D = day(d), M = D.match = D.match || {}; M[k] = k === 'painW' ? t.value.trim() : (t.value === '' ? null : +t.value); persist(d); }, true);
 function convBanner() {
   const out = []; for (const d of Object.keys(S.pub || {}).sort()) { if (d < TODAY) continue; const P0 = S.pub[d]; for (const t of P0.teams || []) for (const x of t.s || []) if (x.id === uid) out.push(`<p>📣 <b>${U('xConv')}</b> · ${UI.days[LIX()][dowOf(d)]} ${br(d)} · ${esc(t.n)} · ${U('xNum')} ${x.n}${x.n <= 15 ? ' (' + posName(x.n) + ')' : ' (' + U('xSub') + ')'}</p>`); }
   return out.length ? `<section class="card conv">${out.join('')}</section>` : '';
