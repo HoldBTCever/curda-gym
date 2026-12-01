@@ -284,6 +284,7 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .xsub{font-weight:800;margin:12px 0 2px}.xpp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.xpp div:first-child{display:flex;flex-direction:column}.xpp small{color:var(--mut);font-size:12px}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .xpc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;margin:4px 0}.xpc button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;color:var(--ink)}.xpc button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .conv{background:var(--okbg);border-left:5px solid var(--ok)}.conv p{margin:2px 0}.plab{margin:10px 0 2px}
+#tape .fl li span{white-space:normal;overflow:visible;text-overflow:clip}
 .mf label{display:block;margin:6px 0}.mf label input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;color:var(--ink);margin-top:4px}.mfq{font-weight:700;margin:10px 0 4px;font-size:14px}.mfc{flex-wrap:wrap;overflow:visible}.mfc button{min-width:13%;padding:4px 8px;flex:1 0 auto}.mfc button small{font-size:11px}.mf.done{border-left:5px solid var(--ok)}
 .mft td small{display:block;color:var(--mut);font-size:11px}.mft td{vertical-align:top;font-size:13px}
 .xvw{margin-bottom:10px}
@@ -1118,6 +1119,16 @@ Object.assign(UI, {
   mfSend: ['Enviar', 'Enviar', 'Send'], mfOk: ['Enviado. A comissão já vê.', 'Enviado. El cuerpo técnico ya lo ve.', 'Sent. Staff can see it.'], mfNeed: ['Falta minutos e RPE.', 'Faltan minutos y RPE.', 'Minutes and RPE are missing.'],
   mfFeelS: ['sente-se', 'se siente', 'feels'], mfPainS: ['dor', 'dolor', 'pain'], mfNoPain: ['sem dor', 'sin dolor', 'no pain'], mfRegS: ['regenerativo', 'regenerativo', 'recovery'], mfNone: ['não', 'no', 'none'],
   mfPend: ['não respondeu', 'sin responder', 'not answered'], mfPainA: ['Dor no jogo', 'Dolor en el partido', 'Match pain'],
+});
+Object.assign(UI, {
+  tpT: ['Bandagem', 'Vendaje', 'Strapping'], tpTx: ['Se você costuma usar bandagem antes do jogo, conte para o kinesio onde, por quê e se precisa da ajuda dele.', 'Si solés vendarte antes del partido, contale al kinesio dónde, por qué y si necesitás que te vende él.', 'If you usually tape before matches, tell the physio where, why and whether you need him to do it.'],
+  tpWhere: ['Onde?', '¿Dónde?', 'Where?'], tpWherePh: ['ex.: tornozelo direito', 'ej.: tobillo derecho', 'e.g. right ankle'], tpWhy: ['Por quê?', '¿Por qué?', 'Why?'], tpWhyPh: ['ex.: entorse antiga', 'ej.: esguince viejo', 'e.g. old sprain'],
+  tpHowQ: ['Quem faz a bandagem?', '¿Quién te venda?', 'Who does the taping?'],
+  tpHow: { solo: ['Faço sozinho', 'Me vendo solo', 'I do it myself'], prefiere: ['Prefiro com o kinesio', 'Prefiero con el kinesio', 'Prefer the physio'], necesita: ['Preciso do kinesio', 'Necesito al kinesio', 'Need the physio'] },
+  tpAdd: ['Adicionar bandagem', 'Agregar vendaje', 'Add strapping'], tpNone: ['Se não usa, deixe em branco.', 'Si no usás, dejalo en blanco.', 'Leave blank if you don\'t tape.'],
+  tpDay: ['Bandagens do jogo', 'Vendajes del partido', 'Match strapping'], tpAll: ['Bandagens do plantel', 'Vendajes del plantel', 'Squad strapping'], tpNoDay: ['Nenhum convocado com bandagem cadastrada.', 'Ningún convocado con vendaje cargado.', 'No selected player has strapping listed.'],
+  tolT: ['Tolerância à dor', 'Tolerancia al dolor', 'Pain tolerance'], tolTx: ['Só a comissão vê. Ajusta os alertas: em quem tem tolerância alta, uma dor moderada já avisa; em quem tem tolerância baixa, só a dor forte.', 'Solo lo ve el cuerpo técnico. Ajusta las alertas: en quien tiene tolerancia alta, un dolor moderado ya avisa; en quien tiene tolerancia baja, solo el dolor fuerte.', 'Staff only. Tunes alerts: for high tolerance, moderate pain already alerts; for low tolerance, only strong pain does.'],
+  tolK: { alta: ['Alta', 'Alta', 'High'], media: ['Média', 'Media', 'Medium'], baja: ['Baixa', 'Baja', 'Low'] }, tolHiA: ['tolerância alta', 'tolerancia alta', 'high tolerance'],
 });
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
@@ -2382,10 +2393,10 @@ function kineBanner() { const K = S.kine; if (!kineOn(K)) return ''; return `<se
 const MOL = /dol|duel|molest|dor\b|doí|doe|lesi|pain|sore|hurt|incomod|contract|tir[oó]n|pinch|puntada/i;
 function kineAlerts(p) {
   const a = [];
-  const wk = Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -4) && p.days[k].wb && p.days[k].wb.dor && p.days[k].wb.dor <= 2).sort().pop();
-  if (wk) a.push(`💢 ${UI.wbN.dor[LIX()]} ${p.days[wk].wb.dor}/5 · ${br(wk)}`);
+  const wk = Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -4) && p.days[k].wb && p.days[k].wb.dor && p.days[k].wb.dor <= dorThr(p.id)).sort().pop();
+  if (wk) a.push(`💢 ${UI.wbN.dor[LIX()]} ${p.days[wk].wb.dor}/5 · ${br(wk)}${TOL[p.id] === 'alta' && p.days[wk].wb.dor > 2 ? ' · ' + U('tolHiA') : ''}`);
   for (const k of Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -8)).sort().reverse()) for (const id in p.days[k].t || {}) { const n = (p.days[k].t[id] || {}).note || ''; if (MOL.test(n)) a.push(`📝 “${esc(n.slice(0, 90))}” · ${br(k)}`); }
-  for (const k of Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -8))) { const M = p.days[k].match; if (M && M.sent && M.pain) a.push(`🏉 ${U('mfPainA')} ${M.painI || '?'}/10${M.painW ? ' · ' + esc(M.painW) : ''} · ${br(k)}`); }
+  for (const k of Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -8))) { const M = p.days[k].match; if (M && M.sent && M.pain && (M.painI || 10) >= ({ alta: 1, media: 3, baja: 5 })[TOL[p.id] || 'media']) a.push(`🏉 ${U('mfPainA')} ${M.painI || '?'}/10${M.painW ? ' · ' + esc(M.painW) : ''} · ${br(k)}`); }
   const ac = acwrOf(p.days); if (ac.r != null && ac.r > 1.5) a.push(`📈 ACWR ${fk(Math.round(ac.r * 100) / 100)}`);
   return a;
 }
@@ -2399,6 +2410,41 @@ function kineCardHTML(p) {
     <label>${U('kRestr')}<input type="text" data-kf="restr" value="${esc(K.restr || '')}" placeholder="${U('kRestrPh')}"></label>
     <label>${U('kNotes')}<textarea data-kf="notes" rows="2">${esc(K.notes || '')}</textarea></label>
     <button class="btn pri" data-ksave>${U('cmSave')}</button>${KF.msg ? `<p class="mini" role="status">${esc(KF.msg)}</p>` : ''}${kineHist(K)}</section>`;
+}
+
+/* ----- vendagem ----- */
+const TPH = ['necesita', 'prefiere', 'solo'], TPI = { necesita: '🆘', prefiere: '🙋', solo: '✋' };
+let TPF = { how: 'solo', open: false };
+const tapeLine = x => `🩹 <b>${esc(x.w)}</b>${x.why ? ' · ' + esc(x.why) : ''} · ${TPI[x.how] || ''} ${UI.tpHow[x.how || 'solo'][LIX()]}`;
+function tapeCardHTML() {
+  const L0 = (S.prof && S.prof.tape) || [];
+  let h = `<section class="card pf" id="tape"><h3>🩹 ${U('tpT')}</h3><p class="mini">${U('tpTx')}</p>`;
+  if (L0.length) h += `<ul class="fl">${L0.map((x, i) => `<li><span>${tapeLine(x)}</span><button data-tpdel="${i}" aria-label="${U('remove')}">×</button></li>`).join('')}</ul>`;
+  if (TPF.open || !L0.length) h += `<label>${U('tpWhere')}<input type="text" data-tpw placeholder="${U('tpWherePh')}"></label><label>${U('tpWhy')}<input type="text" data-tpy placeholder="${U('tpWhyPh')}"></label>
+    <p class="mfq">${U('tpHowQ')}</p><div class="seg kseg">${['solo', 'prefiere', 'necesita'].map(k => `<button data-tphow="${k}" aria-pressed="${TPF.how === k}">${TPI[k]} ${UI.tpHow[k][LIX()]}</button>`).join('')}</div>
+    <button class="btn pri" data-tpadd>${U('tpAdd')}</button>${L0.length ? '' : `<p class="mini">${U('tpNone')}</p>`}`;
+  else h += `<button class="btn" data-tpnew>+ ${U('tpAdd')}</button>`;
+  return h + `</section>`;
+}
+function tapeClick(t) {
+  if (t.dataset.tphow) { TPF.how = t.dataset.tphow; $$('[data-tphow]').forEach(b => b.setAttribute('aria-pressed', b === t)); return true; }
+  if (t.dataset.tpnew != null) { TPF = { how: 'solo', open: true }; renderPerfil(); return true; }
+  if (t.dataset.tpadd != null) { const w = (($('[data-tpw]') || {}).value || '').trim(); if (!w) { $('[data-tpw]').focus(); return true; } S.prof.tape = (S.prof.tape || []).concat({ w, why: (($('[data-tpy]') || {}).value || '').trim(), how: TPF.how }); TPF = { how: 'solo', open: false }; persist('prof'); renderPerfil(); return true; }
+  if (t.dataset.tpdel) { S.prof.tape.splice(+t.dataset.tpdel, 1); persist('prof'); renderPerfil(); return true; }
+  return false;
+}
+/* ----- tolerância à dor (só comissão) ----- */
+let TOL = {}, KPUB = {};
+const TOLK = ['alta', 'media', 'baja'];
+const dorThr = id => ({ alta: 3, media: 2, baja: 1 })[TOL[id]] || 2;
+function tapesDayHTML() {
+  const ps = TEAM || [], next = Object.keys(KPUB).sort().find(d => d >= TODAY);
+  let rows = [], title;
+  if (next) { title = `${U('tpDay')} · ${UI.days[LIX()][dowOf(next)]} ${br(next)}`; for (const t of KPUB[next].teams || []) for (const x of t.s || []) { const p = ps.find(q => q.id === x.id); if (!p || !(p.tape || []).length) continue; const r = rows.find(y => y.p === p); if (r) r.sub += ` / ${esc(t.n)} · ${x.n}`; else rows.push({ p, sub: `${esc(t.n)} · ${x.n}` }); } }
+  else { title = U('tpAll'); rows = ps.filter(p => (p.tape || []).length).map(p => ({ p, sub: esc(p.pos || '') })); }
+  const rank = p => Math.min(...p.tape.map(x => TPH.indexOf(x.how || 'solo')));
+  rows.sort((a, b) => rank(a.p) - rank(b.p));
+  return `<section class="card tpd"><h3>🩹 ${title}</h3>${rows.length ? rows.map(r => `<button class="kalp" data-eqp="${esc(r.p.id)}"><b>${esc(r.p.name || '–')} <small>${r.sub}</small></b><span>${r.p.tape.map(tapeLine).join('<br>')}</span></button>`).join('') : `<p class="mini">${U('tpNoDay')}</p>`}</section>`;
 }
 
 /* ----- perfil ----- */
@@ -2443,6 +2489,7 @@ function renderPerfil() {
     h += `</section>`;
     if (window.__nutriUp && p.plan !== 'curda' && (fullPlan(S.plan) || {}).days) h += nutriCardHTML();
     if (p.plan === 'curda' || (fullPlan(S.plan) || {}).days) h += compCardHTML();
+    h += tapeCardHTML();
   }
   if (p) h += `<p class="mini">${window.__noAI ? U('shareTx2') : U('shareTx')}</p>`;
   if (window.__logout) h += `<p class="mini">${esc(window.__email || '')}</p><button class="btn" data-logout>${U('logout')}</button>`;
@@ -2453,6 +2500,7 @@ $('#v-perfil').addEventListener('click', e => {
   if (t.dataset.role) { if (S.prof) { S.prof.role = t.dataset.role; persist('prof'); setPlan(planFor()); renderAll(); return; } PF.role = t.dataset.role; PF.name = ($('[data-pf=name]') || {}).value || PF.name; PF.pos = ($('[data-pf=pos]') || {}).value || PF.pos; renderPerfil(); return; }
   if (t.dataset.pfsave != null) { const name = ($('[data-pf=name]') || {}).value || ''; if (!name.trim()) { $('[data-pf=name]').focus(); return; } S.prof = { name: name.trim(), pos: (($('[data-pf=pos]') || {}).value || '').trim(), role: PF.role, plan: null, maxes: {}, posns: PF.role === 'coach' ? [] : PF.posns || [] }; persist('prof'); setPlan(planFor()); booted = true; renderAll(); if (location.hash === '#perfil') route(); else location.hash = '#perfil'; return; }
   if (t.dataset.pfpos) { const o = S.prof || PF, n = +t.dataset.pfpos, c = o.posns || []; if (!S.prof) { PF.name = ($('[data-pf=name]') || {}).value || PF.name; PF.pos = ($('[data-pf=pos]') || {}).value || PF.pos; } o.posns = c.includes(n) ? c.filter(x => x !== n) : [...c, n].sort((a, b) => a - b); if (S.prof) persist('prof'); renderPerfil(); return; }
+  if (tapeClick(t)) return;
   if (t.dataset.logout != null) { window.__logout(); return; }
   if (cmClick(t)) return;
   if (t.dataset.impopen != null) { PICK = false; IMP.open = true; IMP.files = []; IMP.msg = ''; renderPerfil(); return; }
@@ -2495,6 +2543,7 @@ async function loadTeam() {
     if (uid && S.prof && S.prof.role !== 'coach' && !ps.some(p => p.id === uid)) { const mine = { id: uid, ...S.prof, days: {} }; for (const k in S.d) mine.days[k] = S.d[k]; ps.push(mine); }
     TEAM = ps.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   } catch (e) { TEAM = TEAM || []; }
+  try { const [a, b] = await withTime(Promise.all([db.collection('kinetol').get(), db.collection('pub').get()])); TOL = {}; for (const d of a.docs) if (d.id === 'all') TOL = d.data() || {}; KPUB = {}; for (const d of b.docs) KPUB[d.id] = d.data(); } catch (e) {}
   eqBusy = false; if (!$('#v-equipe').hidden) renderEquipe();
 }
 function renderEquipe() {
@@ -2515,8 +2564,9 @@ function renderEquipe() {
       if (kineOn(p.kine)) h += `<section class="card"><h3>🩺 ${U('kT')}</h3><p>${kineLine(p.kine)}</p></section>`;
       el.innerHTML = h; return;
     }
-    if (SPEC() === 'kine') { const al = kineAlerts(p); h += kineCardHTML(p); if (al.length) h += `<section class="card kal"><h3>⚠️ ${U('kAl')}</h3><ul>${al.map(x => `<li>${x}</li>`).join('')}</ul></section>`; }
-    else if (kineOn(p.kine) || ((p.kine || {}).hist || []).length) h += `<section class="card kb ${p.kine.status}"><p>🩺 <b>${U('kT')}</b></p>${kineOn(p.kine) ? `<p>${kineLine(p.kine)}</p>` : `<p>${KDOT.disponible} ${kName('disponible')}</p>`}${kineHist(p.kine)}</section>`;
+    if (SPEC() === 'kine') { const al = kineAlerts(p); h += `<section class="card"><h3>${U('tolT')}</h3><p class="mini">${U('tolTx')}</p><div class="seg kseg">${TOLK.map(k => `<button data-tol="${k}" aria-pressed="${(TOL[p.id] || 'media') === k}">${UI.tolK[k][LIX()]}</button>`).join('')}</div></section>`; h += kineCardHTML(p); if (al.length) h += `<section class="card kal"><h3>⚠️ ${U('kAl')}</h3><ul>${al.map(x => `<li>${x}</li>`).join('')}</ul></section>`; }
+    if (SPEC() !== 'nutri' && (p.tape || []).length) h += `<section class="card"><h3>🩹 ${U('tpT')}</h3><ul class="kh">${p.tape.map(x => `<li>${tapeLine(x)}</li>`).join('')}</ul></section>`;
+    if (SPEC() === 'kine') {} else if (kineOn(p.kine) || ((p.kine || {}).hist || []).length) h += `<section class="card kb ${p.kine.status}"><p>🩺 <b>${U('kT')}</b></p>${kineOn(p.kine) ? `<p>${kineLine(p.kine)}</p>` : `<p>${KDOT.disponible} ${kName('disponible')}</p>`}${kineHist(p.kine)}</section>`;
     const ac = acwrOf(p.days), ad = adherenceOf(p);
     h += `<section class="card"><div class="kpis"><div class="${acwrCls(ac.r)}"><b>${ac.r != null ? fk(Math.round(ac.r * 100) / 100) : '–'}</b><small>ACWR</small></div><div><b>${ac.a || '–'}</b><small>${U('acute')}</small></div><div><b>${ac.ch || '–'}</b><small>${U('chronic')}</small></div><div><b>${ad ? ad.pct + '%' : '–'}</b><small>${U('adh')}${ad ? ` ${ad.done}/${ad.plan}` : ''}</small></div></div><p class="mini">${ac.r == null ? U('acwrNone') : ac.r > 1.5 ? U('acwrBad') : ac.r > 1.3 ? U('acwrHigh') : ac.r < 0.8 ? U('acwrLow') : U('acwrOk')}</p><p class="mini">${U('acwrHelp')}</p></section>`;
     const prs = []; for (const k of Object.keys(p.days).sort().reverse()) for (const id in p.days[k].t || {}) for (const sx of p.days[k].t[id].L || []) if (sx && sx.pr) prs.push({ k, n: nameOf(k, id, p.days), kg: sx.kg, r: sx.r });
@@ -2538,7 +2588,7 @@ function renderEquipe() {
   }
   if (SPEC() === 'kine') { const al = TEAM.map(p => ({ p, a: kineAlerts(p) })).filter(x => x.a.length); var KAL = al.length ? `<section class="card kal"><h3>⚠️ ${U('kAl')}</h3>${al.map(x => `<button class="kalp" data-eqp="${esc(x.p.id)}"><b>${esc(x.p.name || '–')}</b><span>${x.a.join('<br>')}</span></button>`).join('')}</section>` : `<p class="mini">✓ ${U('kNoAl')}</p>`; }
   let h = `<div class="eqh"><h2 class="pt">${U(SPEC() === 'nutri' ? 'stNut' : SPEC() === 'kine' ? 'stKine' : 'team')}</h2><button class="btn" data-eqre>${eqBusy ? '…' : U('refresh')}</button></div><p class="mini" style="margin:-4px 0 10px">${U(SPEC() === 'nutri' ? 'stNutTx' : SPEC() === 'kine' ? 'stKineTx' : 'eqTx')}</p>`;
-  if (SPEC() === 'kine') h += KAL;
+  if (SPEC() === 'kine') h += KAL + tapesDayHTML();
   if (!TEAM.length) h += `<p class="note">${U('eqEmpty')}</p>`;
   h += TEAM.map(p => { const ks = Object.keys(p.days); const wk = ks.filter(k => k >= wk0 && k < addDays(wk0, 7)); const ua = wk.reduce((a, k) => a + (uaOf(p.days[k]) || 0), 0); const ses = wk.filter(k => p.days[k].done || p.days[k].borg != null).length; const last = ks.filter(k => { const D = p.days[k]; return D.done || D.borg != null || Object.keys(D.t || {}).length; }).sort().pop();
     const ac = acwrOf(p.days), wbK = Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -3) && wbSum(p.days[k].wb) != null).sort().pop(), wbT = wbK ? p.days[wbK].wb : null;
@@ -2562,6 +2612,7 @@ $('#v-equipe').addEventListener('click', e => {
   const sp = eqSel && TEAM && TEAM.find(x => x.id === eqSel);
   if (sp && SPEC() === 'nutri') { if (withSubj(sp, () => cmClick(t))) return; if (t.dataset.nutrm) { sp.nutri.files.splice(+t.dataset.nutrm, 1); saveFor(sp, 'nutri', sp.nutri); renderEquipe(); return; } }
   if (sp && SPEC() === 'kine') {
+    if (t.dataset.tol) { TOL[sp.id] = t.dataset.tol; const snap = JSON.parse(JSON.stringify(TOL)); snap.u = Date.now(); db.collection('kinetol').doc('all').set(snap).then(() => setCloud('nuvem')).catch(() => toast(U('stFail'))); renderEquipe(); return; }
     if (t.dataset.kst) { $$('[data-kst]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
     if (t.dataset.ksave != null) { const st = ($('[data-kst][aria-pressed=true]') || {}).dataset?.kst || 'disponible', v = k => (($(`[data-kf=${k}]`) || {}).value || '').trim();
       const K = { status: st, area: v('area'), since: v('since') || (st === 'disponible' ? '' : TODAY), restr: v('restr'), notes: v('notes'), src: staffName() };
