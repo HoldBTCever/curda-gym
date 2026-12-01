@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1c1414">
+<meta name="theme-color" content="#1c1414"><link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>CURDA Gym</title>
 <meta name="apple-mobile-web-app-title" content="CURDA Gym">
@@ -284,6 +284,7 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .xsub{font-weight:800;margin:12px 0 2px}.xpp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.xpp div:first-child{display:flex;flex-direction:column}.xpp small{color:var(--mut);font-size:12px}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .xpc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;margin:4px 0}.xpc button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;color:var(--ink)}.xpc button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .conv{background:var(--okbg);border-left:5px solid var(--ok)}.conv p{margin:2px 0}.plab{margin:10px 0 2px}
+.avisos{padding-bottom:6px}.avisos>h3{margin-bottom:4px}.avisos>.card{box-shadow:none;border:0;border-top:1px solid var(--line);border-left:0;border-radius:0;margin:0;padding:10px 0 6px;background:none}.avisos>.card.conv p:first-child{color:var(--ok)}.avisos>.card.kb.limitado,.avisos>.card.kb.lesionado{background:none}.avisos>details.card summary{padding:0}
 .xmode{margin-bottom:12px}.agw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.agw b{font-size:16px}
 .agd{padding:6px 0;border-top:1px solid var(--line)}.agd:first-child{border-top:0}.agd>b{display:block;font-size:14px;margin-bottom:2px}.agd.hoy>b{color:var(--gold)}
 .age{display:grid;grid-template-columns:52px 1fr auto;gap:6px;align-items:start;padding:4px 0;font-size:14px}.age .agt{font-weight:800;font-variant-numeric:tabular-nums}.age small{display:block;color:var(--mut);font-size:12px}.age button{border:0;background:none;font-size:18px;color:var(--mut)}
@@ -1151,6 +1152,12 @@ Object.assign(UI, {
   tpWarn: ['Se você precisa do kinesio para a bandagem, é sua obrigação chegar no horário marcado para a bandagem, ou o mais cedo possível.', 'Si necesitás al kinesio para vendarte, es tu obligación llegar al horario fijado para el vendaje, o lo más temprano posible.', 'If you need the physio to tape you, it is your duty to arrive at the strapping time, or as early as possible.'],
   tpNoTime: ['Horário da bandagem: a confirmar na agenda.', 'Horario de vendaje: a confirmar en la agenda.', 'Strapping time: to be confirmed in the schedule.'],
 });
+Object.assign(UI, {
+  avT: ['Avisos', 'Avisos', 'Notices'],
+  bkT: ['Cópia de segurança', 'Copia de seguridad', 'Backup'], bkTx: ['O plano grátis do banco não guarda cópias. Baixe um arquivo com todos os dados uma vez por semana e guarde no Drive ou no e-mail.', 'El plan gratis de la base no guarda copias. Descargá un archivo con todos los datos una vez por semana y guardalo en Drive o en el mail.', 'The free database plan keeps no backups. Download a file with all data once a week and keep it in Drive or email.'],
+  bkNever: ['Ainda não foi feita nenhuma', 'Todavía no se hizo ninguna', 'None made yet'], bkLast: ['Última neste aparelho:', 'Última en este equipo:', 'Last on this device:'], bkDays: ['dias atrás', 'días atrás', 'days ago'],
+  bkDue: ['Está na hora de baixar uma cópia nova.', 'Ya toca descargar una copia nueva.', 'Time to download a new copy.'], bkB: ['Baixar cópia (arquivo .json)', 'Descargar copia (archivo .json)', 'Download backup (.json)'], bkOk: ['Cópia baixada.', 'Copia descargada.', 'Backup downloaded.'],
+});
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
 const START = '2026-11-30';
@@ -1651,7 +1658,8 @@ function renderTreino() {
   if (P.empty) { $('#v-treino').innerHTML = emptyPlanHTML(); return; }
   const dk = dateOf(selW, selDow), ses = sesW(selW, selDow), D = day(dk), w = selW;
   const wk = P.weeks[w - 1];
-  let h = convBanner() + matchFormHTML() + kineBanner() + weekCardHTML() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
+  const av = [convBanner(), kineBanner(), weekCardHTML()].filter(Boolean);
+  let h = (av.length ? `<section class="card avisos"><h3>🔔 ${U('avT')}</h3>${av.join('')}</section>` : '') + matchFormHTML() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
     <div class="chips dy">${[1, 2, 3, 4, 5, 6, 0].map(d => { const k = dateOf(w, d); const dd = S.d[k]; return `<button data-d="${d}" aria-pressed="${d === selDow}" class="${k === TODAY ? 'today' : ''}${dd && dd.done ? ' fin' : ''}">${UI.dshort[LIX()][d]}<small>${br(k)}</small></button>`; }).join('')}</div>`;
   if (realWeek > nW() && w === nW()) h += `<p class="note">${P.builtin ? U('noWeeks') : U('noWeeks2')}</p>`;
   const fl = P.flex && P.flex[w];
@@ -2352,7 +2360,7 @@ async function addNutri(list) {
     const img = /^image\//.test(f.type) || /\.(heic|jpe?g|png|webp)$/i.test(f.name);
     const b = img ? await shrink(f, 1800) : f;
     if (b.size > 5 * 1024 * 1024) { big = true; continue; }
-    S.nutri.files.push({ name: f.name, type: img ? 'image/jpeg' : (f.type || 'application/pdf'), data: await toDataURL(b) });
+    S.nutri.files.push(await nutriFile(uid, f.name, img ? 'image/jpeg' : (f.type || 'application/pdf'), b, null));
   }
   S.nutri.none = 0; NUTMSG = big ? U('nutBig') : ''; persist('nutri'); renderPerfil(); renderNutri();
 }
@@ -2363,11 +2371,17 @@ async function addNutriFor(p, list) {
     const img = /^image\//.test(f.type) || /\.(heic|jpe?g|png|webp)$/i.test(f.name);
     const b = img ? await shrink(f, 1800) : f;
     if (b.size > 5 * 1024 * 1024) { big = true; continue; }
-    N.files.push({ name: f.name, type: img ? 'image/jpeg' : (f.type || 'application/pdf'), data: await toDataURL(b), src: staffName() });
+    N.files.push(await nutriFile(p.id, f.name, img ? 'image/jpeg' : (f.type || 'application/pdf'), b, staffName()));
   }
   N.none = 0; NUTMSG = big ? U('nutBig') : ''; saveFor(p, 'nutri', N); renderEquipe();
 }
+async function nutriFile(pid, name, type, b, src) {
+  const o = { name, type }; if (src) o.src = src;
+  if (window.__store && pid) { try { o.sp = await window.__store.up(pid, name, b, type); return o; } catch (e) { console.warn(e); } }
+  o.data = await toDataURL(b); return o;
+}
 function openNF(f) {
+  if (f.sp && window.__store) { const w = window.open('', '_blank'); window.__store.url(f.sp).then(u => { if (w) w.location.href = u; else location.href = u; }).catch(() => { if (w) w.close(); toast(U('stFail')); }); return; }
   try { const [h, b64] = f.data.split(','); const bin = atob(b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     const url = URL.createObjectURL(new Blob([u8], { type: f.type })); const w = window.open(url, '_blank'); if (!w) location.href = url; } catch (e) {}
 }
@@ -2531,7 +2545,7 @@ $('#v-perfil').addEventListener('click', e => {
   if (t.dataset.pickcancel != null) { PICK = false; renderPerfil(); return; }
   if (t.dataset.std) { const k = t.dataset.std; S.plan = { std: k, start: STDP[k].start, title: STDP[k].title }; PICK = false; persist('plan'); setPlan(planFor()); renderAll(); setTimeout(() => { const n = $('#nutri'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return; }
   if (t.dataset.nutno != null) { S.nutri = { files: [], none: 1 }; persist('nutri'); renderPerfil(); return; }
-  if (t.dataset.nutrm) { S.nutri.files.splice(+t.dataset.nutrm, 1); if (!S.nutri.files.length) S.nutri.none = 0; persist('nutri'); renderPerfil(); renderNutri(); return; }
+  if (t.dataset.nutrm) { const [x] = S.nutri.files.splice(+t.dataset.nutrm, 1); if (x && x.sp && window.__store) window.__store.del(x.sp); if (!S.nutri.files.length) S.nutri.none = 0; persist('nutri'); renderPerfil(); renderNutri(); return; }
   if (t.dataset.impcancel != null) { IMP.open = false; IMP.files = []; IMP.msg = ''; renderPerfil(); return; }
   if (t.dataset.imprm) { IMP.files.splice(+t.dataset.imprm, 1); renderPerfil(); return; }
   if (t.dataset.impgo != null) { const x = $('[data-impextra]'); if (x) IMP.extra = x.value; runImport(); return; }
@@ -2562,7 +2576,10 @@ async function loadTeam() {
   try {
     const r = await withTime(db.collection('roster').get());
     const ps = r.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.role !== 'coach');
-    await Promise.all(ps.map(async p => { p.days = {}; try { const s = await withTime(db.collection('team/all/' + p.id).get()); for (const d of s.docs) if (d.id.startsWith('d-')) p.days[d.id.slice(2)] = d.data(); else if (d.id === 'plan') { p.planDoc = d.data() || {}; p.planT = (fullPlan(p.planDoc) || {}).title; } else if (d.id === 'nutri') p.nutri = d.data(); else if (d.id === 'comp') p.comp = d.data(); else if (d.id === 'kine') p.kine = d.data(); } catch (e) { p.err = 1; } }));
+    let all = null; if (db.collection('team/all').deep) { try { all = await withTime(db.collection('team/all').deep()); } catch (e) { all = null; } }
+    if (all) { const by = {}; for (const r of all) { const i = r.path.indexOf('/'); if (i < 0) continue; (by[r.path.slice(0, i)] = by[r.path.slice(0, i)] || []).push({ id: r.path.slice(i + 1), data: () => r.data }); }
+      for (const p of ps) { p.days = {}; for (const d of by[p.id] || []) { if (d.id.includes('/')) continue; if (d.id.startsWith('d-')) p.days[d.id.slice(2)] = d.data(); else if (d.id === 'plan') { p.planDoc = d.data() || {}; p.planT = (fullPlan(p.planDoc) || {}).title; } else if (d.id === 'nutri') p.nutri = d.data(); else if (d.id === 'comp') p.comp = d.data(); else if (d.id === 'kine') p.kine = d.data(); } } }
+    else await Promise.all(ps.map(async p => { p.days = {}; try { const s = await withTime(db.collection('team/all/' + p.id).get()); for (const d of s.docs) if (d.id.startsWith('d-')) p.days[d.id.slice(2)] = d.data(); else if (d.id === 'plan') { p.planDoc = d.data() || {}; p.planT = (fullPlan(p.planDoc) || {}).title; } else if (d.id === 'nutri') p.nutri = d.data(); else if (d.id === 'comp') p.comp = d.data(); else if (d.id === 'kine') p.kine = d.data(); } catch (e) { p.err = 1; } }));
     if (uid && S.prof && S.prof.role !== 'coach' && !ps.some(p => p.id === uid)) { const mine = { id: uid, ...S.prof, days: {} }; for (const k in S.d) mine.days[k] = S.d[k]; ps.push(mine); }
     TEAM = ps.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   } catch (e) { TEAM = TEAM || []; }
@@ -2622,19 +2639,21 @@ function renderEquipe() {
       const avg = gp.length ? Math.round(gp.reduce((a, b) => a + b, 0) / gp.length) : null;
       return `<button class="card eqp" data-eqp="${esc(p.id)}"><span class="av">${esc((p.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(p.name || '–')}${dot}</b><small>${l ? ['peso', 'grasa', 'musculo'].filter(k => cmVal(l, k) != null).map(k => `${cmName(k)} ${fk(cmVal(l, k))} ${CMU[k]}`).join(' · ') + ' · ' + br(l.d) : U('stNoEval')}</small>${avg != null ? `<span class="cmbar"><span style="width:${avg}%"></span></span>` : ''}</span><span class="eqs">${avg != null ? `<b>${avg}%</b><small>${U('cmGoals').toLowerCase()}</small>` : ''}${(p.nutri && (p.nutri.files || []).length) ? `<i class="chip good">📄 ${p.nutri.files.length}</i>` : `<i class="chip mid">${U('stNoPlan')}</i>`}</span></button>`; }
     return `<button class="card eqp" data-eqp="${esc(p.id)}"><span class="av">${esc((p.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(p.name || '–')}${dot}</b><small>${esc(p.pos || '')}${last ? ` · ${U('lastL')} ${br(last)}` : ''}</small></span><span class="eqs"><b>${ua || '–'}</b><small>${U('ua')} · ${ses} ${ses === 1 ? U('sesWk1') : U('sesWk')}</small>${ac.r != null ? `<i class="chip ${acwrCls(ac.r)}">ACWR ${fk(Math.round(ac.r * 100) / 100)}</i>` : ''}${wbSum(wbT) != null ? `<i class="chip ${wbLow(wbT) ? 'mid' : 'good'}">🩺 ${wbSum(wbT)}/20</i>` : ''}</span></button>`; }).join('');
+  if (window.__dump && window.__role === 'admin') { let last = 0; try { last = +localStorage.getItem('curda-bk') || 0; } catch (e) {} const dd = last ? Math.floor((Date.now() - last) / 864e5) : null; h += `<section class="card bk"><h3>💾 ${U('bkT')}</h3><p class="mini">${U('bkTx')} ${dd == null ? U('bkNever') : U('bkLast') + ' ' + (dd === 0 ? U('agToday') : dd + ' ' + U('bkDays'))}.</p>${dd == null || dd >= 7 ? `<p class="tpwarn">⚠️ ${U('bkDue')}</p>` : ''}<button class="btn" data-bk>${U('bkB')}</button></section>`; }
   if (window.__invite && canInvite()) h += `<section class="card inv"><h3>${U('invT')}</h3><p class="mini">${U('invTx')}</p>${INV.link ? `<p class="mini"><b>${U('invAs')}: ${U('invR_' + INV.r)}</b></p>` : `<div class="seg invr">${['coach', 'nutri', 'kine'].map(r => `<button data-invr="${r}" aria-pressed="${INV.r === r}">${U('invR_' + r)}</button>`).join('')}</div>`}${INV.link ? `<input type="text" readonly value="${esc(INV.link)}" data-invl><div class="row2"><button class="btn pri" data-invcopy>📋 ${U('invCopy')}</button>${navigator.share ? `<button class="btn" data-invshare>📤 ${U('invShare')}</button>` : ''}</div><button class="btn" data-invagain>${U('invAgain')}</button>` : `<button class="btn" data-invnew ${INV.busy ? 'disabled' : ''}>${INV.busy ? '…' : U('invNew')}</button>`}${INV.msg ? `<p class="mini" role="status">${esc(INV.msg)}</p>` : ''}</section>`;
   el.innerHTML = h;
 }
 let INV = { link: '', busy: false, msg: '', r: 'coach' };
 $('#v-equipe').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.bk != null) { t.disabled = true; window.__dump().then(rows => { const b = new Blob([JSON.stringify({ app: 'CURDA Gym', at: new Date().toISOString(), docs: rows })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'curda-gym-copia-' + TODAY + '.json'; document.body.appendChild(a); a.click(); a.remove(); try { localStorage.setItem('curda-bk', Date.now()); } catch (e) {} toast(U('bkOk')); renderEquipe(); }).catch(() => { toast(U('stFail')); t.disabled = false; }); return; }
   if (t.dataset.invr) { INV = { link: '', busy: false, msg: '', r: t.dataset.invr }; renderEquipe(); return; }
   if (t.dataset.invnew != null) { const r = INV.r; INV = { link: '', busy: true, msg: '', r }; renderEquipe(); window.__invite(r).then(l => { INV = { link: l, busy: false, msg: '', r }; }).catch(() => { INV = { link: '', busy: false, msg: U('invFail'), r }; }).then(renderEquipe); return; }
   if (t.dataset.invagain != null) { INV = { link: '', busy: false, msg: '', r: INV.r }; renderEquipe(); return; }
   if (t.dataset.invcopy != null) { const inp = $('[data-invl]'); (navigator.clipboard ? navigator.clipboard.writeText(INV.link) : Promise.reject()).catch(() => { inp.select(); document.execCommand('copy'); }).finally(() => { INV.msg = U('invCopied'); renderEquipe(); }); return; }
   if (t.dataset.invshare != null) { navigator.share({ title: 'CURDA Gym', text: U('invShareTx'), url: INV.link }).catch(() => {}); return; }
   const sp = eqSel && TEAM && TEAM.find(x => x.id === eqSel);
-  if (sp && SPEC() === 'nutri') { if (withSubj(sp, () => cmClick(t))) return; if (t.dataset.nutrm) { sp.nutri.files.splice(+t.dataset.nutrm, 1); saveFor(sp, 'nutri', sp.nutri); renderEquipe(); return; } }
+  if (sp && SPEC() === 'nutri') { if (withSubj(sp, () => cmClick(t))) return; if (t.dataset.nutrm) { const [x] = sp.nutri.files.splice(+t.dataset.nutrm, 1); if (x && x.sp && window.__store) window.__store.del(x.sp); saveFor(sp, 'nutri', sp.nutri); renderEquipe(); return; } }
   if (sp && SPEC() === 'kine') {
     if (t.dataset.tol) { TOL[sp.id] = t.dataset.tol; const snap = JSON.parse(JSON.stringify(TOL)); snap.u = Date.now(); db.collection('kinetol').doc('all').set(snap).then(() => setCloud('nuvem')).catch(() => toast(U('stFail'))); renderEquipe(); return; }
     if (t.dataset.kst) { $$('[data-kst]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
@@ -2945,9 +2964,21 @@ window.__nutriUp = true;
           if (error) throw error;
           return { docs: data.filter(r => !r.path.slice(pre.length).includes('/')).map(r => ({ id: r.path.slice(pre.length), data: () => r.data })) };
         },
+        deep: async () => {
+          const pre = path + '/';
+          const { data, error } = await sb.from('docs').select('path,data').like('path', pre.replace(/[%_\\]/g, '\\$&') + '%');
+          if (error) throw error;
+          return data.map(r => ({ path: r.path.slice(pre.length), data: r.data }));
+        },
         doc: id => ({ set: async v => { const { error } = await sb.from('docs').upsert({ path: path + '/' + id, owner: ownerOf(path + '/' + id), data: v, updated_at: new Date().toISOString() }); if (error) throw error; } }),
       }),
     };
+    window.__store = {
+      up: async (pid, name, blob, type) => { const key = pid + '/' + Date.now() + '-' + name.normalize('NFD').replace(/[^\w.-]+/g, '_').slice(-60); const { error } = await sb.storage.from('nutri').upload(key, blob, { contentType: type, upsert: false }); if (error) throw error; return key; },
+      url: async key => { const { data, error } = await sb.storage.from('nutri').createSignedUrl(key, 600); if (error) throw error; return data.signedUrl; },
+      del: async key => { try { await sb.storage.from('nutri').remove([key]); } catch (e) {} },
+    };
+    window.__dump = async () => { const { data, error } = await sb.from('docs').select('path,data,updated_at'); if (error) throw error; return data; };
     const USER = { id: async () => uid, isOwner: async () => role === 'admin' };
     window.claude = { use: async n => n === 'db' ? DB : n === 'user' ? USER : null };
     window.__logout = async () => { await sb.auth.signOut(); try { localStorage.removeItem('curda-app-v1'); } catch (e) {} location.reload(); };
