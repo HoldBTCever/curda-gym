@@ -1364,7 +1364,8 @@ const TABICON = {
   cronometro: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
   nutricao: '<path d="M7 2v8a3 3 0 0 0 6 0V2M10 2v20M18 2c-2 2-3 5-3 8h3v12"/>',
   equipe: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-6 6.5-6s6 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2c3 0 5 2 5.5 5.3"/>' };
-const role = () => !S.prof ? null : S.prof.role === 'coach' ? 'coach' : 'player';
+const canCoach = () => window.__role === undefined || !!window.__role;
+const role = () => !S.prof ? null : S.prof.role === 'coach' && canCoach() ? 'coach' : 'player';
 function myTabs() { if (!booted) return []; const r = role(); if (!r) return []; if (r === 'coach') return ['equipe', 'cronometro']; return isOwn ? ['treino', 'cronometro', 'nutricao', 'equipe'] : ['treino', 'cronometro', 'nutricao']; }
 function route() {
   const h = (location.hash || '').slice(1), tabs = myTabs();
@@ -2243,13 +2244,14 @@ function planPreview(pl) {
 
 /* ----- perfil ----- */
 let PF = { role: null };
+if (window.__role === 'coach') PF.role = 'coach'; else if (window.__role !== undefined && !window.__role) PF.role = 'player';
 function renderPerfil() {
   const p = S.prof, el = $('#v-perfil'); if (!el) return;
   const r = p ? p.role : PF.role;
   let h = '';
   if (!p) h += `<section class="hero"><p class="eyebrow">CURDA 2027</p><h2>${U('welcome')}</h2><p>${U('welcomeTx')}</p></section>`;
   else h += `<h2 class="pt">${U('perfilT')}</h2>`;
-  h += `<section class="card pf"><h3>${U('whoT')}</h3><div class="seg"><button data-role="player" aria-pressed="${r === 'player'}">${U('rolePlayer')}</button><button data-role="coach" aria-pressed="${r === 'coach'}">${U('roleCoach')}</button></div>
+  h += `<section class="card pf"><h3>${U('whoT')}</h3>${canCoach() ? `<div class="seg"><button data-role="player" aria-pressed="${r === 'player'}">${U('rolePlayer')}</button><button data-role="coach" aria-pressed="${r === 'coach'}">${U('roleCoach')}</button></div>` : ''}
     <label>${U('nameL')}<input type="text" data-pf="name" value="${esc(p ? p.name : PF.name || '')}" autocomplete="name"></label>
     ${r !== 'coach' ? `<label>${U('posL')}<input type="text" data-pf="pos" value="${esc(p ? p.pos || '' : PF.pos || '')}" placeholder="${U('posPh')}"></label>` : ''}
     ${!p ? `<button class="btn pri" data-pfsave ${r ? '' : 'disabled'}>${U('continue')}</button>` : `<p class="mini">${U('autoSave')}</p>`}</section>`;
@@ -2398,7 +2400,8 @@ function planFor() {
   if (fp && fp.days) { try { return compile(fp, S.prof); } catch (e) { console.warn(e); } }
   return { start: mondayOf(TODAY), weeks: [{ n: 1, et: '', r: '' }], sess: {}, empty: true };
 }
-function boot() { booted = true; setPlan(planFor()); renderAll(); route(); }
+function boot() { if (S.prof && S.prof.role === 'coach' && !canCoach()) { S.prof.role = 'player'; persist('prof'); }
+  booted = true; setPlan(planFor()); renderAll(); route(); }
 $('#langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LANG = b.dataset.lang; S.cfg.lang = LANG; try { localStorage.setItem('curda-lang', LANG); } catch (e) {} persist('cfg'); renderAll(); });
 loadTimer('int15');
 $('#v-carregando').innerHTML = `<p class="loading">${U('loading')}</p>`;
@@ -2461,6 +2464,7 @@ window.__nutriUp = true;
     $('#login').hidden = true;
     const uid = session.user.id; window.__email = session.user.email;
     let role = null; try { const r = await sb.rpc('my_role'); role = r.data || null; } catch (e) {}
+    window.__role = role;
     const DB = {
       collection: path => ({
         get: async () => {
