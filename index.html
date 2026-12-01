@@ -275,6 +275,15 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .kdot{font-style:normal;font-size:11px;margin-left:6px}.src{color:var(--mut);font-style:italic}
 .kal ul{margin:4px 0;padding-left:18px}.kalp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:8px 0;font:inherit;color:inherit}.kalp span{font-size:13px;color:var(--mut)}
 .eqp .cmbar{display:block;margin-top:4px;max-width:160px}
+.xav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.xav div{background:var(--band);border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;text-align:center}.xav b{font-size:12px}.xav span{font-size:20px;font-weight:800}.xav small{font-size:11px;white-space:nowrap}
+.xnew{align-items:center;margin-bottom:10px}.xnew input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px;font:inherit;color:var(--ink)}
+.xst{border-radius:10px;padding:8px 10px;font-size:14px;margin:4px 0 10px}.xst.draft{background:var(--band)}.xst.chg{background:light-dark(#fdf6dc,#33290f)}.xst.pub{background:var(--okbg)}
+.xtm{grid-template-columns:repeat(3,1fr);margin-bottom:8px}.xtm button{font-size:13px;line-height:1.1}.xtm small{font-weight:500}
+.xrn input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;color:var(--ink);margin:4px 0 8px}
+.xr{display:grid;grid-template-columns:28px 1fr;gap:2px 8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.xr>b{grid-row:span 2;font-size:18px;text-align:center}.xr>span{font-size:12px;color:var(--mut)}.xr select{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;font-size:15px;color:var(--ink);padding:0 6px;width:100%}.xw{grid-column:2;font-size:12px;border-radius:6px;padding:2px 6px}.xw.bad{background:var(--warnbg);color:var(--warn)}.xw.mid{background:light-dark(#fdf6dc,#33290f)}
+.xsub{font-weight:800;margin:12px 0 2px}.xpp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.xpp div:first-child{display:flex;flex-direction:column}.xpp small{color:var(--mut);font-size:12px}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.xpc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;margin:4px 0}.xpc button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;color:var(--ink)}.xpc button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.conv{background:var(--okbg);border-left:5px solid var(--ok)}.conv p{margin:2px 0}.plab{margin:10px 0 2px}
 .man textarea{min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font:inherit;font-size:14px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -286,6 +295,7 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
   <div id="v-cronometro" hidden></div>
   <div id="v-nutricao" hidden></div>
   <div id="v-equipe" hidden></div>
+  <div id="v-escala" hidden></div>
   <div id="v-perfil" hidden></div>
   <div id="v-carregando" hidden></div>
 </main>
@@ -1051,6 +1061,25 @@ Object.assign(UI, {
   kHist: ['Histórico de lesões', 'Historial de lesiones', 'Injury history'],
   invAgain: ['Gerar outro link', 'Generar otro link', 'Create another link'],
 });
+UI.tab.escala = ['Escalação', 'Convocatoria', 'Line-up'];
+Object.assign(UI, {
+  posN: { 1: ['Pilar esquerdo', 'Pilar izquierdo', 'Loosehead prop'], 2: ['Hooker', 'Hooker', 'Hooker'], 3: ['Pilar direito', 'Pilar derecho', 'Tighthead prop'], 4: ['Segunda linha', 'Segunda línea', 'Lock'], 5: ['Segunda linha', 'Segunda línea', 'Lock'], 6: ['Asa', 'Ala', 'Flanker'], 7: ['Asa', 'Ala', 'Flanker'], 8: ['Oitavo', 'Octavo', 'Number 8'], 9: ['Scrum-half', 'Medio scrum', 'Scrum-half'], 10: ['Abertura', 'Apertura', 'Fly-half'], 11: ['Ponta', 'Wing', 'Wing'], 12: ['Primeiro centro', 'Primer centro', 'Inside centre'], 13: ['Segundo centro', 'Segundo centro', 'Outside centre'], 14: ['Ponta', 'Wing', 'Wing'], 15: ['Fullback', 'Fullback', 'Fullback'] },
+  posG: { pil: ['Pilares', 'Pilares', 'Props'], hk: ['Hookers', 'Hookers', 'Hookers'], seg: ['Segunda linha', 'Segunda línea', 'Locks'], ter: ['Terceira linha', 'Tercera línea', 'Back row'], med: ['Scrum-half', 'Medio scrum', 'Scrum-half'], ape: ['Abertura', 'Apertura', 'Fly-half'], cen: ['Centros', 'Centros', 'Centres'], wng: ['Pontas', 'Wings', 'Wings'], fb: ['Fullback', 'Fullback', 'Fullback'] },
+  xT: ['Escalação', 'Convocatoria', 'Line-up'], xAv: ['Disponíveis por posição', 'Disponibles por puesto', 'Available by position'],
+  xAvTx: ['Conta cada jogador em todas as posições que ele joga. Estado da kinesiologia: 🟢 disponível, 🟡 limitado, 🔴 lesionado.', 'Cuenta a cada jugador en todos los puestos que juega. Estado de kinesiología: 🟢 disponible, 🟡 limitado, 🔴 lesionado.', 'Each player counts in every position he plays. Physio status: 🟢 available, 🟡 limited, 🔴 injured.'],
+  xTeam: ['Equipe', 'Equipo', 'Team'], xNew: ['Nova data', 'Nueva fecha', 'New date'], xNone: ['Crie a data do jogo para montar a escalação.', 'Creá la fecha del partido para armar la convocatoria.', 'Create the match date to build the line-up.'],
+  xDraft: ['rascunho', 'borrador', 'draft'], xPubS: ['publicada', 'publicada', 'published'], xChg: ['mudou', 'con cambios', 'changed'],
+  xDraftTx: ['Rascunho: só a comissão técnica vê. Os jogadores só ficam sabendo quando você publicar.', 'Borrador: solo el cuerpo técnico lo ve. Los jugadores se enteran recién cuando publiques.', 'Draft: only staff can see it. Players find out only when you publish.'],
+  xChgTx: ['Você mudou a escalação depois de publicar. Os jogadores ainda veem a versão anterior até você publicar de novo.', 'Cambiaste la convocatoria después de publicarla. Los jugadores siguen viendo la versión anterior hasta que publiques de nuevo.', 'You changed it after publishing. Players still see the previous version until you publish again.'],
+  xPubTx: ['Publicada em', 'Publicada el', 'Published on'], xName: ['Nome da equipe', 'Nombre del equipo', 'Team name'],
+  xSub: ['Reserva', 'Suplente', 'Replacement'], xSubs: ['Reservas', 'Suplentes', 'Replacements'],
+  xPub: ['Publicar para os jogadores', 'Publicar a los jugadores', 'Publish to players'], xPubAgain: ['Publicar de novo', 'Publicar de nuevo', 'Publish again'], xPubOk: ['Publicada. Os convocados já veem no app.', 'Publicada. Los convocados ya lo ven en la app.', 'Published. Selected players can see it now.'],
+  xWa: ['Copiar para WhatsApp', 'Copiar para WhatsApp', 'Copy for WhatsApp'], xWaOk: ['Copiado. É só colar no WhatsApp.', 'Copiado. Pegalo en WhatsApp.', 'Copied. Paste it in WhatsApp.'],
+  xDup: ['também em', 'también en', 'also in'],
+  xPosT: ['Posições de cada jogador', 'Puestos de cada jugador', 'Positions of each player'], xPosTx: ['O jogador marca as dele no perfil. Aqui você pode mudar ou acrescentar; a sua escolha vale para a escalação.', 'El jugador marca los suyos en el perfil. Acá podés cambiar o agregar; lo que elijas vale para la convocatoria.', 'Players mark their own in the profile. You can change or add here; your choice is what the line-up uses.'],
+  xEdit: ['Editar', 'Editar', 'Edit'], xOk: ['Pronto', 'Listo', 'Done'],
+  xConv: ['Convocado', 'Convocado', 'Selected'], xNum: ['nº', 'n.º', 'no.'], xMyPos: ['Em que posições você joga? (pode marcar mais de uma)', '¿En qué puestos jugás? (podés marcar más de uno)', 'Which positions do you play? (you can pick more than one)'],
+});
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
 const START = '2026-11-30';
@@ -1357,10 +1386,12 @@ const withTime = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(
     try { isOwn = !!(await user.isOwner()); } catch (e) { isOwn = false; }
     if (S.uid && S.uid !== uid) S = { cfg: { lang: S.cfg.lang }, d: {} };
     S.uid = uid; S.own = isOwn;
-    const [legacy, mine, ros] = await withTime(Promise.all([
+    const [legacy, mine, ros, pubs] = await withTime(Promise.all([
       db.collection('data/users/' + uid).get().catch(() => ({ docs: [] })),
       db.collection('team/all/' + uid).get().catch(() => ({ docs: [] })),
-      db.collection('roster').get().catch(() => ({ docs: [] }))]));
+      db.collection('roster').get().catch(() => ({ docs: [] })),
+      db.collection('pub').get().catch(() => ({ docs: [] }))]));
+    S.pub = {}; for (const d of pubs.docs) S.pub[d.id] = d.data();
     const inTeam = new Set(mine.docs.map(d => d.id));
     const take = (doc) => {
       const v = doc.data(); if (!v) return;
@@ -1403,8 +1434,9 @@ let wake = null;
 async function keepAwake(on) { try { if (on && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } else if (!on && wake) { await wake.release(); wake = null; } } catch (e) {} }
 
 /* ---------- navegação ---------- */
-const VIEWS = ['treino', 'cronometro', 'nutricao', 'equipe', 'perfil', 'carregando'];
+const VIEWS = ['treino', 'cronometro', 'nutricao', 'equipe', 'escala', 'perfil', 'carregando'];
 const TABICON = {
+  escala: '<path d="M8 3h8l4 3-2 4h-2v11H8V10H6L4 6z"/><path d="M10 13h4M10 16h4"/>',
   treino: '<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
   cronometro: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
   nutricao: '<path d="M7 2v8a3 3 0 0 0 6 0V2M10 2v20M18 2c-2 2-3 5-3 8h3v12"/>',
@@ -1413,13 +1445,13 @@ const canCoach = () => window.__role === undefined || !!window.__role;
 const SPEC = () => window.__role === 'nutri' || window.__role === 'kine' ? window.__role : null;
 const canInvite = () => window.__role === 'admin' || window.__role === 'coach';
 const role = () => !S.prof ? null : S.prof.role === 'coach' && canCoach() ? 'coach' : 'player';
-function myTabs() { if (!booted) return []; const r = role(); if (!r) return []; if (r === 'coach') return SPEC() ? ['equipe'] : ['equipe', 'cronometro']; return isOwn ? ['treino', 'cronometro', 'nutricao', 'equipe'] : ['treino', 'cronometro', 'nutricao']; }
+function myTabs() { if (!booted) return []; const r = role(); if (!r) return []; if (r === 'coach') return SPEC() ? ['equipe'] : window.__role ? ['equipe', 'escala', 'cronometro'] : ['equipe', 'cronometro']; return isOwn ? (window.__role === 'admin' || window.__role === 'coach' ? ['treino', 'nutricao', 'equipe', 'escala', 'cronometro'] : ['treino', 'cronometro', 'nutricao', 'equipe']) : ['treino', 'cronometro', 'nutricao']; }
 function route() {
   const h = (location.hash || '').slice(1), tabs = myTabs();
   let v = !booted ? 'carregando' : !role() ? 'perfil' : (VIEWS.includes(h) && h !== 'carregando' && (tabs.includes(h) || h === 'perfil')) ? h : tabs[0];
   for (const x of VIEWS) $('#v-' + x).hidden = x !== v;
   $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
-  if (v === 'equipe') renderEquipe(); if (v === 'perfil') renderPerfil();
+  if (v === 'equipe') renderEquipe(); if (v === 'escala') renderX(); if (v === 'perfil') renderPerfil();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
@@ -1546,7 +1578,7 @@ function renderTreino() {
   if (P.empty) { $('#v-treino').innerHTML = emptyPlanHTML(); return; }
   const dk = dateOf(selW, selDow), ses = sesW(selW, selDow), D = day(dk), w = selW;
   const wk = P.weeks[w - 1];
-  let h = kineBanner() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
+  let h = convBanner() + kineBanner() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
     <div class="chips dy">${[1, 2, 3, 4, 5, 6, 0].map(d => { const k = dateOf(w, d); const dd = S.d[k]; return `<button data-d="${d}" aria-pressed="${d === selDow}" class="${k === TODAY ? 'today' : ''}${dd && dd.done ? ' fin' : ''}">${UI.dshort[LIX()][d]}<small>${br(k)}</small></button>`; }).join('')}</div>`;
   if (realWeek > nW() && w === nW()) h += `<p class="note">${P.builtin ? U('noWeeks') : U('noWeeks2')}</p>`;
   const fl = P.flex && P.flex[w];
@@ -2341,6 +2373,7 @@ function renderPerfil() {
   h += `<section class="card pf"><h3>${U('whoT')}</h3>${canCoach() && !SPEC() ? `<div class="seg"><button data-role="player" aria-pressed="${r === 'player'}">${U('rolePlayer')}</button><button data-role="coach" aria-pressed="${r === 'coach'}">${U('roleCoach')}</button></div>` : ''}
     <label>${U('nameL')}<input type="text" data-pf="name" value="${esc(p ? p.name : PF.name || '')}" autocomplete="name"></label>
     ${r !== 'coach' || SPEC() ? `<label>${U(SPEC() ? 'stPos' : 'posL')}<input type="text" data-pf="pos" value="${esc(p ? p.pos || '' : PF.pos || '')}" placeholder="${U(SPEC() ? 'stPosPh' : 'posPh')}"></label>` : ''}
+    ${r !== 'coach' ? `<p class="mini plab">${U('xMyPos')}</p><div class="xpc">${Array.from({ length: 15 }, (_, i) => i + 1).map(n => `<button data-pfpos="${n}" aria-pressed="${((p ? p.posns : PF.posns) || []).includes(n)}" title="${UI.posN[n][LIX()]}">${n}</button>`).join('')}</div><p class="mini">${((p ? p.posns : PF.posns) || []).map(n => n + ' ' + UI.posN[n][LIX()]).join(' · ')}</p>` : ''}
     ${!p ? `<button class="btn pri" data-pfsave ${r ? '' : 'disabled'}>${U('continue')}</button>` : `<p class="mini">${U('autoSave')}</p>`}</section>`;
   if (p && p.role === 'coach') h += `<p class="note">${U(SPEC() === 'nutri' ? 'nutriTx' : SPEC() === 'kine' ? 'kineTx' : 'coachTx')}</p>`;
   if (p && p.role !== 'coach') {
@@ -2378,7 +2411,8 @@ function renderPerfil() {
 $('#v-perfil').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || t.disabled) return;
   if (t.dataset.role) { if (S.prof) { S.prof.role = t.dataset.role; persist('prof'); setPlan(planFor()); renderAll(); return; } PF.role = t.dataset.role; PF.name = ($('[data-pf=name]') || {}).value || PF.name; PF.pos = ($('[data-pf=pos]') || {}).value || PF.pos; renderPerfil(); return; }
-  if (t.dataset.pfsave != null) { const name = ($('[data-pf=name]') || {}).value || ''; if (!name.trim()) { $('[data-pf=name]').focus(); return; } S.prof = { name: name.trim(), pos: (($('[data-pf=pos]') || {}).value || '').trim(), role: PF.role, plan: null, maxes: {} }; persist('prof'); setPlan(planFor()); booted = true; renderAll(); if (location.hash === '#perfil') route(); else location.hash = '#perfil'; return; }
+  if (t.dataset.pfsave != null) { const name = ($('[data-pf=name]') || {}).value || ''; if (!name.trim()) { $('[data-pf=name]').focus(); return; } S.prof = { name: name.trim(), pos: (($('[data-pf=pos]') || {}).value || '').trim(), role: PF.role, plan: null, maxes: {}, posns: PF.role === 'coach' ? [] : PF.posns || [] }; persist('prof'); setPlan(planFor()); booted = true; renderAll(); if (location.hash === '#perfil') route(); else location.hash = '#perfil'; return; }
+  if (t.dataset.pfpos) { const o = S.prof || PF, n = +t.dataset.pfpos, c = o.posns || []; if (!S.prof) { PF.name = ($('[data-pf=name]') || {}).value || PF.name; PF.pos = ($('[data-pf=pos]') || {}).value || PF.pos; } o.posns = c.includes(n) ? c.filter(x => x !== n) : [...c, n].sort((a, b) => a - b); if (S.prof) persist('prof'); renderPerfil(); return; }
   if (t.dataset.logout != null) { window.__logout(); return; }
   if (cmClick(t)) return;
   if (t.dataset.impopen != null) { PICK = false; IMP.open = true; IMP.files = []; IMP.msg = ''; renderPerfil(); return; }
@@ -2500,6 +2534,87 @@ $('#v-equipe').addEventListener('click', e => {
   if (t.dataset.eqre != null) { loadTeam(); renderEquipe(); return; }
 });
 
+
+/* ----- escalação (head coach) ----- */
+const XS = { 16: [2], 17: [1], 18: [3], 19: [4, 5], 20: [6, 7, 8], 21: [9], 22: [10, 12, 13], 23: [11, 14, 15, 12, 13] };
+const POSG = [['pil', [1, 3]], ['hk', [2]], ['seg', [4, 5]], ['ter', [6, 7, 8]], ['med', [9]], ['ape', [10]], ['cen', [12, 13]], ['wng', [11, 14]], ['fb', [15]]];
+const posName = n => n > 15 ? U('xSub') : UI.posN[n][LIX()];
+function guessPos(t) { t = (t || '').toLowerCase(); const r = []; const T = [[/hooker|talonador/, 2], [/pilar|prop/, 1], [/segunda|lock/, 4], [/\bala\b|flanker|asa/, 6], [/octavo|oitavo|n[º°o]?\s?8|number 8/, 8], [/medio|scrum|half\b|9/, 9], [/apertura|abertura|fly/, 10], [/centro|centre|center/, 12], [/wing|ponta/, 11], [/full|zaguero/, 15]]; for (const [re, n] of T) if (re.test(t)) r.push(n); return r; }
+const canLineup = () => window.__role === 'admin' || window.__role === 'coach';
+let XP = null, XL = {}, XPUB = {}, XD = null, XT = 0, XBusy = false, XEdit = null, XMsg = '';
+const posOf = p => ((XP || {})[p.id] && XP[p.id].length ? XP[p.id] : (p.posns && p.posns.length ? p.posns : guessPos(p.pos)));
+const nextSat = () => { let d = TODAY; while (dowOf(d) !== 6) d = addDays(d, 1); return d; };
+async function loadX() {
+  if (!db || XBusy) return; XBusy = true;
+  try { const [a, b] = await withTime(Promise.all([db.collection('lineup').get(), db.collection('pub').get()]));
+    XL = {}; XPUB = {}; XP = {}; for (const d of a.docs) { if (d.id === 'pos') XP = d.data() || {}; else XL[d.id] = d.data(); } for (const d of b.docs) XPUB[d.id] = d.data();
+  } catch (e) { XP = XP || {}; }
+  XBusy = false; if (!TEAM) await loadTeam(); renderX();
+}
+function xSave(id, body) { if (!db) return; body.u = Date.now(); const snap = JSON.parse(JSON.stringify(body)), k = 'x:' + id; chains[k] = (chains[k] || Promise.resolve()).then(() => db.collection(id === 'pos' || !id.startsWith('pub:') ? 'lineup' : 'pub').doc(id.replace('pub:', '')).set(snap)).then(() => setCloud('nuvem')).catch(() => { setCloud('local'); toast(U('stFail')); }); }
+const newL = d => ({ d, teams: [1, 2, 3].map(i => ({ n: U('xTeam') + ' ' + i, s: Array(23).fill('') })), pubAt: 0, ed: 0 });
+const pName = id => ((TEAM || []).find(p => p.id === id) || {}).name || '?';
+function xWarn(L, ti, i) {
+  const id = L.teams[ti].s[i]; if (!id) return ''; const p = (TEAM || []).find(x => x.id === id) || {}, K = p.kine, w = [];
+  if (K && K.status === 'lesionado') w.push(`<span class="xw bad">🔴 ${kName('lesionado')}${K.area ? ' · ' + esc(K.area) : ''}</span>`);
+  else if (K && K.status === 'limitado') w.push(`<span class="xw mid">🟡 ${kName('limitado')}${K.restr ? ' · ' + esc(K.restr) : ''}</span>`);
+  L.teams.forEach((t, tj) => t.s.forEach((x, j) => { if (x === id && !(tj === ti && j === i)) w.push(`<span class="xw bad">⚠️ ${U('xDup')} ${esc(t.n)} (${j + 1})</span>`); }));
+  return w.join('');
+}
+function renderX() {
+  const el = $('#v-escala'); if (!el) return;
+  if (!db) { el.innerHTML = `<p class="note">${U('eqOffline')}</p>`; return; }
+  if (!XP || !TEAM) { el.innerHTML = `<p class="loading">${U('loading')}</p>`; loadX(); return; }
+  const ps = TEAM.slice();
+  let h = `<div class="eqh"><h2 class="pt">${U('xT')}</h2><button class="btn" data-xre>${XBusy ? '…' : U('refresh')}</button></div>`;
+  // disponibilidade por posição
+  h += `<section class="card"><h3>${U('xAv')}</h3><div class="xav">${POSG.map(([g, ns]) => { const inG = ps.filter(p => posOf(p).some(n => ns.includes(n))); const c = { disponible: 0, limitado: 0, lesionado: 0 }; inG.forEach(p => c[(p.kine && p.kine.status) || 'disponible']++); return `<div><b>${UI.posG[g][LIX()]}</b><span>${inG.length}</span><small>🟢 ${c.disponible} 🟡 ${c.limitado} 🔴 ${c.lesionado}</small></div>`; }).join('')}</div><p class="mini">${U('xAvTx')}</p></section>`;
+  // datas
+  const ds = Object.keys(XL).sort(); if (!XD) XD = ds.filter(d => d >= TODAY)[0] || ds[ds.length - 1] || null;
+  h += `<div class="chips xd">${ds.map(d => `<button data-xd="${d}" aria-pressed="${d === XD}">${UI.dshort[LIX()][dowOf(d)]} ${br(d)}<small>${XL[d].pubAt ? (XL[d].ed > XL[d].pubAt ? U('xChg') : '✓ ' + U('xPubS')) : U('xDraft')}</small></button>`).join('')}</div>
+    <div class="row2 xnew"><input type="date" data-xnd value="${nextSat()}"><button class="btn" data-xnew>${U('xNew')}</button></div>`;
+  const L = XD && XL[XD];
+  if (L) {
+    const st = !L.pubAt ? `<p class="xst draft">📝 ${U('xDraftTx')}</p>` : L.ed > L.pubAt ? `<p class="xst chg">✏️ ${U('xChgTx')}</p>` : `<p class="xst pub">✅ ${U('xPubTx')} ${br(new Date(L.pubAt).toISOString().slice(0, 10))}</p>`;
+    h += `<section class="card"><h3>${UI.days[LIX()][dowOf(L.d)]} ${br(L.d)}</h3>${st}<div class="seg xtm">${L.teams.map((t, i) => { const n = t.s.filter(Boolean).length; return `<button data-xt="${i}" aria-pressed="${i === XT}">${esc(t.n)}<small> ${n}/23</small></button>`; }).join('')}</div>
+      <label class="xrn">${U('xName')}<input type="text" data-xtn value="${esc(L.teams[XT].n)}"></label>
+      <div class="xl">${L.teams[XT].s.map((id, i) => { const n = i + 1, fit = n <= 15 ? [n] : XS[n];
+        const opts = ps.slice().sort((a, b) => (posOf(b).some(x => fit.includes(x)) - posOf(a).some(x => fit.includes(x))) || (a.name || '').localeCompare(b.name || ''));
+        return `${n === 16 ? `<p class="xsub">${U('xSubs')}</p>` : ''}<div class="xr"><b>${n}</b><span>${n <= 15 ? posName(n) : U('xSub')}</span><select data-xs="${i}"><option value="">–</option>${opts.map(p => `<option value="${esc(p.id)}"${p.id === id ? ' selected' : ''}>${p.kine && KDOT[p.kine.status] && p.kine.status !== 'disponible' ? KDOT[p.kine.status] + ' ' : ''}${esc(p.name || '–')}${posOf(p).length ? ' · ' + posOf(p).join('/') : ''}</option>`).join('')}</select>${xWarn(L, XT, i)}</div>`; }).join('')}</div>
+      <div class="row2"><button class="btn pri" data-xpub>${L.pubAt && L.ed <= L.pubAt ? U('xPubAgain') : U('xPub')}</button><button class="btn" data-xwa>📋 ${U('xWa')}</button></div>${XMsg ? `<p class="mini" role="status">${esc(XMsg)}</p>` : ''}</section>`;
+  } else h += `<p class="note">${U('xNone')}</p>`;
+  // posições de cada jogador
+  h += `<details class="card pv xpos"${XEdit ? ' open' : ''}><summary><b>${U('xPosT')}</b></summary><p class="mini">${U('xPosTx')}</p>${ps.map(p => `<div class="xpp"><div><b>${esc(p.name || '–')}</b><small>${posOf(p).map(n => n + ' ' + posName(n)).join(' · ') || '–'}</small></div>${XEdit === p.id ? `<div class="xpc">${Array.from({ length: 15 }, (_, i) => i + 1).map(n => `<button data-xpn="${n}" aria-pressed="${posOf(p).includes(n)}" title="${posName(n)}">${n}</button>`).join('')}</div><button class="btn" data-xpok>${U('xOk')}</button>` : `<button class="btn sm" data-xpe="${esc(p.id)}">${U('xEdit')}</button>`}</div>`).join('')}</details>`;
+  el.innerHTML = h;
+}
+function xText(L) {
+  let o = `*CURDA · ${UI.days[LIX()][dowOf(L.d)]} ${br(L.d)}*\n`;
+  for (const t of L.teams) { if (!t.s.some(Boolean)) continue; o += `\n*${t.n}*\n`; t.s.forEach((id, i) => { if (i === 15 && t.s.slice(15).some(Boolean)) o += `_${U('xSubs')}_\n`; if (id) o += `${i + 1}. ${pName(id)}\n`; }); }
+  return o.trim();
+}
+function xTouch(L) { L.ed = Date.now(); xSave(L.d, L); }
+$('#v-escala').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const L = XD && XL[XD];
+  if (t.dataset.xre != null) { XP = null; renderX(); return; }
+  if (t.dataset.xd) { XD = t.dataset.xd; XT = 0; XMsg = ''; renderX(); return; }
+  if (t.dataset.xnew != null) { const d = ($('[data-xnd]') || {}).value; if (!d) return; if (!XL[d]) { XL[d] = newL(d); xTouch(XL[d]); } XD = d; XT = 0; XMsg = ''; renderX(); return; }
+  if (t.dataset.xt) { XT = +t.dataset.xt; renderX(); return; }
+  if (t.dataset.xpub != null && L) { const at = Date.now(); const pub = { d: L.d, at, teams: L.teams.map(x => ({ n: x.n, s: x.s.map((id, i) => id ? { id, name: pName(id), n: i + 1 } : null).filter(Boolean) })) }; L.pubAt = at; L.ed = at; XPUB[L.d] = pub; xSave('pub:' + L.d, pub); xSave(L.d, L); XMsg = U('xPubOk'); renderX(); return; }
+  if (t.dataset.xwa != null && L) { const txt = xText(L); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { XMsg = U('xWaOk'); renderX(); }).catch(() => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); XMsg = U('xWaOk'); } catch (e) {} ta.remove(); renderX(); }); return; }
+  if (t.dataset.xpe) { XEdit = t.dataset.xpe; renderX(); return; }
+  if (t.dataset.xpn && XEdit) { const p = TEAM.find(x => x.id === XEdit); const cur = posOf(p).slice(), n = +t.dataset.xpn; const nx = cur.includes(n) ? cur.filter(x => x !== n) : [...cur, n].sort((a, b) => a - b); XP[XEdit] = nx; xSave('pos', XP); renderX(); return; }
+  if (t.dataset.xpok != null) { XEdit = null; renderX(); return; }
+});
+$('#v-escala').addEventListener('change', e => {
+  const t = e.target, L = XD && XL[XD]; if (!L) return;
+  if (t.dataset.xs != null) { L.teams[XT].s[+t.dataset.xs] = t.value; XMsg = ''; xTouch(L); renderX(); return; }
+  if (t.dataset.xtn != null) { L.teams[XT].n = t.value.trim() || L.teams[XT].n; xTouch(L); renderX(); return; }
+});
+function convBanner() {
+  const out = []; for (const d of Object.keys(S.pub || {}).sort()) { if (d < TODAY) continue; const P0 = S.pub[d]; for (const t of P0.teams || []) for (const x of t.s || []) if (x.id === uid) out.push(`<p>📣 <b>${U('xConv')}</b> · ${UI.days[LIX()][dowOf(d)]} ${br(d)} · ${esc(t.n)} · ${U('xNum')} ${x.n}${x.n <= 15 ? ' (' + posName(x.n) + ')' : ' (' + U('xSub') + ')'}</p>`); }
+  return out.length ? `<section class="card conv">${out.join('')}</section>` : '';
+}
+
 /* ---------- início ---------- */
 function chrome() {
   document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : LANG;
@@ -2512,7 +2627,7 @@ function chrome() {
   $$('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
   $('#rest .l').textContent = U('rest'); setCloud(cloud);
 }
-function renderAll() { chrome(); if (booted && role() === 'player') { renderTreino(); renderNutri(); } if (!T.run) renderTimer(); else paintTimer(); const v = (location.hash || '').slice(1); if (v === 'equipe' && !$('#v-equipe').hidden) renderEquipe(); if (!$('#v-perfil').hidden) renderPerfil(); }
+function renderAll() { chrome(); if (booted && role() === 'player') { renderTreino(); renderNutri(); } if (!T.run) renderTimer(); else paintTimer(); const v = (location.hash || '').slice(1); if (v === 'equipe' && !$('#v-equipe').hidden) renderEquipe(); if (v === 'escala' && !$('#v-escala').hidden) renderX(); if (!$('#v-perfil').hidden) renderPerfil(); }
 function planFor() {
   if (!S.prof || S.prof.role === 'coach') return BUILTIN;
   if (S.prof.plan === 'curda') return BUILTIN;
