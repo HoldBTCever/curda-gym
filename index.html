@@ -264,6 +264,11 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .man{display:grid;gap:8px;background:var(--band);border-radius:12px;padding:12px}.man p{margin:4px 0 0}
 .pick{display:grid;gap:10px;margin:8px 0 12px}.pk{display:grid;gap:4px;text-align:left;padding:14px;min-height:64px;height:auto}.pk b{font-size:16px}.pk small{font-weight:400;color:var(--muted,#6b625a);font-size:13px;line-height:1.35}
 .nimg{width:100%;border-radius:10px;margin:6px 0;display:block}.fl.nf li button{margin-left:6px;font-size:14px}.pv summary small{margin-left:auto;padding-left:8px;font-weight:400;white-space:nowrap}
+.cmk{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:6px 0 10px}.cmk>div{background:var(--band);border-radius:12px;padding:10px 8px;text-align:center;display:grid;gap:2px}.cmk b{font-size:20px}.cmk b small{font-size:12px;font-weight:600}.cmk>div>small{font-size:12px;color:var(--muted,#6b625a)}.cmk i{font-style:normal;font-weight:700}.cmk i.up{color:#2f7d32}.cmk i.dn{color:#b3261e}
+.cmgl{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:10px}.cmg>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-size:14px}.cmg button{background:none;border:0;font-size:18px;min-width:32px}
+.cmbar{height:10px;border-radius:6px;background:var(--band);overflow:hidden;margin-top:6px}.cmbar span{display:block;height:100%;background:var(--gold);border-radius:6px}
+.cmc svg{width:100%;height:auto}.cmf label{display:grid;gap:4px;font-size:13px;font-weight:600}.cmf input,.cmf select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;font-size:16px;color:var(--ink)}
+.cmv h3{display:flex;justify-content:space-between;align-items:baseline}.cmv h3 a{color:var(--gold-d,#8a6d00)}
 .man textarea{min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font:inherit;font-size:14px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -987,6 +992,30 @@ Object.assign(UI, {
   fxNone: ['Hoje não', 'Hoy no', 'Not today'],
 });
 
+/* composição corporal e objetivos */
+Object.assign(UI, {
+  cmK: { peso: ['Peso', 'Peso', 'Weight'], grasa: ['Gordura', 'Masa adiposa', 'Fat mass'], pgrasa: ['% gordura', '% grasa', 'Body fat %'], musculo: ['Massa muscular', 'Masa muscular', 'Muscle mass'], pliegues: ['Soma de dobras', 'Suma de pliegues', 'Sum of skinfolds'] },
+  cmT: ['Composição e objetivos', 'Composición y objetivos', 'Body composition & goals'],
+  cmIntro: ['Coloque os números da sua última avaliação (peso, gordura, massa muscular) e seus objetivos, como "baixar 2 kg de gordura". O app mostra quanto falta e a evolução a cada avaliação.', 'Cargá los números de tu última evaluación (peso, grasa, masa muscular) y tus objetivos, como "bajar 2 kg de grasa". La app te muestra cuánto falta y la evolución en cada evaluación.', 'Enter your latest assessment (weight, fat, muscle mass) and your goals, like "lose 2 kg of fat". The app shows what is left and your progress at each assessment.'],
+  cmNewB: ['Nova avaliação', 'Nueva evaluación', 'New assessment'], cmNew: ['Nova avaliação', 'Nueva evaluación', 'New assessment'],
+  cmAddGoal: ['Adicionar objetivo', 'Agregar objetivo', 'Add goal'],
+  cmAiB: ['Ler do informe com o Claude', 'Leer del informe con Claude', 'Read from report with Claude'],
+  cmAi1: ['Copie as instruções.', 'Copiá las instrucciones.', 'Copy the instructions.'],
+  cmAi2: ['Abra o Claude (conta grátis), cole, anexe o PDF ou as fotos do informe e envie.', 'Abrí Claude (cuenta gratis), pegá, adjuntá el PDF o las fotos del informe y enviá.', 'Open Claude (free account), paste, attach the report PDF or photos and send.'],
+  cmAiUse: ['Usar estes números', 'Usar estos números', 'Use these numbers'],
+  cmAiGoals: ['Objetivos do informe (salvos junto)', 'Objetivos del informe (se guardan juntos)', 'Goals from the report (saved together)'],
+  cmDate: ['Data da avaliação', 'Fecha de la evaluación', 'Assessment date'],
+  cmSave: ['Salvar', 'Guardar', 'Save'], cmEdit: ['editar', 'editar', 'edit'],
+  cmWhat: ['O que', 'Qué', 'What'], cmWhich: ['Medida', 'Medida', 'Measure'], cmAmt: ['Quanto', 'Cuánto', 'How much'], cmOpt: ['opcional', 'opcional', 'optional'],
+  cmDown: ['Baixar', 'Bajar', 'Lose'], cmUp: ['Subir', 'Subir', 'Gain'], cmKeep: ['Manter', 'Mantener', 'Keep'], cmOf: ['de', 'de', 'of'],
+  cmSoFar: ['até agora', 'llevás', 'so far'], cmNow: ['agora', 'ahora', 'now'], cmBy: ['até', 'para el', 'by'],
+  cmGoals: ['Objetivos', 'Objetivos', 'Goals'], cmLast: ['Última avaliação', 'Última evaluación', 'Latest assessment'], cmVs: ['comparado com', 'comparado con', 'vs'],
+  cmHist: ['Avaliações anteriores', 'Evaluaciones anteriores', 'Past assessments'],
+  cmEmpty: ['Coloque pelo menos um número.', 'Poné al menos un número.', 'Enter at least one number.'],
+  cmNeedEval: ['Primeiro salve uma avaliação com essa medida.', 'Primero guardá una evaluación con esa medida.', 'First save an assessment with that measure.'],
+  cmNeedAmt: ['Diga quanto quer baixar ou subir.', 'Decí cuánto querés bajar o subir.', 'Say how much to lose or gain.'],
+});
+
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
 const START = '2026-11-30';
 const R = (warm, work) => { const a = warm.map(([kg, r]) => ({ kg, r, w: 1 })); for (let i = 0; i < work[1]; i++) a.push({ kg: work[0], r: work[2] }); return a; };
@@ -1264,6 +1293,7 @@ function persist(k) {
     else if (k === 'prof') { body = S.prof; ref = db.collection('roster').doc(uid); }
     else if (k === 'plan') { body = S.plan || { none: 1 }; ref = db.collection('team/all/' + uid).doc('plan'); }
     else if (k === 'nutri') { body = S.nutri; ref = db.collection('team/all/' + uid).doc('nutri'); }
+    else if (k === 'comp') { body = S.comp; ref = db.collection('team/all/' + uid).doc('comp'); }
     else { body = S.d[k]; ref = db.collection('team/all/' + uid).doc('d-' + k); }
     if (!body) return;
     body.u = Date.now();
@@ -1292,6 +1322,7 @@ const withTime = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(
       const v = doc.data(); if (!v) return;
       if (doc.id === 'cfg') { if ((v.u || 0) > (S.cfg.u || 0)) S.cfg = JSON.parse(JSON.stringify(v)); }
       else if (doc.id === 'nutri') { S.nutri = v; }
+      else if (doc.id === 'comp') { if ((v.u || 0) > ((S.comp || {}).u || 0)) S.comp = JSON.parse(JSON.stringify(v)); }
       else if (doc.id === 'plan') { if ((v.u || 0) > ((S.plan || {}).u || 0)) S.plan = v.none ? null : JSON.parse(JSON.stringify(v)); }
       else if (doc.id.startsWith('d-')) { const k = doc.id.slice(2); if (!S.d[k] || (v.u || 0) > (S.d[k].u || 0)) S.d[k] = JSON.parse(JSON.stringify(v)); }
     };
@@ -1715,6 +1746,11 @@ $('#v-cronometro').addEventListener('submit', e => {
 let nDate = TODAY;
 function mealT(x, tr_) { if (LANG === 'pt') return { n: x.n, tx: x.tx(tr_), tr: x.tr }; const m = MEAL_T[x.id], k = LI(); const tx = m.tx[k]; return { n: m.n[k], tx: typeof tx === 'function' ? tx(tr_) : tx, tr: m.tr[k] }; }
 function renderNutri() {
+  renderNutri0();
+  const el = $('#v-nutricao'), v = S.comp ? compViewHTML(S.comp, false) : '';
+  if (el && v) { const a = el.querySelector('.dnav'); const html = `<section class="card cmv"><h3>${U('cmT')} <a class="mini" href="#perfil">${U('cmEdit')}</a></h3>${v}</section>`; if (a) a.insertAdjacentHTML('afterend', html); else el.insertAdjacentHTML('afterbegin', html); }
+}
+function renderNutri0() {
   const D = day(nDate), N = D.n;
   if (!P.builtin) {
     const agua = N.agua || 0;
@@ -2054,6 +2090,93 @@ ${texts.join('\n\n').slice(0, 90000)}`;
 }
 let IMP = { files: [], busy: false, msg: '', draft: null, extra: '', open: false };
 let PICK = false, NUTMSG = '';
+/* ===== composição corporal e objetivos ===== */
+const CMK = ['peso', 'grasa', 'pgrasa', 'musculo', 'pliegues'];
+const CMU = { peso: 'kg', grasa: 'kg', pgrasa: '%', musculo: 'kg', pliegues: 'mm' };
+let CM = { form: null, pre: null, ai: null, msg: '' };
+const cmName = k => UI.cmK[k][LIX()];
+const cmNum = v => { if (v == null || v === '') return null; const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+function cmVal(e, k) { if (!e) return null; if (e[k] != null) return e[k]; if (k === 'grasa' && e.pgrasa != null && e.peso != null) return Math.round(e.peso * e.pgrasa) / 100; if (k === 'pgrasa' && e.grasa != null && e.peso) return Math.round(e.grasa / e.peso * 1000) / 10; return null; }
+const cmEvals = c => ((c && c.evals) || []).slice().sort((a, b) => a.d < b.d ? -1 : 1);
+function cmSpark(ev, k) {
+  const pts = ev.map(e => ({ d: e.d, v: cmVal(e, k) })).filter(x => x.v != null); if (pts.length < 2) return '';
+  const W = 300, H = 70, px = 10, hi = Math.max(...pts.map(x => x.v)), lo = Math.min(...pts.map(x => x.v)), rg = Math.max(0.5, hi - lo);
+  const X = i => px + i * (W - 2 * px) / (pts.length - 1), Y = v => 10 + (H - 28) * (1 - (v - lo) / rg);
+  return `<div class="cmc"><p class="mini"><b>${cmName(k)}</b> · ${fk(pts[0].v)} → <b>${fk(pts[pts.length - 1].v)} ${CMU[k]}</b></p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${cmName(k)}"><polyline points="${pts.map((x, i) => X(i).toFixed(1) + ',' + Y(x.v).toFixed(1)).join(' ')}" class="cl"/>${pts.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="3" class="cd"/>`).join('')}<text x="${px}" y="${H - 3}" class="ct">${br(pts[0].d)}</text><text x="${W - px}" y="${H - 3}" class="ct" text-anchor="end">${br(pts[pts.length - 1].d)}</text></svg></div>`;
+}
+function cmGoalHTML(g, ev, i, edit) {
+  const cur = cmVal(ev[ev.length - 1], g.k), u = CMU[g.k];
+  let pct = 0, txt;
+  if (g.dir === 0) { const ok = cur != null && Math.abs(cur - g.base) <= (g.amt || 1); pct = ok ? 100 : 0; txt = `${U('cmKeep')} ${cmName(g.k).toLowerCase()} ${fk(g.base)} ± ${fk(g.amt || 1)} ${u} · ${cur != null ? (ok ? '✓ ' : '') + U('cmNow') + ' ' + fk(cur) + ' ' + u : ''}`; }
+  else { const done = cur == null ? 0 : g.dir * (cur - g.base); pct = Math.max(0, Math.min(100, Math.round(done / g.amt * 100))); txt = `${g.dir < 0 ? U('cmDown') : U('cmUp')} ${fk(g.amt)} ${u} ${U('cmOf')} ${cmName(g.k).toLowerCase()} · ${U('cmSoFar')} ${done >= 0 ? '' : '−'}${fk(Math.abs(Math.round(done * 10) / 10))} ${u} (${pct}%)`; }
+  return `<li class="cmg"><div><span>${esc(txt)}${g.by ? ` <small>· ${U('cmBy')} ${br(g.by)}</small>` : ''}</span>${edit ? `<button data-cmgrm="${i}" aria-label="${U('remove')}">×</button>` : ''}</div><div class="cmbar"><span style="width:${pct}%"></span></div></li>`;
+}
+function compViewHTML(c, edit) {
+  const ev = cmEvals(c), last = ev[ev.length - 1], prev = ev[ev.length - 2], goals = (c && c.goals) || [];
+  if (!ev.length && !goals.length) return '';
+  let h = '';
+  if (last) h += `<p class="mini">${U('cmLast')} ${br(last.d)}${prev ? ' · ' + U('cmVs') + ' ' + br(prev.d) : ''}</p><div class="kpis cmk">${CMK.filter(k => cmVal(last, k) != null).map(k => { const v = cmVal(last, k), p = cmVal(prev, k), d = p != null ? Math.round((v - p) * 10) / 10 : null; return `<div><b>${fk(v)}<small> ${CMU[k]}</small></b><small>${cmName(k)}${d ? ` <i class="${(k === 'musculo' ? d > 0 : d < 0) ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${fk(Math.abs(d))}</i>` : ''}</small></div>`; }).join('')}</div>`;
+  if (goals.length) h += `<h4>${U('cmGoals')}</h4><ul class="cmgl">${goals.map((g, i) => cmGoalHTML(g, ev, i, edit)).join('')}</ul>`;
+  if (ev.length > 1) h += ['grasa', 'musculo', 'peso'].map(k => cmSpark(ev, k)).join('');
+  return h;
+}
+function compCardHTML() {
+  const c = S.comp || {}, ev = cmEvals(c), last = ev[ev.length - 1] || {};
+  let h = `<section class="card pf" id="comp"><h3>${U('cmT')}</h3>`;
+  const v = compViewHTML(c, true);
+  h += v || `<p>${U('cmIntro')}</p>`;
+  if (CM.form === 'eval') {
+    const P0 = CM.pre || {};
+    h += `<div class="man cmf"><b>${U('cmNew')}</b><label>${U('cmDate')}<input type="date" data-cm="d" value="${esc(P0.d || TODAY)}"></label>${CMK.map(k => `<label>${cmName(k)} (${CMU[k]})<input type="text" inputmode="decimal" data-cm="${k}" value="${esc(fk(P0[k]))}" placeholder="–"></label>`).join('')}
+      ${P0.goals && P0.goals.length ? `<p class="mini">${U('cmAiGoals')}: ${P0.goals.map(g => `${g.dir < 0 ? U('cmDown') : g.dir > 0 ? U('cmUp') : U('cmKeep')} ${g.dir ? fk(g.amt) + ' ' + CMU[g.k] + ' ' + U('cmOf') + ' ' : ''}${cmName(g.k).toLowerCase()}`).join(' · ')}</p>` : ''}
+      <div class="row2"><button class="btn pri" data-cmsave>${U('cmSave')}</button><button class="btn" data-cmcancel>${U('cancel')}</button></div></div>`;
+  } else if (CM.form === 'goal') {
+    h += `<div class="man cmf"><b>${U('cmAddGoal')}</b><label>${U('cmWhat')}<select data-cmg="dir"><option value="-1">${U('cmDown')}</option><option value="1">${U('cmUp')}</option><option value="0">${U('cmKeep')}</option></select></label>
+      <label>${U('cmWhich')}<select data-cmg="k">${CMK.map(k => `<option value="${k}"${k === 'grasa' ? ' selected' : ''}>${cmName(k)} (${CMU[k]})</option>`).join('')}</select></label>
+      <label>${U('cmAmt')}<input type="text" inputmode="decimal" data-cmg="amt" placeholder="2"></label><label>${U('cmBy')} (${U('cmOpt')})<input type="date" data-cmg="by"></label>
+      <div class="row2"><button class="btn pri" data-cmgsave>${U('cmSave')}</button><button class="btn" data-cmcancel>${U('cancel')}</button></div></div>`;
+  } else if (CM.ai) {
+    h += `<div class="man"><p><b>1.</b> ${U('cmAi1')}</p><button class="btn pri" data-cmaicopy>📋 ${U('manCopy')}</button><p><b>2.</b> ${U('cmAi2')}</p><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">${U('manOpen')} ↗</a>
+      <p><b>3.</b> ${U('man3')}</p><textarea data-cmpaste rows="4" placeholder="{ ... }"></textarea><div class="row2"><button class="btn pri" data-cmaiuse>${U('cmAiUse')}</button><button class="btn" data-cmcancel>${U('cancel')}</button></div></div>`;
+  } else {
+    h += `<div class="row2"><button class="btn pri" data-cmnew>${U('cmNewB')}</button><button class="btn" data-cmgoal>${U('cmAddGoal')}</button></div><button class="btn" data-cmai>📄 ${U('cmAiB')}</button>`;
+    if (ev.length) h += `<details class="pv"><summary><b>${U('cmHist')}</b></summary><ul class="fl">${ev.map((e, i) => `<li><span>${br(e.d)} · ${CMK.filter(k => cmVal(e, k) != null).map(k => fk(cmVal(e, k)) + ' ' + CMU[k]).join(' · ')}</span><button data-cmerm="${e.d}" aria-label="${U('remove')}">×</button></li>`).join('')}</ul></details>`;
+  }
+  if (CM.msg) h += `<p class="mini" role="status">${esc(CM.msg)}</p>`;
+  return h + `</section>`;
+}
+const CM_PROMPT = () => `Leé el informe de antropometría / nutrición que adjunto (PDF o fotos) y respondé SOLO con JSON, sin otro texto:
+{"d": "YYYY-MM-DD" fecha de la evaluación, "peso": kg, "grasa": kg de masa adiposa, "pgrasa": % de grasa, "musculo": kg de masa muscular, "pliegues": suma de pliegues en mm,
+ "goals": [{"k": "grasa"|"peso"|"musculo"|"pgrasa"|"pliegues", "dir": -1 para bajar, 1 para subir, 0 para mantener, "amt": cantidad a bajar/subir (o tolerancia si es mantener)}]}
+Usá null en lo que no esté en el informe. Usá números con punto decimal. Los objetivos sacalos solo de lo que el informe diga (por ejemplo "bajar 2 kg de masa adiposa").`;
+function cmClick(t) {
+  const c = S.comp = S.comp || { evals: [], goals: [] }; c.evals = c.evals || []; c.goals = c.goals || [];
+  const done = () => { persist('comp'); renderPerfil(); renderNutri(); };
+  if (t.dataset.cmnew != null) { CM = { form: 'eval', pre: null, ai: null, msg: '' }; renderPerfil(); return true; }
+  if (t.dataset.cmgoal != null) { CM = { form: 'goal', pre: null, ai: null, msg: '' }; renderPerfil(); return true; }
+  if (t.dataset.cmai != null) { CM = { form: null, pre: null, ai: 1, msg: '' }; renderPerfil(); return true; }
+  if (t.dataset.cmcancel != null) { CM = { form: null, pre: null, ai: null, msg: '' }; renderPerfil(); return true; }
+  if (t.dataset.cmaicopy != null) { const txt = CM_PROMPT(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { t.textContent = '✓ ' + U('manCopied'); }).catch(() => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); t.textContent = '✓ ' + U('manCopied'); } catch (e) {} ta.remove(); }); return true; }
+  if (t.dataset.cmaiuse != null) { const raw = ($('[data-cmpaste]') || {}).value || ''; try { const j = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)); const pre = { d: /^\d{4}-\d\d-\d\d$/.test(j.d || '') ? j.d : TODAY, goals: [] }; for (const k of CMK) pre[k] = cmNum(j[k]); for (const g of j.goals || []) if (CMK.includes(g.k) && [-1, 0, 1].includes(+g.dir)) pre.goals.push({ k: g.k, dir: +g.dir, amt: cmNum(g.amt) || (+g.dir ? null : 1) }); pre.goals = pre.goals.filter(g => g.amt); if (!CMK.some(k => pre[k] != null)) throw 0; CM = { form: 'eval', pre, ai: null, msg: '' }; } catch (e) { CM.msg = U('manBad'); } renderPerfil(); return true; }
+  if (t.dataset.cmsave != null) {
+    const e = { d: ($('[data-cm=d]') || {}).value || TODAY }; for (const k of CMK) { const v = cmNum(($(`[data-cm=${k}]`) || {}).value); if (v != null) e[k] = v; }
+    if (!CMK.some(k => e[k] != null)) { CM.msg = U('cmEmpty'); renderPerfil(); return true; }
+    c.evals = c.evals.filter(x => x.d !== e.d); c.evals.push(e);
+    for (const g of (CM.pre && CM.pre.goals) || []) { const b = cmVal(e, g.k); if (b != null) c.goals.push({ ...g, base: b }); }
+    CM = { form: null, pre: null, ai: null, msg: '' }; done(); return true;
+  }
+  if (t.dataset.cmgsave != null) {
+    const g = { dir: +($('[data-cmg=dir]') || {}).value, k: ($('[data-cmg=k]') || {}).value, amt: cmNum(($('[data-cmg=amt]') || {}).value), by: ($('[data-cmg=by]') || {}).value || null };
+    const ev = cmEvals(c); const b = cmVal(ev[ev.length - 1], g.k);
+    if (b == null) { CM.msg = U('cmNeedEval'); renderPerfil(); return true; }
+    if (!g.amt) { if (g.dir === 0) g.amt = 1; else { CM.msg = U('cmNeedAmt'); renderPerfil(); return true; } }
+    g.base = b; c.goals.push(g); CM = { form: null, pre: null, ai: null, msg: '' }; done(); return true;
+  }
+  if (t.dataset.cmgrm) { c.goals.splice(+t.dataset.cmgrm, 1); done(); return true; }
+  if (t.dataset.cmerm) { c.evals = c.evals.filter(x => x.d !== t.dataset.cmerm); done(); return true; }
+  return false;
+}
+
 function nutriFilesHTML(files, who, rm) {
   return `<ul class="fl nf">${files.map((f, i) => `<li><span>${/^image\//.test(f.type) ? '🖼️' : '📄'} ${esc(f.name)}</span><button data-nf="${who}:${i}">${U('nutOpen')}</button>${rm ? `<button data-nutrm="${i}" aria-label="${U('remove')}">×</button>` : ''}</li>`).join('')}</ul>`;
 }
@@ -2157,6 +2280,7 @@ function renderPerfil() {
     }
     h += `</section>`;
     if (window.__nutriUp && p.plan !== 'curda' && (fullPlan(S.plan) || {}).days) h += nutriCardHTML();
+    if (p.plan === 'curda' || (fullPlan(S.plan) || {}).days) h += compCardHTML();
   }
   if (p) h += `<p class="mini">${window.__noAI ? U('shareTx2') : U('shareTx')}</p>`;
   if (window.__logout) h += `<p class="mini">${esc(window.__email || '')}</p><button class="btn" data-logout>${U('logout')}</button>`;
@@ -2167,6 +2291,7 @@ $('#v-perfil').addEventListener('click', e => {
   if (t.dataset.role) { if (S.prof) { S.prof.role = t.dataset.role; persist('prof'); setPlan(planFor()); renderAll(); return; } PF.role = t.dataset.role; PF.name = ($('[data-pf=name]') || {}).value || PF.name; PF.pos = ($('[data-pf=pos]') || {}).value || PF.pos; renderPerfil(); return; }
   if (t.dataset.pfsave != null) { const name = ($('[data-pf=name]') || {}).value || ''; if (!name.trim()) { $('[data-pf=name]').focus(); return; } S.prof = { name: name.trim(), pos: (($('[data-pf=pos]') || {}).value || '').trim(), role: PF.role, plan: null, maxes: {} }; persist('prof'); setPlan(planFor()); booted = true; renderAll(); if (location.hash === '#perfil') route(); else location.hash = '#perfil'; return; }
   if (t.dataset.logout != null) { window.__logout(); return; }
+  if (cmClick(t)) return;
   if (t.dataset.impopen != null) { PICK = false; IMP.open = true; IMP.files = []; IMP.msg = ''; renderPerfil(); return; }
   if (t.dataset.planpick != null) { PICK = true; IMP.open = false; renderPerfil(); return; }
   if (t.dataset.pickcancel != null) { PICK = false; renderPerfil(); return; }
@@ -2202,7 +2327,7 @@ async function loadTeam() {
   try {
     const r = await withTime(db.collection('roster').get());
     const ps = r.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.role !== 'coach');
-    await Promise.all(ps.map(async p => { p.days = {}; try { const s = await withTime(db.collection('team/all/' + p.id).get()); for (const d of s.docs) if (d.id.startsWith('d-')) p.days[d.id.slice(2)] = d.data(); else if (d.id === 'plan') { p.planDoc = d.data() || {}; p.planT = (fullPlan(p.planDoc) || {}).title; } else if (d.id === 'nutri') p.nutri = d.data(); } catch (e) { p.err = 1; } }));
+    await Promise.all(ps.map(async p => { p.days = {}; try { const s = await withTime(db.collection('team/all/' + p.id).get()); for (const d of s.docs) if (d.id.startsWith('d-')) p.days[d.id.slice(2)] = d.data(); else if (d.id === 'plan') { p.planDoc = d.data() || {}; p.planT = (fullPlan(p.planDoc) || {}).title; } else if (d.id === 'nutri') p.nutri = d.data(); else if (d.id === 'comp') p.comp = d.data(); } catch (e) { p.err = 1; } }));
     if (uid && S.prof && S.prof.role !== 'coach' && !ps.some(p => p.id === uid)) { const mine = { id: uid, ...S.prof, days: {} }; for (const k in S.d) mine.days[k] = S.d[k]; ps.push(mine); }
     TEAM = ps.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   } catch (e) { TEAM = TEAM || []; }
@@ -2224,6 +2349,7 @@ function renderEquipe() {
     const prs = []; for (const k of Object.keys(p.days).sort().reverse()) for (const id in p.days[k].t || {}) for (const sx of p.days[k].t[id].L || []) if (sx && sx.pr) prs.push({ k, n: nameOf(k, id, p.days), kg: sx.kg, r: sx.r });
     if (prs.length) h += `<section class="card"><h3>🏆 ${U('prsT')}</h3><table class="eqt">${prs.slice(0, 8).map(x => `<tr><td>${esc(x.n)}</td><td>${esc(fk(x.kg))} kg × ${esc(fk(x.r))}</td><td>${br(x.k)}</td></tr>`).join('')}</table></section>`;
     h += `<section class="card"><h3>${U('wLoad')} <small>${U('ua')}</small></h3><div class="bars">${wl.map(x => `<div><span style="height:${Math.round(x.s / top * 100)}%"></span><b>${x.s || ''}</b><small>${br(x.m)}</small></div>`).join('')}</div></section>`;
+    if (p.comp) { const cv = compViewHTML(p.comp, false); if (cv) h += `<section class="card"><h3>${U('cmT')}</h3>${cv}</section>`; }
     if (p.nutri && (p.nutri.files || []).length) h += `<section class="card"><h3>${U('nutT')}</h3>${nutriFilesHTML(p.nutri.files, p.id, false)}</section>`;
     const mx = LIFTS.filter(k => (p.maxes || {})[k] && p.maxes[k].kg);
     if (mx.length || p.maxNote) h += `<section class="card"><h3>${U('maxT')}</h3><table class="eqt">${mx.map(k => `<tr><td>${UI.lift[k][LIX()]}</td><td>${esc(fk(p.maxes[k].kg))} kg × ${esc(p.maxes[k].r || 1)}</td><td>${U('est1')} ${fk(Math.round(estP(p, p.maxes[k])))}</td></tr>`).join('')}</table>${p.maxNote ? `<p class="mini">${esc(p.maxNote)}</p>` : ''}</section>`;
