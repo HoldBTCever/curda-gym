@@ -284,6 +284,11 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .xsub{font-weight:800;margin:12px 0 2px}.xpp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.xpp div:first-child{display:flex;flex-direction:column}.xpp small{color:var(--mut);font-size:12px}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .xpc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;margin:4px 0}.xpc button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;color:var(--ink)}.xpc button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .conv{background:var(--okbg);border-left:5px solid var(--ok)}.conv p{margin:2px 0}.plab{margin:10px 0 2px}
+.xmode{margin-bottom:12px}.agw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.agw b{font-size:16px}
+.agd{padding:6px 0;border-top:1px solid var(--line)}.agd:first-child{border-top:0}.agd>b{display:block;font-size:14px;margin-bottom:2px}.agd.hoy>b{color:var(--gold)}
+.age{display:grid;grid-template-columns:52px 1fr auto;gap:6px;align-items:start;padding:4px 0;font-size:14px}.age .agt{font-weight:800;font-variant-numeric:tabular-nums}.age small{display:block;color:var(--mut);font-size:12px}.age button{border:0;background:none;font-size:18px;color:var(--mut)}
+.agk{flex-wrap:wrap;overflow:visible}.agk button{flex:1 0 auto;font-size:13px}.agf label{display:block;margin:6px 0;font-size:13px}.agf input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;color:var(--ink);margin-top:4px}
+.agc summary{flex-wrap:wrap}.agc summary small{display:block;width:100%;color:var(--mut);font-weight:500;margin-top:2px}.tpwarn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;margin:8px 0}
 #tape .fl li span{white-space:normal;overflow:visible;text-overflow:clip}
 .mf label{display:block;margin:6px 0}.mf label input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font:inherit;color:var(--ink);margin-top:4px}.mfq{font-weight:700;margin:10px 0 4px;font-size:14px}.mfc{flex-wrap:wrap;overflow:visible}.mfc button{min-width:13%;padding:4px 8px;flex:1 0 auto}.mfc button small{font-size:11px}.mf.done{border-left:5px solid var(--ok)}
 .mft td small{display:block;color:var(--mut);font-size:11px}.mft td{vertical-align:top;font-size:13px}
@@ -1130,6 +1135,22 @@ Object.assign(UI, {
   tolT: ['Tolerância à dor', 'Tolerancia al dolor', 'Pain tolerance'], tolTx: ['Só a comissão vê. Ajusta os alertas: em quem tem tolerância alta, uma dor moderada já avisa; em quem tem tolerância baixa, só a dor forte.', 'Solo lo ve el cuerpo técnico. Ajusta las alertas: en quien tiene tolerancia alta, un dolor moderado ya avisa; en quien tiene tolerancia baja, solo el dolor fuerte.', 'Staff only. Tunes alerts: for high tolerance, moderate pain already alerts; for low tolerance, only strong pain does.'],
   tolK: { alta: ['Alta', 'Alta', 'High'], media: ['Média', 'Media', 'Medium'], baja: ['Baixa', 'Baja', 'Low'] }, tolHiA: ['tolerância alta', 'tolerancia alta', 'high tolerance'],
 });
+UI.tab.escala = ['Planejamento', 'Planificación', 'Planning'];
+Object.assign(UI, {
+  plT: ['Planejamento', 'Planificación', 'Planning'], agT: ['Agenda da semana', 'Agenda semanal', 'Weekly schedule'],
+  agK: { campo: ['Treino de campo', 'Entreno de campo', 'Field training'], gym: ['Academia', 'Gimnasio', 'Gym'], video: ['Vídeo / análise', 'Video / análisis', 'Video analysis'], charla: ['Charla', 'Charla', 'Team talk'], partido: ['Jogo', 'Partido', 'Match'], vendaje: ['Bandagem', 'Vendaje', 'Strapping'], otro: ['Outro', 'Otro', 'Other'] },
+  agK_v: ['Bandagem às', 'Vendaje a las', 'Strapping at'], agToday: ['hoje', 'hoy', 'today'],
+  agDraftTx: ['Rascunho: os jogadores ainda não veem esta semana.', 'Borrador: los jugadores todavía no ven esta semana.', 'Draft: players can\'t see this week yet.'],
+  agChgTx: ['Você mudou a semana depois de publicar. Os jogadores veem a versão anterior até publicar de novo.', 'Cambiaste la semana después de publicarla. Los jugadores ven la versión anterior hasta que publiques de nuevo.', 'Changed after publishing. Players see the previous version until you publish again.'],
+  agPubTx: ['Semana publicada em', 'Semana publicada el', 'Week published on'], agEmpty: ['Nada marcado nesta semana.', 'Nada cargado en esta semana.', 'Nothing scheduled this week.'],
+  agCopyPrev: ['Copiar a semana anterior', 'Copiar la semana anterior', 'Copy previous week'], agAdd: ['Adicionar atividade', 'Agregar actividad', 'Add activity'],
+  agTime: ['Horário', 'Horario', 'Time'], agPlace: ['Local', 'Lugar', 'Place'], agPlacePh: ['ex.: Club CURDA', 'ej.: Club CURDA', 'e.g. CURDA club'],
+  agNote: ['Observação (opcional)', 'Observación (opcional)', 'Note (optional)'], agNotePh: ['ex.: levar chuteira de trava', 'ej.: traer botines de tapones', 'e.g. bring studs'],
+  agAddB: ['Adicionar', 'Agregar', 'Add'], agPub: ['Publicar semana', 'Publicar semana', 'Publish week'], agPubOk: ['Semana publicada. Os jogadores já veem.', 'Semana publicada. Los jugadores ya la ven.', 'Week published. Players can see it.'],
+  agThis: ['Esta semana', 'Esta semana', 'This week'], agNext: ['Próxima semana', 'Próxima semana', 'Next week'],
+  tpWarn: ['Se você precisa do kinesio para a bandagem, é sua obrigação chegar no horário marcado para a bandagem, ou o mais cedo possível.', 'Si necesitás al kinesio para vendarte, es tu obligación llegar al horario fijado para el vendaje, o lo más temprano posible.', 'If you need the physio to tape you, it is your duty to arrive at the strapping time, or as early as possible.'],
+  tpNoTime: ['Horário da bandagem: a confirmar na agenda.', 'Horario de vendaje: a confirmar en la agenda.', 'Strapping time: to be confirmed in the schedule.'],
+});
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
 const START = '2026-11-30';
@@ -1436,12 +1457,14 @@ const withTime = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(
     try { isOwn = !!(await user.isOwner()); } catch (e) { isOwn = false; }
     if (S.uid && S.uid !== uid) S = { cfg: { lang: S.cfg.lang }, d: {} };
     S.uid = uid; S.own = isOwn;
-    const [legacy, mine, ros, pubs] = await withTime(Promise.all([
+    const [legacy, mine, ros, pubs, agp] = await withTime(Promise.all([
       db.collection('data/users/' + uid).get().catch(() => ({ docs: [] })),
       db.collection('team/all/' + uid).get().catch(() => ({ docs: [] })),
       db.collection('roster').get().catch(() => ({ docs: [] })),
-      db.collection('pub').get().catch(() => ({ docs: [] }))]));
+      db.collection('pub').get().catch(() => ({ docs: [] })),
+      db.collection('agpub').get().catch(() => ({ docs: [] }))]));
     S.pub = {}; for (const d of pubs.docs) S.pub[d.id] = d.data();
+    S.agpub = {}; for (const d of agp.docs) S.agpub[d.id] = d.data();
     const inTeam = new Set(mine.docs.map(d => d.id));
     const take = (doc) => {
       const v = doc.data(); if (!v) return;
@@ -1628,7 +1651,7 @@ function renderTreino() {
   if (P.empty) { $('#v-treino').innerHTML = emptyPlanHTML(); return; }
   const dk = dateOf(selW, selDow), ses = sesW(selW, selDow), D = day(dk), w = selW;
   const wk = P.weeks[w - 1];
-  let h = convBanner() + matchFormHTML() + kineBanner() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
+  let h = convBanner() + matchFormHTML() + kineBanner() + weekCardHTML() + `${P.builtin ? '' : `<p class="ptitle">${esc(P.title || U('myPlan'))}</p>`}<div class="chips wk" role="tablist">${P.weeks.map(x => `<button data-w="${x.n}" aria-pressed="${x.n === w}">${U('sem')} ${x.n}<small>${x.r}</small></button>`).join('')}</div>
     <div class="chips dy">${[1, 2, 3, 4, 5, 6, 0].map(d => { const k = dateOf(w, d); const dd = S.d[k]; return `<button data-d="${d}" aria-pressed="${d === selDow}" class="${k === TODAY ? 'today' : ''}${dd && dd.done ? ' fin' : ''}">${UI.dshort[LIX()][d]}<small>${br(k)}</small></button>`; }).join('')}</div>`;
   if (realWeek > nW() && w === nW()) h += `<p class="note">${P.builtin ? U('noWeeks') : U('noWeeks2')}</p>`;
   const fl = P.flex && P.flex[w];
@@ -2419,15 +2442,15 @@ const tapeLine = x => `🩹 <b>${esc(x.w)}</b>${x.why ? ' · ' + esc(x.why) : ''
 function tapeCardHTML() {
   const L0 = (S.prof && S.prof.tape) || [];
   let h = `<section class="card pf" id="tape"><h3>🩹 ${U('tpT')}</h3><p class="mini">${U('tpTx')}</p>`;
-  if (L0.length) h += `<ul class="fl">${L0.map((x, i) => `<li><span>${tapeLine(x)}</span><button data-tpdel="${i}" aria-label="${U('remove')}">×</button></li>`).join('')}</ul>`;
-  if (TPF.open || !L0.length) h += `<label>${U('tpWhere')}<input type="text" data-tpw placeholder="${U('tpWherePh')}"></label><label>${U('tpWhy')}<input type="text" data-tpy placeholder="${U('tpWhyPh')}"></label>
+  if (L0.length) h += `<ul class="fl">${L0.map((x, i) => `<li><span>${tapeLine(x)}</span><button data-tpdel="${i}" aria-label="${U('remove')}">×</button></li>`).join('')}</ul>${L0.some(x => x.how === 'necesita') && !TPF.open ? `<p class="tpwarn">⚠️ ${U('tpWarn')}</p>` : ''}`;
+  if (TPF.open || !L0.length) h += `<label>${U('tpWhere')}<input type="text" data-tpw value="${esc(TPF.w || '')}" placeholder="${U('tpWherePh')}"></label><label>${U('tpWhy')}<input type="text" data-tpy value="${esc(TPF.y || '')}" placeholder="${U('tpWhyPh')}"></label>
     <p class="mfq">${U('tpHowQ')}</p><div class="seg kseg">${['solo', 'prefiere', 'necesita'].map(k => `<button data-tphow="${k}" aria-pressed="${TPF.how === k}">${TPI[k]} ${UI.tpHow[k][LIX()]}</button>`).join('')}</div>
-    <button class="btn pri" data-tpadd>${U('tpAdd')}</button>${L0.length ? '' : `<p class="mini">${U('tpNone')}</p>`}`;
+    ${TPF.how === 'necesita' ? `<p class="tpwarn">⚠️ ${U('tpWarn')}</p>` : ''}<button class="btn pri" data-tpadd>${U('tpAdd')}</button>${L0.length ? '' : `<p class="mini">${U('tpNone')}</p>`}`;
   else h += `<button class="btn" data-tpnew>+ ${U('tpAdd')}</button>`;
   return h + `</section>`;
 }
 function tapeClick(t) {
-  if (t.dataset.tphow) { TPF.how = t.dataset.tphow; $$('[data-tphow]').forEach(b => b.setAttribute('aria-pressed', b === t)); return true; }
+  if (t.dataset.tphow) { TPF.how = t.dataset.tphow; TPF.w = ($('[data-tpw]') || {}).value || ''; TPF.y = ($('[data-tpy]') || {}).value || ''; renderPerfil(); return true; }
   if (t.dataset.tpnew != null) { TPF = { how: 'solo', open: true }; renderPerfil(); return true; }
   if (t.dataset.tpadd != null) { const w = (($('[data-tpw]') || {}).value || '').trim(); if (!w) { $('[data-tpw]').focus(); return true; } S.prof.tape = (S.prof.tape || []).concat({ w, why: (($('[data-tpy]') || {}).value || '').trim(), how: TPF.how }); TPF = { how: 'solo', open: false }; persist('prof'); renderPerfil(); return true; }
   if (t.dataset.tpdel) { S.prof.tape.splice(+t.dataset.tpdel, 1); persist('prof'); renderPerfil(); return true; }
@@ -2543,7 +2566,7 @@ async function loadTeam() {
     if (uid && S.prof && S.prof.role !== 'coach' && !ps.some(p => p.id === uid)) { const mine = { id: uid, ...S.prof, days: {} }; for (const k in S.d) mine.days[k] = S.d[k]; ps.push(mine); }
     TEAM = ps.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   } catch (e) { TEAM = TEAM || []; }
-  try { const [a, b] = await withTime(Promise.all([db.collection('kinetol').get(), db.collection('pub').get()])); TOL = {}; for (const d of a.docs) if (d.id === 'all') TOL = d.data() || {}; KPUB = {}; for (const d of b.docs) KPUB[d.id] = d.data(); } catch (e) {}
+  try { const [a, b, c] = await withTime(Promise.all([db.collection('kinetol').get(), db.collection('pub').get(), db.collection('agpub').get()])); S.agpub = {}; for (const d of c.docs) S.agpub[d.id] = d.data(); TOL = {}; for (const d of a.docs) if (d.id === 'all') TOL = d.data() || {}; KPUB = {}; for (const d of b.docs) KPUB[d.id] = d.data(); } catch (e) {}
   eqBusy = false; if (!$('#v-equipe').hidden) renderEquipe();
 }
 function renderEquipe() {
@@ -2588,6 +2611,7 @@ function renderEquipe() {
   }
   if (SPEC() === 'kine') { const al = TEAM.map(p => ({ p, a: kineAlerts(p) })).filter(x => x.a.length); var KAL = al.length ? `<section class="card kal"><h3>⚠️ ${U('kAl')}</h3>${al.map(x => `<button class="kalp" data-eqp="${esc(x.p.id)}"><b>${esc(x.p.name || '–')}</b><span>${x.a.join('<br>')}</span></button>`).join('')}</section>` : `<p class="mini">✓ ${U('kNoAl')}</p>`; }
   let h = `<div class="eqh"><h2 class="pt">${U(SPEC() === 'nutri' ? 'stNut' : SPEC() === 'kine' ? 'stKine' : 'team')}</h2><button class="btn" data-eqre>${eqBusy ? '…' : U('refresh')}</button></div><p class="mini" style="margin:-4px 0 10px">${U(SPEC() === 'nutri' ? 'stNutTx' : SPEC() === 'kine' ? 'stKineTx' : 'eqTx')}</p>`;
+  if (SPEC()) h += weekCardHTML();
   if (SPEC() === 'kine') h += KAL + tapesDayHTML();
   if (!TEAM.length) h += `<p class="note">${U('eqEmpty')}</p>`;
   h += TEAM.map(p => { const ks = Object.keys(p.days); const wk = ks.filter(k => k >= wk0 && k < addDays(wk0, 7)); const ua = wk.reduce((a, k) => a + (uaOf(p.days[k]) || 0), 0); const ses = wk.filter(k => p.days[k].done || p.days[k].borg != null).length; const last = ks.filter(k => { const D = p.days[k]; return D.done || D.borg != null || Object.keys(D.t || {}).length; }).sort().pop();
@@ -2659,7 +2683,7 @@ const posOf = p => ((XP || {})[p.id] && XP[p.id].length ? XP[p.id] : (p.posns &&
 const nextSat = () => { let d = TODAY; while (dowOf(d) !== 6) d = addDays(d, 1); return d; };
 async function loadX() {
   if (!db || XBusy) return; XBusy = true;
-  try { const [a, b] = await withTime(Promise.all([db.collection('lineup').get(), db.collection('pub').get()]));
+  try { const [a, b, c, g] = await withTime(Promise.all([db.collection('lineup').get(), db.collection('pub').get(), db.collection('agenda').get(), db.collection('agpub').get()])); AG = {}; for (const d of c.docs) AG[d.id] = d.data(); S.agpub = {}; for (const d of g.docs) S.agpub[d.id] = d.data();
     XL = {}; XPUB = {}; XP = {}; for (const d of a.docs) { if (d.id === 'pos') XP = d.data() || {}; else XL[d.id] = d.data(); } for (const d of b.docs) XPUB[d.id] = d.data();
   } catch (e) { XP = XP || {}; }
   XBusy = false; if (!TEAM) await loadTeam(); renderX();
@@ -2674,12 +2698,64 @@ function xWarn(L, ti, i) {
   L.teams.forEach((t, tj) => t.s.forEach((x, j) => { if (x === id && !(tj === ti && j === i)) w.push(`<span class="xw bad">⚠️ ${U('xDup')} ${esc(t.n)} (${j + 1})</span>`); }));
   return w.join('');
 }
+/* ----- agenda semanal ----- */
+const AGK = ['campo', 'gym', 'video', 'charla', 'partido', 'vendaje', 'otro'], AGI = { campo: '🏉', gym: '🏋️', video: '🎥', charla: '🗣️', partido: '🏟️', vendaje: '🩹', otro: '📌' };
+let AG = {}, AW = null, AGF = { k: 'campo', d: null }, AGMsg = '', XMode = 'agenda';
+const agName = k => UI.agK[k][LIX()];
+function agItems(ev, edit) {
+  const days = [...new Set(ev.map(e => e.d))].sort();
+  return days.map(d => `<div class="agd${d === TODAY ? ' hoy' : ''}"><b>${UI.days[LIX()][dowOf(d)]} ${br(d)}${d === TODAY ? ` · ${U('agToday')}` : ''}</b>${ev.filter(e => e.d === d).sort((a, b) => (a.t || '').localeCompare(b.t || '')).map(e => `<div class="age k-${e.k}"><span class="agt">${esc(e.t || '–')}</span><span>${AGI[e.k] || ''} <b>${agName(e.k)}</b>${e.place ? ' · ' + esc(e.place) : ''}${e.note ? `<small>${esc(e.note)}</small>` : ''}</span>${edit ? `<button data-agdel="${esc(e.id)}" aria-label="${U('remove')}">×</button>` : ''}</div>`).join('')}</div>`).join('');
+}
+function agText(w, ev) {
+  let o = `*CURDA · ${U('sem')} ${br(w)}–${br(addDays(w, 6))}*\n`;
+  for (const d of [...new Set(ev.map(e => e.d))].sort()) { o += `\n*${UI.days[LIX()][dowOf(d)]} ${br(d)}*\n`; for (const e of ev.filter(x => x.d === d).sort((a, b) => (a.t || '').localeCompare(b.t || ''))) o += `${e.t || ''} ${AGI[e.k]} ${agName(e.k)}${e.place ? ' · ' + e.place : ''}${e.note ? ' (' + e.note + ')' : ''}\n`; }
+  return o.trim();
+}
+function agSave(coll, id, body) { if (!db) return; body.u = Date.now(); const snap = JSON.parse(JSON.stringify(body)), k = 'ag:' + coll + id; chains[k] = (chains[k] || Promise.resolve()).then(() => db.collection(coll).doc(id).set(snap)).then(() => setCloud('nuvem')).catch(() => { setCloud('local'); toast(U('stFail')); }); }
+function agendaHTML() {
+  const w = AW = AW || mondayOf(TODAY), A = AG[w], ev = (A && A.ev) || [];
+  let h = `<div class="agw"><button class="btn sm" data-agw="-7" aria-label="‹">‹</button><b>${U('sem')} ${br(w)} – ${br(addDays(w, 6))}</b><button class="btn sm" data-agw="7" aria-label="›">›</button></div>`;
+  if (A && ev.length) h += !A.pubAt ? `<p class="xst draft">📝 ${U('agDraftTx')}</p>` : A.ed > A.pubAt ? `<p class="xst chg">✏️ ${U('agChgTx')}</p>` : `<p class="xst pub">✅ ${U('agPubTx')} ${br(new Date(A.pubAt).toISOString().slice(0, 10))}</p>`;
+  h += `<section class="card">${ev.length ? agItems(ev, true) : `<p class="mini">${U('agEmpty')}</p>${AG[addDays(w, -7)] && (AG[addDays(w, -7)].ev || []).length ? `<button class="btn" data-agcopy>${U('agCopyPrev')}</button>` : ''}`}</section>`;
+  const dsel = AGF.d && AGF.d >= w && AGF.d <= addDays(w, 6) ? AGF.d : (TODAY >= w && TODAY <= addDays(w, 6) ? TODAY : w);
+  h += `<section class="card agf"><h3>+ ${U('agAdd')}</h3><div class="chips dy">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDays(w, i); return `<button data-agday="${d}" aria-pressed="${d === dsel}">${UI.dshort[LIX()][dowOf(d)]}<small>${br(d)}</small></button>`; }).join('')}</div>
+    <div class="chips agk">${AGK.map(k => `<button data-agk="${k}" aria-pressed="${AGF.k === k}">${AGI[k]} ${agName(k)}</button>`).join('')}</div>
+    <div class="row2"><label>${U('agTime')}<input type="time" data-agt value="${esc(AGF.t || '')}"></label><label>${U('agPlace')}<input type="text" data-agp value="${esc(AGF.place || '')}" placeholder="${U('agPlacePh')}"></label></div>
+    <label>${U('agNote')}<input type="text" data-agn placeholder="${U('agNotePh')}"></label>
+    <button class="btn pri" data-agadd>${U('agAddB')}</button></section>`;
+  if (ev.length) h += `<div class="row2"><button class="btn pri" data-agpub>${A.pubAt && A.ed <= A.pubAt ? U('xPubAgain') : U('agPub')}</button><button class="btn" data-agwa>📋 ${U('xWa')}</button></div>`;
+  if (AGMsg) h += `<p class="mini" role="status">${esc(AGMsg)}</p>`;
+  return h;
+}
+function agTouch(w) { const A = AG[w]; A.ed = Date.now(); agSave('agenda', w, A); }
+function agClick(t) {
+  const w = AW;
+  if (t.dataset.agw) { AW = addDays(AW, +t.dataset.agw); AGMsg = ''; renderX(); return true; }
+  if (t.dataset.agday) { AGF.d = t.dataset.agday; AGF.t = ($('[data-agt]') || {}).value; AGF.place = ($('[data-agp]') || {}).value; renderX(); return true; }
+  if (t.dataset.agk) { AGF.k = t.dataset.agk; AGF.t = ($('[data-agt]') || {}).value; AGF.place = ($('[data-agp]') || {}).value; if (!AGF.d) AGF.d = ($('[data-agday][aria-pressed=true]') || {}).dataset?.agday; renderX(); return true; }
+  if (t.dataset.agadd != null) { const d = ($('[data-agday][aria-pressed=true]') || {}).dataset?.agday || w; const e = { id: Math.random().toString(36).slice(2, 9), d, t: ($('[data-agt]') || {}).value || '', k: AGF.k, place: (($('[data-agp]') || {}).value || '').trim(), note: (($('[data-agn]') || {}).value || '').trim() };
+    AG[w] = AG[w] || { w, ev: [], pubAt: 0, ed: 0 }; AG[w].ev.push(e); AGF = { k: AGF.k, d, place: e.place }; AGMsg = ''; agTouch(w); renderX(); return true; }
+  if (t.dataset.agdel) { AG[w].ev = AG[w].ev.filter(e => e.id !== t.dataset.agdel); agTouch(w); renderX(); return true; }
+  if (t.dataset.agcopy != null) { const P0 = AG[addDays(w, -7)]; AG[w] = { w, ev: P0.ev.map(e => ({ ...e, id: Math.random().toString(36).slice(2, 9), d: addDays(e.d, 7) })), pubAt: 0, ed: 0 }; agTouch(w); renderX(); return true; }
+  if (t.dataset.agpub != null) { const A = AG[w], at = Date.now(); const pub = { w, ev: A.ev, at }; S.agpub = S.agpub || {}; S.agpub[w] = pub; agSave('agpub', w, pub); A.pubAt = at; A.ed = at; agSave('agenda', w, A); AGMsg = U('agPubOk'); renderX(); return true; }
+  if (t.dataset.agwa != null) { const txt = agText(w, AG[w].ev); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { AGMsg = U('xWaOk'); renderX(); }).catch(() => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); AGMsg = U('xWaOk'); } catch (e) {} ta.remove(); renderX(); }); return true; }
+  return false;
+}
+function weekCardHTML() {
+  const A = S.agpub || {}, w = mondayOf(TODAY), out = [];
+  for (const [ww, lab] of [[w, U('agThis')], [addDays(w, 7), U('agNext')]]) { const P0 = A[ww]; if (!P0 || !(P0.ev || []).length) continue; const ev = ww === w ? P0.ev.filter(e => e.d >= TODAY) : P0.ev; if (!ev.length) continue;
+    const hoy = ev.filter(e => e.d === TODAY).sort((a, b) => (a.t || '').localeCompare(b.t || ''));
+    out.push(`<details class="card agc"${ww === w && !hoy.length ? '' : ''}><summary><b>📅 ${lab}</b>${hoy.length ? `<small>${U('agToday')}: ${hoy.map(e => `${esc(e.t || '')} ${AGI[e.k]} ${agName(e.k)}`).join(' · ')}</small>` : ''}</summary>${agItems(ev, false)}</details>`); }
+  return out.join('');
+}
+
 function renderX() {
   const el = $('#v-escala'); if (!el) return;
   if (!db) { el.innerHTML = `<p class="note">${U('eqOffline')}</p>`; return; }
   if (!XP || !TEAM) { el.innerHTML = `<p class="loading">${U('loading')}</p>`; loadX(); return; }
   const ps = TEAM.slice();
-  let h = `<div class="eqh"><h2 class="pt">${U('xT')}</h2><button class="btn" data-xre>${XBusy ? '…' : U('refresh')}</button></div>`;
+  let h = `<div class="eqh"><h2 class="pt">${U('plT')}</h2><button class="btn" data-xre>${XBusy ? '…' : U('refresh')}</button></div><div class="seg xmode"><button data-xmode="agenda" aria-pressed="${XMode === 'agenda'}">📅 ${U('agT')}</button><button data-xmode="conv" aria-pressed="${XMode === 'conv'}">🏉 ${U('xT')}</button></div>`;
+  if (XMode === 'agenda') { el.innerHTML = h + agendaHTML(); return; }
   // disponibilidade por posição
   h += `<section class="card"><h3>${U('xAv')}</h3><div class="xav">${POSG.map(([g, ns]) => { const inG = ps.filter(p => posOf(p).some(n => ns.includes(n))); const c = { disponible: 0, limitado: 0, lesionado: 0 }; inG.forEach(p => c[(p.kine && p.kine.status) || 'disponible']++); return `<div><b>${UI.posG[g][LIX()]}</b><span>${inG.length}</span><small>🟢 ${c.disponible} 🟡 ${c.limitado} 🔴 ${c.lesionado}</small></div>`; }).join('')}</div><p class="mini">${U('xAvTx')}</p></section>`;
   // datas
@@ -2710,6 +2786,8 @@ function xTouch(L) { L.ed = Date.now(); xSave(L.d, L); }
 $('#v-escala').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const L = XD && XL[XD];
   if (t.dataset.xre != null) { XP = null; renderX(); return; }
+  if (t.dataset.xmode) { XMode = t.dataset.xmode; renderX(); return; }
+  if (XMode === 'agenda' && agClick(t)) return;
   if (t.dataset.xd) { XD = t.dataset.xd; XT = 0; XMsg = ''; renderX(); return; }
   if (t.dataset.xnew != null) { const d = ($('[data-xnd]') || {}).value; if (!d) return; if (!XL[d]) { XL[d] = newL(d); xTouch(XL[d]); } XD = d; XT = 0; XMsg = ''; renderX(); return; }
   if (t.dataset.xt) { XT = +t.dataset.xt; XSel = null; renderX(); return; }
@@ -2758,7 +2836,7 @@ document.addEventListener('click', e => {
 }, true);
 document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.mfi) return; const [d, k] = t.dataset.mfi.split('|'); const D = day(d), M = D.match = D.match || {}; M[k] = k === 'painW' ? t.value.trim() : (t.value === '' ? null : +t.value); persist(d); }, true);
 function convBanner() {
-  const out = []; for (const d of Object.keys(S.pub || {}).sort()) { if (d < TODAY) continue; const P0 = S.pub[d]; for (const t of P0.teams || []) for (const x of t.s || []) if (x.id === uid) out.push(`<p>📣 <b>${U('xConv')}</b> · ${UI.days[LIX()][dowOf(d)]} ${br(d)} · ${esc(t.n)} · ${U('xNum')} ${x.n}${x.n <= 15 ? ' (' + posName(x.n) + ')' : ' (' + U('xSub') + ')'}</p>`); }
+  const out = []; for (const d of Object.keys(S.pub || {}).sort()) { if (d < TODAY) continue; const P0 = S.pub[d]; for (const t of P0.teams || []) for (const x of t.s || []) if (x.id === uid) { out.push(`<p>📣 <b>${U('xConv')}</b> · ${UI.days[LIX()][dowOf(d)]} ${br(d)} · ${esc(t.n)} · ${U('xNum')} ${x.n}${x.n <= 15 ? ' (' + posName(x.n) + ')' : ' (' + U('xSub') + ')'}</p>`); const tp = (S.prof && S.prof.tape) || [], ag = ((S.agpub || {})[mondayOf(d)] || {}).ev || []; const vd = ag.filter(e => e.d === d && (e.k === 'vendaje' || e.k === 'partido')).sort((a, b) => (a.t || '').localeCompare(b.t || '')); if (tp.length) { const v = vd.find(e => e.k === 'vendaje'); out.push(`<p>🩹 ${v ? `<b>${U('agK_v')} ${esc(v.t || '')}</b>${v.place ? ' · ' + esc(v.place) : ''}` : U('tpNoTime')}</p>${tp.some(x => x.how === 'necesita') ? `<p class="tpwarn">⚠️ ${U('tpWarn')}</p>` : ''}`); } } }
   return out.length ? `<section class="card conv">${out.join('')}</section>` : '';
 }
 
