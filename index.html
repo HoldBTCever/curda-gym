@@ -284,6 +284,23 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .xsub{font-weight:800;margin:12px 0 2px}.xpp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.xpp div:first-child{display:flex;flex-direction:column}.xpp small{color:var(--mut);font-size:12px}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .xpc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;margin:4px 0}.xpc button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;color:var(--ink)}.xpc button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .conv{background:var(--okbg);border-left:5px solid var(--ok)}.conv p{margin:2px 0}.plab{margin:10px 0 2px}
+.blk h3{flex-wrap:wrap}.circb{width:100%;margin:8px 0 0;padding:10px;font-size:15px}
+#circ{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));max-width:700px;margin:0 auto}
+body.circ-on{overflow:hidden}body.circ-on #rest{z-index:70;top:calc(8px + env(safe-area-inset-top));bottom:auto}
+#circ .ctop{display:flex;gap:12px;align-items:center}#circ .ctop h2{margin:0;font-size:26px}#circ .eyebrow{margin:0}
+#circ .cx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;flex:none}
+#circ .cchips{display:flex;gap:8px;margin:12px 0;overflow-x:auto}
+#circ .cchip{flex:1;min-width:54px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;font:inherit}
+#circ .cchip b{font-size:18px}#circ .cchip small{font-size:12px;color:var(--mut)}
+#circ .cchip.on{border-color:var(--gold);background:var(--band)}#circ .cchip.ok{background:var(--okbg);border-color:var(--ok)}
+#circ .cex{background:var(--card);border-radius:20px;padding:16px;text-align:center}
+#circ .cfig svg{width:100%;max-width:300px;height:auto;margin:0 auto;display:block;background:var(--band);border-radius:16px}
+#circ .cex h3{font-size:24px;margin:12px 0 4px}#circ .cex .ld{font-weight:700;font-size:18px;margin:0}
+#circ .cin{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0}#circ .cin .fld{flex:1;max-width:180px}#circ .cin input{font-size:26px}
+#circ .cgo{width:100%;font-size:20px;padding:16px}
+#circ .cnav{display:flex;gap:10px;margin-top:10px}#circ .cnav .btn{flex:1}
+#circ .chow{margin-top:12px;text-align:left}#circ .chow summary{font-weight:700;cursor:pointer}
+#circ .cfin{text-align:center;padding:30px 10px;font-size:20px}
 .evo{border-top:1px solid var(--line,#e5e0d6);padding:8px 0}.evo summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;align-items:baseline;flex-wrap:wrap}.evo summary::-webkit-details-marker{display:none}.evo summary small{font-weight:600;margin-left:4px}.evo small.up{color:var(--ok,#2a7a3a)}.evo small.dn{color:#b3261e}
 .avisos{padding-bottom:6px}.avisos>h3{margin-bottom:4px}.avisos>.card{box-shadow:none;border:0;border-top:1px solid var(--line);border-left:0;border-radius:0;margin:0;padding:10px 0 6px;background:none}.avisos>.card.conv p:first-child{color:var(--ok)}.avisos>.card.kb.limitado,.avisos>.card.kb.lesionado{background:none}.avisos>details.card summary{padding:0}
 .xmode{margin-bottom:12px}.agw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.agw b{font-size:16px}
@@ -1173,6 +1190,8 @@ Object.assign(UI, {
 
 Object.assign(UI, { voz: ['Voz (espanhol)', 'Voz', 'Voice (Spanish)'] });
 Object.assign(UI, { evoT: ['Minha evolução', 'Mi evolución', 'My progress'], evoTx: ['Máximo estimado (1RM) por exercício: junta as cargas máximas que você cadastra (com data) e o melhor de cada treino registrado. Toque para ver o gráfico.', 'Máximo estimado (1RM) por ejercicio: junta las cargas máximas que cargás (con fecha) y lo mejor de cada entreno registrado. Tocá para ver el gráfico.', 'Estimated max (1RM) per lift: combines the maxes you enter (dated) and the best of each logged session. Tap to see the chart.'], evoNone: ['Cadastre uma carga máxima acima ou registre um treino com peso para começar.', 'Cargá una carga máxima arriba o registrá un entreno con peso para empezar.', 'Enter a max above or log a session with weights to start.'], evoSince: ['desde', 'desde', 'since'] });
+Object.assign(UI, { circB: ['Modo circuito', 'Modo circuito', 'Circuit mode'], circR: ['Volta', 'Vuelta', 'Round'], circEx: ['Exercício', 'Ejercicio', 'Exercise'], circSet: ['série', 'serie', 'set'], circOk: ['Feito, próximo', 'Hecho, siguiente', 'Done, next'], circPrev: ['Anterior', 'Anterior', 'Back'], circSkip: ['Pular', 'Saltar', 'Skip'], circFin: ['Circuito completo', 'Circuito completo', 'Circuit complete'], circFinTx: ['Todas as séries foram marcadas. Os pesos ficaram salvos em cada exercício.', 'Todas las series quedaron marcadas. Los pesos quedaron guardados en cada ejercicio.', 'All sets are checked. Weights were saved to each exercise.'], circBack: ['Voltar ao treino', 'Volver al entreno', 'Back to workout'] });
+Object.assign(UI, { close: ['Fechar', 'Cerrar', 'Close'] });
 
 /* ===== Dados do plano (CURDA · plano individual 2026-27, semanas 1–3) ===== */
 const START = '2026-11-30';
@@ -1672,9 +1691,67 @@ function blocksHTML(blocks, sid, w, dk, pre) {
     const bm = pick(b.m, w) || '';
     const m2 = s != null ? bm.replace(/^\d+ (séries|série) · ?/, '') : bm;
     const meta = [s ? `${s} ${b.sl || (s > 1 ? 'séries' : 'série')}` : '', m2, b.borg ? `Borg ${prog ? b.borg + w - 1 : b.borg} ${EMO[prog ? b.borg + w - 1 : b.borg]}` : ''].filter(Boolean).join(' · ');
-    return `<section class="blk${b.opt ? ' opt' : ''}"><h3><span>${esc(TX(b.n))}</span><small>${esc(TP(meta))}</small></h3>
+    const vis = b.items.filter(it => it.wk == null || w % 2 === it.wk).length;
+    return `<section class="blk${b.opt ? ' opt' : ''}"><h3><span>${esc(TX(b.n))}</span><small>${esc(TP(meta))}</small></h3>${vis > 1 ? `<button class="btn circb" data-circ="${sid}|${pre}${bi}">🔁 ${U('circB')}</button>` : ''}
       ${b.items.map((it, ii) => { if (it.wk != null && w % 2 !== it.wk) return ''; const it2 = b.s != null && it.s == null ? { ...it, s: b.s } : it; const it3 = b.tm && !it2.tm && ii === 0 ? { ...it2, tm: b.tm } : it2; return itemHTML(it3, `${sid}-${pre}${bi}-${ii}`, w, dk, b); }).join('')}</section>`;
   }).join('');
+}
+/* ----- modo circuito: um exercício por vez, sem rolar a tela ----- */
+let CIRC = null;
+function circStart(key) {
+  const [sid, bp] = key.split('|'), ses = allSess().find(x => x && x.id === sid); if (!ses) return;
+  const opt = bp.startsWith('o'), bi = +bp.replace('o', ''), b = (opt ? ses.opt.blocks : ses.blocks)[bi]; if (!b) return;
+  const ids = b.items.map((it, ii) => [it, `${sid}-${opt ? 'o' : ''}${bi}-${ii}`]).filter(([it]) => it.wk == null || selW % 2 === it.wk).map(x => x[1]);
+  const dk = dateOf(selW, selDow), D = day(dk);
+  const rows = ids.map(id => rowsFor(findItem(id).it, selW, id).rows.length), R0 = Math.max(...rows);
+  CIRC = { ids, rows, R: R0, r: 0, k: 0, dk, name: TX(b.n), rest: b.rest || 0 };
+  // começa na primeira série ainda não feita
+  outer: for (let r = 0; r < R0; r++) for (let k = 0; k < ids.length; k++) { if (r >= rows[k]) continue; const l = ((D.t[ids[k]] || {}).L || [])[r]; const c = ((D.t[ids[k]] || {}).c || [])[r]; if (!(l && l.ok) && !c) { CIRC.r = r; CIRC.k = k; break outer; } if (r === R0 - 1 && k === ids.length - 1) CIRC.fin = true; }
+  circRender(); document.body.classList.add('circ-on');
+}
+function circStep(dir) {
+  const C = CIRC; let { r, k } = C;
+  for (let n = 0; n < C.ids.length * C.R + 1; n++) {
+    k += dir; if (k >= C.ids.length) { k = 0; r++; } if (k < 0) { k = C.ids.length - 1; r--; }
+    if (r < 0) { r = 0; k = 0; break; } if (r >= C.R) { C.fin = true; break; }
+    if (r < C.rows[k]) break;
+  }
+  const newRound = r > C.r; C.r = Math.min(r, C.R - 1); C.k = k; return newRound;
+}
+function circRender() {
+  let el = $('#circ'); if (!el) { el = document.createElement('div'); el.id = 'circ'; document.body.appendChild(el); el.addEventListener('click', circClick); }
+  const C = CIRC; if (!C) { el.hidden = true; document.body.classList.remove('circ-on'); return; } el.hidden = false;
+  const D = day(C.dk);
+  const chips = C.ids.map((id, k) => { const n = C.rows[k], L = (D.t[id] || {}).L || [], c = (D.t[id] || {}).c || []; const d = Array.from({ length: n }, (_, i) => (L[i] && L[i].ok) || c[i]).filter(Boolean).length; return `<button class="cchip${k === C.k && !C.fin ? ' on' : ''}${d >= n ? ' ok' : ''}" data-cgo="${k}"><b>${k + 1}</b><small>${d}/${n}</small></button>`; }).join('');
+  let h = `<div class="ctop"><button class="cx" data-cclose aria-label="${U('close')}">✕</button><div><p class="eyebrow">🔁 ${esc(C.name)}</p><h2>${C.fin ? U('circFin') : `${U('circR')} ${C.r + 1}/${C.R}`}</h2></div></div><div class="cchips">${chips}</div>`;
+  if (C.fin) { h += `<div class="cfin"><p>🏁 ${U('circFinTx')}</p><button class="btn pri" data-cclose>${U('circBack')}</button></div>`; el.innerHTML = h; return; }
+  const id = C.ids[C.k], fi = findItem(id), it = fi.it, R0 = rowsFor(it, selW, id), row = R0.rows[C.r] || {}, showKg = R0.loaded || R0.kgField;
+  const T0 = D.t[id] || {}, L = T0.L || [], l = L[C.r] || {}, prev = L[C.r - 1] || {};
+  const par = selW % 2 === 0 ? 1 : 0, f = it.altF ? it.altF[par] : pick(it.f, selW), how = it.altHow ? it.altHow[par] : it.how;
+  const kg = l.kg ?? prev.kg ?? row.kg ?? '', rr = l.r ?? prev.r ?? row.r ?? '';
+  const done = l.ok || (T0.c || [])[C.r];
+  h += `<article class="cex"><div class="cfig">${figSvg(f, 'lg')}</div><h3>${esc(TX(it.alt ? it.alt[par] : it.n))}</h3><p class="ld">${esc(TP(pick(it.d, selW) || ''))}${row.pct ? ` · ${row.pct}%` : ''}</p>
+    <p class="mini">${U('circEx')} ${C.k + 1}/${C.ids.length} · ${U('circSet')} ${C.r + 1}/${C.rows[C.k]}${done ? ' · ✓' : ''}</p>
+    <div class="cin">${showKg ? `<label class="fld"><input type="text" inputmode="decimal" id="ckg" value="${esc(fk(kg))}" placeholder="–"><span>${it.add ? '+kg' : 'kg'}</span></label><span class="x">×</span>` : ''}<label class="fld"><input type="text" inputmode="decimal" id="crr" value="${esc(fk(rr))}" placeholder="–"><span>${UNIT[R0.unit]}</span></label></div>
+    <button class="btn pri cgo" data-cok>✓ ${U('circOk')}</button>
+    <div class="cnav"><button class="btn" data-cprev>‹ ${U('circPrev')}</button><button class="btn" data-cnext>${U('circSkip')} ›</button></div>
+    ${how ? `<details class="chow"><summary>${U('howTo')}</summary><p>${esc(howTr(how))}</p></details>` : ''}</article>`;
+  el.innerHTML = h; FIG.mount(el);
+}
+function circClick(e) {
+  const t = e.target.closest('button'); if (!t || !CIRC) return; const C = CIRC;
+  if (t.dataset.cclose != null) { CIRC = null; circRender(); renderTreino(); return; }
+  if (t.dataset.cgo) { C.k = +t.dataset.cgo; C.fin = false; const D = day(C.dk), id = C.ids[C.k], L = (D.t[id] || {}).L || []; let r = 0; while (r < C.rows[C.k] - 1 && L[r] && L[r].ok) r++; C.r = r; circRender(); return; }
+  if (t.dataset.cprev != null) { C.fin = false; circStep(-1); circRender(); return; }
+  if (t.dataset.cnext != null) { circStep(1); circRender(); return; }
+  if (t.dataset.cok != null) {
+    const D = day(C.dk), id = C.ids[C.k], T0 = (D.t[id] = D.t[id] || {}), L = (T0.L = T0.L || []), l = (L[C.r] = L[C.r] || {});
+    const kv = $('#ckg'), rv = $('#crr'); if (kv) l.kg = num(kv.value); if (rv) l.r = num(rv.value); l.ok = true;
+    const now = Date.now(); if (!T0.t0) T0.t0 = T0.touch || now; T0.t1 = now;
+    checkPR(C.dk, id); persist(C.dk); beep(880, .08); vib(40);
+    const nr = circStep(1); if ((nr || C.fin) && C.rest && !C.fin) startRest(C.rest);
+    circRender(); return;
+  }
 }
 function findItem(id) {
   const [sid, rest] = [id.split('-')[0], id.split('-').slice(1)];
@@ -1812,6 +1889,7 @@ $('#v-treino').addEventListener('click', e => {
   if (t.dataset.d) { selDow = +t.dataset.d; open.clear(); showOpt = false; renderTreino(); return; }
   if (t.dataset.open) { const id = t.dataset.open; const b = t.closest('.ex').querySelector('.exb'); if (open.has(id)) { open.delete(id); b.hidden = true; } else { open.add(id); b.hidden = false; FIG.mount(b); } t.setAttribute('aria-expanded', open.has(id)); return; }
   if (t.dataset.opt != null) { showOpt = !showOpt; renderTreino(); return; }
+  if (t.dataset.circ) { circStart(t.dataset.circ); return; }
   if (t.dataset.tm) { loadTimer(t.dataset.tm); location.hash = '#cronometro'; return; }
   if (false) { const T0 = (D.t[t.dataset.rpe] = D.t[t.dataset.rpe] || {}); const v = +t.dataset.v; T0.rpe = T0.rpe === v ? null : v; persist(dk); t.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === t && T0.rpe === v)); return; }
   if (t.dataset.borg) { D.borg = D.borg === +t.dataset.borg ? null : +t.dataset.borg; persist(dk); $$('[data-borg]').forEach(b => b.setAttribute('aria-pressed', b === t && D.borg != null)); refreshFin(); return; }
