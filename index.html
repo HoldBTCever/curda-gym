@@ -284,6 +284,7 @@ svg.nofig{stroke:var(--fig2);fill:none;stroke-width:1.6;stroke-linecap:round;pad
 .xsub{font-weight:800;margin:12px 0 2px}.xpp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.xpp div:first-child{display:flex;flex-direction:column}.xpp small{color:var(--mut);font-size:12px}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .xpc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;margin:4px 0}.xpc button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;color:var(--ink)}.xpc button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .conv{background:var(--okbg);border-left:5px solid var(--ok)}.conv p{margin:2px 0}.plab{margin:10px 0 2px}
+.tabs{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);transform:translateZ(0)}body.kb .tabs{display:none}.tabs a{min-width:0;white-space:nowrap;letter-spacing:-.2px}.tabs a span,.tabs a{overflow:hidden;text-overflow:ellipsis}@media(max-width:420px){.tabs a{font-size:11.5px}}
 .blk h3{flex-wrap:wrap}.circb{width:100%;margin:8px 0 0;padding:10px;font-size:15px}
 #circ{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));max-width:700px;margin:0 auto}
 body.circ-on{overflow:hidden}body.circ-on #rest{z-index:70;top:calc(8px + env(safe-area-inset-top));bottom:auto}
@@ -1696,6 +1697,10 @@ function blocksHTML(blocks, sid, w, dk, pre) {
       ${b.items.map((it, ii) => { if (it.wk != null && w % 2 !== it.wk) return ''; const it2 = b.s != null && it.s == null ? { ...it, s: b.s } : it; const it3 = b.tm && !it2.tm && ii === 0 ? { ...it2, tm: b.tm } : it2; return itemHTML(it3, `${sid}-${pre}${bi}-${ii}`, w, dk, b); }).join('')}</section>`;
   }).join('');
 }
+/* iPhone: depois que o teclado fecha a barra fixa às vezes fica no meio da tela; esconde com teclado aberto e força o reposicionamento */
+(() => { const vv = window.visualViewport; const kb = () => document.body.classList.toggle('kb', !!vv && window.innerHeight - vv.height > 150);
+  if (vv) vv.addEventListener('resize', kb);
+  document.addEventListener('focusout', () => setTimeout(() => { kb(); window.scrollTo(window.scrollX, window.scrollY); }, 60)); })();
 /* ----- modo circuito: um exercício por vez, sem rolar a tela ----- */
 let CIRC = null;
 function circStart(key) {
