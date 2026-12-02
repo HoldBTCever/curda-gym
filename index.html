@@ -530,7 +530,7 @@ def('lineout', { f: [ { t: -12, h1: -5, h2: 10, k2: 10, s1: 175, e1: 110 }, { t:
 def('rot_parede', { f: [ { t: 15, h1: 25, k1: 35, s1: -35, e1: 30 }, { t: 10, h1: 15, k1: 20, s1: 80, e1: 10 } ], props: [{ k: 'wall', x: 90 }, { k: 'ball', fr: [{ at: 'W1' }, { x: 84, y: 45 }] }] });
 def('landmine', { f: [ { t: 10, h1: 15, k1: 20, s1: 60, e1: 0 }, { t: 10, h1: 15, k1: 20, s1: 115, e1: 0 } ], props: [{ k: 'landmine', x: 92, to: 'W1' }] });
 def('russian', { f: [ { t: -35, h1: 125, k1: 110, s1: 50, e1: 60, g: 2 }, { t: -35, h1: 125, k1: 110, s1: 20, e1: 60, g: 2 } ], anchor: 'P', props: [{ k: 'plate', at: 'W1' }] });
-def('obl_banco', { f: [ { t: -30, h1: 85, k1: 80, s1: 50, e1: 60, y: 58 }, { t: -30, h1: 85, k1: 80, s1: 15, e1: 60, y: 58 } ], props: [{ k: 'bench', x: 30, y: 59, w: 30 }, { k: 'plate', at: 'W1' }] });
+def('obl_banco', { f: [ { t: 112, h1: -72, k1: -55, s1: -147, e1: -130, x: 46, y: 55 }, { t: 50, h1: -72, k1: -55, s1: -85, e1: -130, x: 46, y: 55 } ], props: [{ k: 'bench', x: 12, y: 57, w: 38 }, { k: 'plate', at: 'W1' }] });
 def('roda', { f: [ { t: 95, h1: -10, k1: 0, s1: 0, e1: 0, g: 2, x: 30 }, { t: 85, h1: -55, k1: 0, s1: 85, e1: 0, g: 2, x: 30 } ], anchor: 'T1', props: [{ k: 'wheel', at: 'W1' }] });
 // força
 def('terra_uni', { f: [ { t: 0, s1: 0, h1: 0, k1: 0, h2: 0 }, { t: 85, h1: 0, k1: 12, h2: -95, k2: 0, s1: 0, e1: 0 } ], anchor: 'A1', props: [{ k: 'db', at: 'W1' }] });
@@ -690,7 +690,7 @@ const DICT = {
 'Y-T-W com elástico': ['Y-T-W con banda', 'Band Y-T-W'], 'Y-T-W no TRX': ['Y-T-W en TRX', 'TRX Y-T-W'], 'Corda numa perna só': ['Soga a una pierna', 'Single-leg rope skips'], 'Escada de agilidade numa perna': ['Escalera de coordinación a una pierna', 'Single-leg agility ladder'], 'Quadrado numa perna': ['Cuadrado a una pierna', 'Single-leg square hops'], 'Salto no caixote': ['Salto al cajón', 'Box jump'], 'Salto prisioneiro': ['Salto prisionero', 'Prisoner jump'],
 'Hiperextensão com crucifixo invertido (halter)': ['Lumbares con vuelos (mancuerna)', 'Back extension + reverse fly (dumbbell)'],
 'Abdominal na barra cruzando as pernas': ['Abdominales colgado en barra cruzando piernas', 'Hanging knee raise with twist'],
-'Oblíquo no banco com anilha': ['Oblicuos en banco con disco', 'Bench oblique twist with plate'],
+'Oblíquo no banco com anilha': ['Oblicuos en banco con disco', 'Side bench crunch with plate'],
 'Pernas a 90° de um lado ao outro': ['Piernas a 90° de lado a lado', 'Windshield wipers (legs at 90°)'],
 'Power clean suspenso': ['Cargada de potencia de colgado', 'Hang power clean'],
 'Saltos unipodais (corda, escada, quadrado)': ['Saltos unipodales (soga, escalera, cuadrado)', 'Single-leg hops (rope, ladder, square)'], 'Saltos na caixa e salto prisioneiro': ['Saltos al cajón y salto prisionero', 'Box jumps and prisoner jumps'], 'Semana ímpar: unipodais (corda, escada, quadrado) · semana par: caixas e salto prisioneiro': ['Semana impar: unipodales (soga, escalera, cuadrado) · semana par: cajones y salto prisionero', 'Odd week: single-leg hops (rope, ladder, square) · even week: box jumps and prisoner jumps'],
@@ -847,7 +847,7 @@ const HOW_T = {
   transverso: ['Acostado, soltá el aire y llevá el ombligo hacia adentro y arriba. Sostené respirando corto.', 'Lying down, breathe out and draw the belly button in and up. Hold with short breaths.'],
   circuito: ['Carga moderada (~65%) que permita las 12 repeticiones con técnica. 15" entre ejercicios y 1\'30" entre vueltas.', 'Moderate load (~65%) that allows 12 clean reps. 15" between exercises, 1\'30" between rounds.'],
   barraAbd: ['Colgado de la barra, subí las rodillas al pecho girando hacia un lado y luego al otro. Sin balancearte.', 'Hanging from the bar, raise your knees to your chest twisting to one side, then the other. No swinging.'],
-  oblBanco: ['Sentado en el banco, tronco inclinado atrás, disco en el pecho. Girá el tronco de un lado al otro.', 'Seated on the bench, leaning back, plate at chest. Rotate side to side.'],
+  oblBanco: ['Acostate de costado en el banco con la cadera apoyada cerca de la punta y los pies trabados debajo del rodillo. El tronco queda fuera del banco, con el disco agarrado en el pecho. Bajá el tronco de costado, por debajo de la línea del banco, y subí contrayendo el oblicuo, sin girar. Hacé todas de un lado y después cambiá.', 'Lie on your side on the bench with your hip near the end and feet hooked under the roller. Your torso hangs off the bench, plate held at your chest. Lower your torso sideways below the bench line and come up by squeezing the oblique, without twisting. Do all reps on one side, then switch.'],
   pernas90: ['Acostado, brazos abiertos, piernas arriba a 90°. Llevá las piernas juntas a un lado y al otro sin despegar los hombros.', 'Lying down, arms out, legs up at 90°. Lower both legs to one side and then the other without lifting your shoulders.'],
   plio: ['Semana impar: saltos a una pierna (soga, escalera, cuadrado). Semana par: cajones y salto prisionero. Contacto rápido con el suelo.', 'Odd week: single-leg hops (rope, ladder, square). Even week: box jumps and prisoner jumps. Quick ground contacts.'],
   jumpSquat: ['Barra en la espalda, bajá a media sentadilla y saltá a máxima velocidad. Caé suave y repetí.', 'Bar on your back, dip to a half squat and jump as fast as possible. Land softly and repeat.'],
@@ -1242,7 +1242,7 @@ const HOW = {
   transverso: 'Deitado, solte o ar e puxe o umbigo para dentro e para cima. Segure respirando curto.',
   circuito: 'Carga moderada (~65%), que permita as 12 repetições com técnica. 15" entre exercícios e 1\'30" entre voltas.',
   barraAbd: 'Pendurado na barra, suba os joelhos em direção ao peito girando para um lado, depois para o outro. Sem balançar.',
-  oblBanco: 'Sentado no banco, tronco inclinado para trás, anilha no peito. Gire o tronco de um lado para o outro.',
+  oblBanco: 'Deite de lado no banco com o quadril apoiado perto da ponta e os pés presos embaixo do rolo. O tronco fica para fora do banco, com a anilha segura no peito. Desça o tronco de lado, abaixo da linha do banco, e suba contraindo o oblíquo, sem girar. Faça todas de um lado e depois troque.',
   pernas90: 'Deitado, braços abertos no chão, pernas para cima a 90°. Leve as pernas juntas para um lado e para o outro sem tirar os ombros do chão.',
   plio: 'Semana ímpar: saltos em uma perna (corda, escada, quadrado). Semana par: saltos na caixa e salto prisioneiro. Contato rápido com o chão.',
   jumpSquat: 'Barra nas costas, desça até meio agachamento e salte com a máxima velocidade. Aterrisse macio e repita.',
