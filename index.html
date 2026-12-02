@@ -551,21 +551,36 @@ def('circuito', { f: [ { t: 38, h1: 60, k1: 90, s1: -55, x: 30 }, { t: 15, h1: 9
 def('mb_peito', { f: [ { t: 15, h1: 30, k1: 45, s1: 40, e1: 110 }, { t: 25, h1: 10, k1: 10, s1: 85, e1: 0, pt: 30 } ], props: [{ k: 'ball', fr: [{ at: 'W1', dx: 3 }, { x: 95, y: 40 }] }] });
 def('lineout', { f: [ { t: -12, h1: -5, h2: 10, k2: 10, s1: 175, e1: 110 }, { t: 12, h1: 15, h2: -15, k2: 10, s1: 140, e1: 0, pt: 20 } ], props: [{ k: 'ball', fr: [{ at: 'W1', dy: -2 }, { x: 92, y: 10 }] }] });
 def('rot_parede', { f: [ { t: 15, h1: 25, k1: 35, s1: -35, e1: 30 }, { t: 10, h1: 15, k1: 20, s1: 80, e1: 10 } ], props: [{ k: 'wall', x: 90 }, { k: 'ball', fr: [{ at: 'W1' }, { x: 84, y: 45 }] }] });
-def('landmine', { f: [ { t: 10, h1: 15, k1: 20, s1: 60, e1: 0 }, { t: 10, h1: 15, k1: 20, s1: 115, e1: 0 } ], props: [{ k: 'landmine', x: 92, to: 'W1' }] });
-def('russian', { f: [ { t: -35, h1: 125, k1: 110, s1: 50, e1: 60, g: 2 }, { t: -35, h1: 125, k1: 110, s1: 20, e1: 60, g: 2 } ], anchor: 'P', props: [{ k: 'plate', at: 'W1' }] });
+// landmine lado a lado, visto de frente (âncora no chão entre a câmera e a pessoa): braços estendidos levam a ponta da barra de um quadril ao outro, passando na altura do rosto
+def('landmine', { f: [{}], custom: time => {
+  const fr = [0, 1, 0, -1], per = 1.15, hold = .3, tt = time % (fr.length * per), i = Math.floor(tt / per), loc = tt - i * per;
+  const t = loc < hold ? 0 : ease(Math.min(1, (loc - hold) / (per - hold))), a = fr[i] + (fr[(i + 1) % fr.length] - fr[i]) * t, th = a * 72 * D;
+  const f = v => v.toFixed(1), L = (p, q, c) => `<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" class="${c}"/>`;
+  const Hh = [50 + Math.sin(th) * 19, 33 + (1 - Math.cos(th)) * 30], N = [50 + Math.sin(th) * 2, 37], w = 9 * Math.cos(th * .8), P = [50, 60];
+  const near = Math.sin(th) >= 0 ? 1 : -1, Sn = [N[0] + near * w, N[1]], Sf = [N[0] - near * w, N[1]];
+  const end = [Hh[0] + (Hh[0] - 50) * .12, Hh[1] - (89 - Hh[1]) * .12];
+  return L([50, 88.5], end, 'pb') + `<rect x="47" y="86.5" width="6" height="3.5" rx="1" class="pq"/>` + L(P, [44, 74], 'lf') + L([44, 74], [43, 89], 'lf ft') + L(P, [56, 74], 'lm') + L([56, 74], [57, 89], 'lm ft') +
+    L(Sf, Hh, 'lf') + L(P, N, 'lt') + L(Sf, Sn, 'lt') + `<circle cx="${f(N[0])}" cy="30" r="4.6" class="hd"/>` + L(Sn, Hh, 'lm') +
+    `<circle cx="${f(end[0])}" cy="${f(end[1])}" r="3.2" class="pf"/>` +
+    `<path d="M 31 63 A 19 30 0 0 1 69 63" fill="none" class="pg" stroke-dasharray="2 3"/>`;
+} });
 // oblíquo no banco declinado, visto de frente: sentado com os pés presos, tronco inclinado para trás, gira levando a anilha para cada lado
-def('obl_banco', { f: [{}], custom: time => {
+function twistFig(time, floor) {
   const fr = [0, 1, 0, -1], per = 1.15, hold = .35, tt = time % (fr.length * per), i = Math.floor(tt / per), loc = tt - i * per;
   const t = loc < hold ? 0 : ease(Math.min(1, (loc - hold) / (per - hold))), r = (fr[i] + (fr[(i + 1) % fr.length] - fr[i]) * t) * 62 * D;
   const L = (x1, y1, x2, y2, c) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${c}"/>`;
   const cx = 50 + Math.sin(r) * 3, cy = 50, w = 10 * Math.cos(r), px = 50 + Math.sin(r) * 21, py = 60 + (1 - Math.cos(r)) * 4;
   const R = 21, arc = `<path d="M ${(50 - Math.sin(62 * D) * R).toFixed(1)} ${(60 + (1 - Math.cos(62 * D)) * 4).toFixed(1)} Q 50 ${(60 - 3).toFixed(1)} ${(50 + Math.sin(62 * D) * R).toFixed(1)} ${(60 + (1 - Math.cos(62 * D)) * 4).toFixed(1)}" fill="none" class="pg" stroke-dasharray="2 3"/>`;
   const fs = Math.sin(r) > 0 ? -1 : 1, far = [cx + fs * w, cy], near = [cx - fs * w, cy];
-  return `<g transform="translate(50 90) scale(1.35) translate(-50 -90)"><rect x="26" y="72" width="48" height="4" rx="1.5" class="pq"/><line x1="31" y1="76" x2="31" y2="90" class="pg"/><line x1="69" y1="76" x2="69" y2="90" class="pg"/><circle cx="50" cy="84" r="3" class="pq"/>` + arc +
-    L(50, 71, 42, 60, 'lf') + L(42, 60, 44, 83, 'lf ft') + L(50, 71, 58, 60, 'lf') + L(58, 60, 56, 83, 'lf ft') +
+  const g = floor ? `<g transform="translate(50 90) scale(1.35) translate(-50 -90) translate(0 15)"><rect x="22" y="73" width="56" height="2" rx="1" class="pq"/>` : `<g transform="translate(50 90) scale(1.35) translate(-50 -90)"><rect x="26" y="72" width="48" height="4" rx="1.5" class="pq"/><line x1="31" y1="76" x2="31" y2="90" class="pg"/><line x1="69" y1="76" x2="69" y2="90" class="pg"/><circle cx="50" cy="84" r="3" class="pq"/>`;
+  const legs = floor ? L(50, 71, 41, 59, 'lf') + L(41, 59, 38, 66, 'lf ft') + L(50, 71, 59, 59, 'lf') + L(59, 59, 62, 66, 'lf ft') : L(50, 71, 42, 60, 'lf') + L(42, 60, 44, 83, 'lf ft') + L(50, 71, 58, 60, 'lf') + L(58, 60, 56, 83, 'lf ft');
+  return g + arc + legs +
     L(far[0], far[1], px, py, 'lf') + L(50, 71, cx, cy, 'lt') + L(cx - w, cy, cx + w, cy, 'lt') + `<circle cx="${(50 + Math.sin(r) * 5).toFixed(1)}" cy="43" r="4.6" class="hd"/>` +
     L(near[0], near[1], px, py, 'lm') + `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" class="pl"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="1.4" class="pf"/></g>`;
-} });
+}
+def('obl_banco', { f: [{}], custom: t => twistFig(t, false) });
+// twist russo sentado no chão, pés fora do chão
+def('russian', { f: [{}], custom: t => twistFig(t, true) });
 def('roda', { f: [ { t: 95, h1: -10, k1: 0, s1: 0, e1: 0, g: 2, x: 30 }, { t: 85, h1: -55, k1: 0, s1: 85, e1: 0, g: 2, x: 30 } ], anchor: 'T1', props: [{ k: 'wheel', at: 'W1' }] });
 // força
 def('terra_uni', { f: [ { t: 0, s1: 0, h1: 0, k1: 0, h2: 0 }, { t: 85, h1: 0, k1: 12, h2: -95, k2: 0, s1: 0, e1: 0 } ], anchor: 'A1', props: [{ k: 'db', at: 'W1' }] });
@@ -916,7 +931,7 @@ const HOW_T = {
   panturrilha: ['En el borde de un escalón, a una pierna. Subí en punta de pie y bajá el talón muy lento (3 a 4 segundos).', 'On the edge of a step, one leg. Rise onto the toes and lower the heel very slowly (3–4 seconds).'],
   lombarPeso: ['En el banco de lumbares a 45°, peso en el pecho. Bajá con la columna neutra y subí hasta alinear el cuerpo.', 'On a 45° back-extension bench, weight on chest. Lower with a neutral spine and rise until your body is straight.'],
   roda: ['De pie, manos en la rueda en el suelo. Rodá adelante hasta donde puedas sin hundir la zona lumbar y volvé con el abdomen.', 'Standing, hands on the wheel on the floor. Roll out as far as you can without sagging your lower back, return using your abs.'],
-  landmine: ['Barra fija en el suelo, punta en las manos con brazos extendidos. Llevala de una cadera a la otra girando el tronco, cadera estable.', 'Bar anchored on the floor, end in your hands, arms straight. Move it from hip to hip by rotating your trunk, hips stable.'],
+  landmine: ['Barra fija en el suelo por la otra punta. De frente a ella, pies al ancho de hombros, agarrá la punta suelta con las dos manos y los brazos extendidos a la altura de la cara. Llevá la barra en un arco hasta cerca de una cadera girando el tronco, volvé por arriba y llevala a la otra cadera. Los brazos quedan extendidos y el que gira es el tronco. Cada ida a un lado cuenta 1.', 'Bar anchored on the floor at the other end. Facing it, feet shoulder-width apart, hold the free end with both hands, arms straight at face height. Move the bar in an arc down to one hip by rotating your trunk, come back over the top and down to the other hip. Arms stay straight; the trunk does the turning. Each side counts 1.'],
   russian: ['Sentado, tronco inclinado atrás. Girá el disco de un lado de la cadera al otro.', 'Seated, leaning back. Rotate the plate from one hip to the other.'],
   jerk: ['Barra en los hombros. Flexioná levemente las rodillas y empujá con las piernas, trabando la barra arriba de la cabeza en otra flexión corta.', 'Bar on shoulders. Dip slightly at the knees and drive with the legs, locking the bar overhead in another short dip.'],
   dbSnatch: ['Mancuerna en una mano entre las piernas. Extendé el cuerpo con explosión y llevala en diagonal arriba de la cabeza en un solo movimiento.', 'Dumbbell in one hand between your legs. Extend explosively and take it diagonally overhead in one motion.'],
@@ -1312,7 +1327,7 @@ const HOW = {
   panturrilha: 'Na beira de um degrau, em uma perna. Suba na ponta do pé e desça o calcanhar bem devagar (3 a 4 segundos).',
   lombarPeso: 'No banco de lombar a 45°, peso no peito. Desça com a coluna neutra e suba até alinhar o corpo.',
   roda: 'Em pé, mãos na roda no chão. Role para frente até onde conseguir sem afundar a lombar e volte com o abdômen.',
-  landmine: 'Barra presa no chão, ponta nas mãos com braços estendidos. Leve de um quadril ao outro girando o tronco, quadril estável.',
+  landmine: 'Barra presa no chão pela outra ponta. De frente para ela, pés na largura dos ombros, segure a ponta solta com as duas mãos e os braços estendidos na altura do rosto. Leve a barra num arco até perto de um quadril girando o tronco, volte pelo alto e leve até o outro quadril. Os braços ficam estendidos e quem gira é o tronco. Cada ida a um lado conta 1.',
   russian: 'Sentado, tronco inclinado para trás, pés no ar ou no chão. Gire a anilha de um lado do quadril ao outro.',
   jerk: 'Barra nos ombros. Flexione levemente os joelhos (dip) e empurre com as pernas, encaixando a barra acima da cabeça com braços travados em outro dip curto.',
   dbSnatch: 'Halter em uma mão entre as pernas. Estenda o corpo com explosão e leve o halter em diagonal até acima da cabeça em um só movimento.',
