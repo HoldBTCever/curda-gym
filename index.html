@@ -500,7 +500,20 @@ def('pernas90', { f: [{}], custom: time => {
   return `<rect x="8" y="87.5" width="84" height="3" rx="1.5" class="pq"/>` + arc + `<circle cx="37" cy="74.5" r="4.6" class="hd"/>` +
     L(29, 81, 12, 87.5, 'lm') + L(50, 82.5, 70, 87.5, 'lm') + L(29, 81, 50, 82.5, 'lt') + L(39.5, 81.8, 56, 85, 'lt') + leg(2.2, 'lf') + leg(-2.2, 'lm');
 } });
-def('abd_barra', { f: [ { t: 0, s1: 180, h1: 0, k1: 5, g: 3, gy: 12 }, { t: -5, s1: 180, h1: 95, k1: 95, h2: 80, k2: 85, g: 3, gy: 12 } ], anchor: 'W1', props: [{ k: 'pullbar', y: 12 }] });
+// abdominal pendurado na barra, visto de frente: joelhos sobem juntos para um lado, descem, sobem para o outro
+def('abd_barra', { f: [{}], custom: time => {
+  const fr = [0, 1, 0, -1], per = 1.15, hold = .35, tt = time % (fr.length * per), i = Math.floor(tt / per), loc = tt - i * per;
+  const t = loc < hold ? 0 : ease(Math.min(1, (loc - hold) / (per - hold))), a = fr[i] + (fr[(i + 1) % fr.length] - fr[i]) * t, u = Math.abs(a), sg = Math.sign(a) || 1;
+  const L = (p, q, c) => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" class="${c}"/>`;
+  const m = (x, y) => x + (y - x) * u;
+  const hp = [50 - a * 3, 54], S = [50 - a * 1.5, 31];
+  const leg = (dx, c) => { const H = [hp[0] + dx, hp[1]], K = [m(H[0], hp[0] + sg * 16 + dx * .6), m(H[1] + 15, H[1] - 8)], A = [m(K[0], K[0] + sg * 6), m(K[1] + 15, K[1] + 14)];
+    return L(H, K, c) + L(K, A, c) + L(A, [A[0] + (u > .3 ? sg * 3 : dx > 0 ? 3 : -3), A[1] + .5], c + ' ft'); };
+  const back = sg > 0 ? -1 : 1;
+  return `<line x1="18" y1="12" x2="82" y2="12" class="pb"/><line x1="20" y1="12" x2="20" y2="90" class="pg"/><line x1="80" y1="12" x2="80" y2="90" class="pg"/>` +
+    L([41, 12.5], [S[0] - 9, S[1]], 'lm') + L([59, 12.5], [S[0] + 9, S[1]], 'lm') + L([S[0] - 9, S[1]], [S[0] + 9, S[1]], 'lt') + `<circle cx="${S[0].toFixed(1)}" cy="24.5" r="4.6" class="hd"/>` +
+    leg(back * 3, 'lf') + L(S, hp, 'lt') + leg(-back * 3, 'lm');
+} });
 // levantamentos olímpicos
 const HANG = { t: 28, h1: 18, k1: 28, s1: -2, e1: 0 }, EXT = { t: -6, h1: -4, k1: 0, s1: 10, e1: 0, pt: 25, sh: 3, lift: 3 };
 def('snatch', { f: [ HANG, EXT, { t: 10, h1: 50, k1: 75, s1: 172, e1: 0 }, { t: 0, s1: 175, e1: 0 } ], props: [{ k: 'bar', at: 'W1' }] });
