@@ -351,7 +351,7 @@ function pose(f) {
   const H = add(N, [d * Math.sin((o.t + o.hd) * D) * 6, -Math.cos((o.t + o.hd) * D) * 6]);
   const u = [(P[0] - N[0]) / 21, (P[1] - N[1]) / 21];
   const S = [N[0] + u[0] * (1.5 - o.sh), N[1] + u[1] * (1.5 - o.sh)];
-  const E1 = add(S, v(o.s1, 10.5)), W1 = add(E1, v(o.s1 + o.e1, 10));
+  const E1 = add(S, v(o.s1, 10.5)), W1 = add(E1, v(o.s1 + o.e1, 10 * (o.fl1 == null ? 1 : o.fl1)));
   const E2 = add(S, v(o.s2, 10.5)), W2 = add(E2, v(o.s2 + o.e2, 10));
   const K1 = add(P, v(o.h1, 16.5)), A1 = add(K1, v(o.h1 - o.k1, 16.5));
   const K2 = add(P, v(o.h2, 16.5)), A2 = add(K2, v(o.h2 - o.k2, 16.5));
@@ -544,8 +544,10 @@ def('elev_lateral', { f: [ { front: true, t: 0, s1: 12, e1: 5, h1: 6 }, { front:
 def('remada_alta', { f: [ { front: true, t: 0, s1: 10, e1: -15, h1: 6 }, { front: true, t: 0, s1: 100, e1: 150, h1: 6 } ], props: [{ k: 'barF', a: 'W1', b: 'W2' }] });
 def('desenv', { f: [ { front: true, t: 0, s1: 95, e1: 85, h1: 6 }, { front: true, t: 0, s1: 165, e1: 10, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
 def('rot_ext', { f: [ { front: true, t: 0, s1: 90, e1: -90, h1: 6 }, { front: true, t: 0, s1: 90, e1: 90, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
+def('rot_polia', { f: [ { front: true, t: 0, s1: 12, e1: -102, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 }, { front: true, t: 0, s1: 12, e1: 78, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 } ], props: [{ k: 'cable', x: 4, y: 46, to: 'W1' }] });
 def('rot_band', { f: [ { front: true, t: 0, s1: 90, e1: -90, s2: 10, e2: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 90, s2: 10, e2: 0, h1: 6 } ], props: [{ k: 'cable', x: 96, y: 70, to: 'W1' }] });
 def('ytw', { f: [ { front: true, t: 0, s1: 150, e1: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 0, h1: 6 }, { front: true, t: 0, s1: 55, e1: 95, h1: 6 } ] });
+def('ytw_trx', { f: [ { front: true, t: 0, s1: 150, e1: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 0, h1: 6 }, { front: true, t: 0, s1: 55, e1: 95, h1: 6 } ], props: [{ k: 'cable', x: 50, y: 5, to: 'W1' }, { k: 'cable', x: 50, y: 5, to: 'W2' }] });
 def('face_pull', { f: [ { t: 0, s1: 90, e1: 0, h1: 15, k1: 10, h2: -10 }, { t: 0, s1: 100, e1: 140, h1: 15, k1: 10, h2: -10 } ], props: [{ k: 'cable', x: 95, y: 26, to: 'W1' }] });
 def('cruc_inv', { f: [ { t: 70, h1: 15, k1: 25, s1: 0, e1: 10 }, { t: 70, h1: 15, k1: 25, s1: -70, e1: 10 } ], props: [{ k: 'db', at: 'W1' }] });
 def('punho', { f: [ { t: 30, h1: 85, k1: 85, s1: 30, e1: 55, y: 60 }, { t: 30, h1: 85, k1: 85, s1: 30, e1: 80, y: 60 } ], props: [{ k: 'bench', x: 26, y: 61, w: 30 }, { k: 'bar', at: 'W1' }] });
@@ -667,13 +669,13 @@ const DICT = {
 'Rosca direta com barra': ['Bíceps con barra', 'Barbell curl'], 'Tríceps na polia': ['Tríceps en polea', 'Cable triceps pushdown'],
 'Encolhimento com barra': ['Encogimientos con barra', 'Barbell shrug'], 'Elevação lateral': ['Vuelos laterales', 'Lateral raise'],
 'Flexão de punho com barra': ['Flexión de muñeca con barra', 'Barbell wrist curl'], 'Rotação externa na polia': ['Rotación externa en polea', 'Cable external rotation'],
-'Y-T-W com elástico': ['Y-T-W con banda', 'Band Y-T-W'],
+'Y-T-W com elástico': ['Y-T-W con banda', 'Band Y-T-W'], 'Y-T-W no TRX': ['Y-T-W en TRX', 'TRX Y-T-W'],
 'Hiperextensão com crucifixo invertido (halter)': ['Lumbares con vuelos (mancuerna)', 'Back extension + reverse fly (dumbbell)'],
 'Abdominal na barra cruzando as pernas': ['Abdominales colgado en barra cruzando piernas', 'Hanging knee raise with twist'],
 'Oblíquo no banco com anilha': ['Oblicuos en banco con disco', 'Bench oblique twist with plate'],
 'Pernas a 90° de um lado ao outro': ['Piernas a 90° de lado a lado', 'Windshield wipers (legs at 90°)'],
 'Power clean suspenso': ['Cargada de potencia de colgado', 'Hang power clean'],
-'Semana ímpar: unipodais (corda, escada, quadrado) · semana par: caixas e salto prisioneiro': ['Semana impar: unipodales (soga, escalera, cuadrado) · semana par: cajones y salto prisionero', 'Odd week: single-leg hops (rope, ladder, square) · even week: box jumps and prisoner jumps'],
+'Saltos unipodais (corda, escada, quadrado)': ['Saltos unipodales (soga, escalera, cuadrado)', 'Single-leg hops (rope, ladder, square)'], 'Saltos na caixa e salto prisioneiro': ['Saltos al cajón y salto prisionero', 'Box jumps and prisoner jumps'], 'Semana ímpar: unipodais (corda, escada, quadrado) · semana par: caixas e salto prisioneiro': ['Semana impar: unipodales (soga, escalera, cuadrado) · semana par: cajones y salto prisionero', 'Odd week: single-leg hops (rope, ladder, square) · even week: box jumps and prisoner jumps'],
 'Meio agachamento + salto com barra': ['Media sentadilla + salto con barra', 'Half squat jump with bar'],
 'Salto assistido com elástico': ['Saltos asistidos con goma', 'Band-assisted jumps'], 'Salto com contramovimento': ['Salto con contramovimiento (CMJ)', 'Countermovement jump'],
 'Aceleração 5–10 m': ['Aceleración 5–10 m', 'Acceleration 5–10 m'], 'Terra unilateral': ['Peso muerto a 1 pierna', 'Single-leg RDL'],
@@ -789,6 +791,10 @@ const U = k => { const v = UI[k]; return v ? v[LANG === 'pt' ? 0 : LANG === 'es'
 
 /* explicações "como fazer" em espanhol e inglês (mesmas chaves de HOW) */
 const HOW_T = {
+  ytwTrx: ['En el TRX, de frente al anclaje, cuerpo recto e inclinado hacia atrás, brazos extendidos al frente. Tirá abriendo los brazos en Y, después T, después W, apretando los omóplatos. Cuanto más inclinado, más difícil.', 'On the TRX, facing the anchor, body straight and leaning back, arms extended in front. Pull opening the arms into a Y, then T, then W, squeezing the shoulder blades. The more you lean, the harder it gets.'],
+  plioImpar: ['Saltos a una pierna: soga, escalera y cuadrado. Contacto rápido con el suelo, rodilla alineada con el pie.', 'Single-leg hops: rope, ladder and square. Quick ground contact, knee in line with the foot.'],
+  plioPar: ['Saltos al cajón y salto prisionero (manos detrás de la nuca). Contacto rápido con el suelo y caída suave.', 'Box jumps and prisoner jumps (hands behind the head). Quick ground contact and soft landing.'],
+  rotPolia: ['Manguito rotador. De costado a la polea, codo pegado al cuerpo y doblado a 90° (una toalla entre el brazo y el cuerpo ayuda). Girá el antebrazo hacia afuera sin despegar el codo y volvé despacio.', 'Rotator cuff. Stand side-on to the cable, elbow tucked at your side and bent to 90° (a towel between arm and body helps). Rotate the forearm outward without moving the elbow, then return slowly.'],
   hiper: ['En el banco de lumbares a 45°, cadera apoyada. Bajá con la columna neutra y subí hasta alinear el cuerpo con las piernas. Arriba, hacé el movimiento de brazos con las mancuernas.', 'On a 45° back-extension bench, hips on the pad. Lower with a neutral spine and rise until body and legs line up. At the top, do the arm movement with the dumbbells.'],
   abd: ['Acostado, rodillas flexionadas, disco detrás de la nuca. Subí despegando los omóplatos sin tirar del cuello y bajá controlando.', 'Lying down, knees bent, plate behind your head. Curl up until your shoulder blades leave the floor without pulling your neck, lower with control.'],
   obl: ['Acostado, manos detrás de la cabeza. Llevá el codo hacia la rodilla contraria girando el tronco. Alterná.', 'Lying down, hands behind your head. Bring the elbow toward the opposite knee by rotating your trunk. Alternate.'],
@@ -1169,6 +1175,10 @@ const R = (warm, work) => { const a = warm.map(([kg, r]) => ({ kg, r, w: 1 })); 
 const MOB = { n: 'Mobilidade', m: '1 série · Borg 3', items: [{ f: 'mob', n: 'Tornozelo, quadril 90/90 e torácica', es: 'movilidad tobillo · cadera 90/90 · torácica', d: '8 min', s: 1, how: 'Meio-ajoelhado: leve o joelho da frente além da ponta do pé sem tirar o calcanhar do chão. Depois quadril 90/90 sentado e giros de tronco com o braço subindo.' }] };
 const ALONG = { n: 'Alongamento', m: 'Borg 2', items: [{ f: 'alongamento', n: '20" por grupo muscular', es: 'elongación', d: '10 min', s: 1, how: 'Segure 20 segundos cada grupo, sem balançar: posterior, quadríceps, flexor do quadril, glúteo, panturrilha, peito, costas e pescoço.' }] };
 const HOW = {
+  ytwTrx: 'No TRX, de frente para a âncora, corpo reto e inclinado para trás, braços estendidos à frente. Puxe abrindo os braços em Y, depois T, depois W, apertando as escápulas. Quanto mais inclinado, mais difícil.',
+  plioImpar: 'Saltos em uma perna: corda, escada e quadrado. Contato rápido com o chão, joelho alinhado com o pé.',
+  plioPar: 'Saltos na caixa e salto prisioneiro (mãos atrás da cabeça). Contato rápido com o chão e aterrissagem macia.',
+  rotPolia: 'Manguito rotador. De lado para a polia, cotovelo colado ao corpo e dobrado a 90° (uma toalha entre o braço e o corpo ajuda). Gire o antebraço para fora, sem afastar o cotovelo, e volte devagar.',
   hiper: 'No banco de lombar a 45°, quadril apoiado. Desça com a coluna neutra e suba até alinhar o corpo com as pernas. Lá em cima, faça o movimento dos braços com os halteres.',
   abd: 'Deitado, joelhos dobrados, anilha segura atrás da nuca. Suba tirando as escápulas do chão, sem puxar o pescoço, e desça controlando.',
   obl: 'Deitado, mãos atrás da cabeça. Leve o cotovelo em direção ao joelho do lado oposto, girando o tronco. Alterne os lados.',
@@ -1278,7 +1288,7 @@ const SESS = {
       ['rosca_barra', 'Rosca direta com barra', 'bíceps c/ barra', HOW.rosca], ['triceps_polia', 'Tríceps na polia', 'tríceps en polea', HOW.triPolia],
       ['encolhimento', 'Encolhimento com barra', 'trapecio: encogimientos', HOW.encolh], ['elev_lateral', 'Elevação lateral', 'vuelos laterales', HOW.elevLat],
       ['punho', 'Flexão de punho com barra', 'flexión de muñeca', HOW.punhoFlex], ['pescoco', 'Isometria de pescoço 4 direções', 'cuello isométrico', HOW.pescoco, '10"'],
-      ['rot_band', 'Rotação externa na polia', 'infraespinoso', HOW.rotExt], ['ytw', 'Y-T-W com elástico', 'manguito rotador', HOW.ytw] ])] } },
+      ['rot_polia', 'Rotação externa na polia', 'manguito rotador', HOW.rotPolia], ['ytw_trx', 'Y-T-W no TRX', 'manguito rotador', HOW.ytwTrx] ])] } },
   3: { id: 'quaB', t: 'Academia B', sub: 'Potência + pliometria N1 + força rápida', blocks: [ MOB,
     { n: 'Core (aquecimento)', m: 'pausa 30"', borg: 6, rest: 30, s: [3, 3, 4], items: [
       { f: 'hiper_cruc', n: 'Hiperextensão com crucifixo invertido (halter)', es: 'lumbares con vuelos', d: ['5 kg · 12', '5 kg · 15', '10 kg · 12'], how: HOW.hiper },
@@ -1288,7 +1298,7 @@ const SESS = {
     { n: 'Potência', m: 'pausa 2\'', borg: 6, rest: 120, items: [
       { f: 'clean', n: 'Power clean suspenso', es: 'cargada de potencia de colgado · máx. 96 kg', L: [R([[57.5, 4]], [67.5, 4, 4]), R([[57.5, null], [67.5, null]], [72.5, 4, 3]), R([[57.5, null], [67.5, null]], [77.5, 4, 3])], how: HOW.clean } ] },
     { n: 'Pliometria N1', m: '3 séries · pausa 30–120"', borg: 6, rest: 90, s: 3, items: [
-      { f: ['unipodal', 'box_jump', 'unipodal'], n: 'Semana ímpar: unipodais (corda, escada, quadrado) · semana par: caixas e salto prisioneiro', es: ['~300 contatos', '~300 contatos', '~350 contatos'], d: '8–10', how: HOW.plio } ] },
+      { f: ['unipodal', 'box_jump', 'unipodal'], n: 'Semana ímpar: unipodais (corda, escada, quadrado) · semana par: caixas e salto prisioneiro', alt: ['Saltos unipodais (corda, escada, quadrado)', 'Saltos na caixa e salto prisioneiro'], altF: ['unipodal', 'box_jump'], altHow: [HOW.plioImpar, HOW.plioPar], es: ['~300 contatos', '~300 contatos', '~350 contatos'], d: '8–10', how: HOW.plio } ] },
     { n: 'Força rápida', m: 'pausa 2\'', borg: 6, rest: 120, items: [
       { f: 'jump_squat', n: 'Meio agachamento + salto com barra', es: ['25% do agachamento livre', '30% do agachamento livre', '30% do agachamento livre'], L: [R([], [52.5, 3, 5]), R([], [62.5, 4, 5]), R([], [62.5, 4, 5])], how: HOW.jumpSquat } ] },
     { n: 'Transferência (até 6")', m: '3 séries · pausa 1\'30"', borg: 6, rest: 90, s: 3, items: [
@@ -1626,18 +1636,18 @@ function loggerHTML(it, id, w, dk, rest) {
   return h;
 }
 function itemHTML(it, id, w, dk, blk) {
-  const f = pick(it.f, w), sets = itemSets(it, w), log = day(dk).t[id] || {};
+  const par = w % 2 === 0 ? 1 : 0, f = it.altF ? it.altF[par] : pick(it.f, w), sets = itemSets(it, w), log = day(dk).t[id] || {}, how = it.altHow ? it.altHow[par] : it.how;
   const n = rowsFor(it, w, id).rows.length;
   const done = countDone(log);
   const isOpen = open.has(id);
-  const nm = TX(it.n), sub = TX(pick(it.es, w) || '');
+  const nm = TX(it.alt ? it.alt[par] : it.n), sub = it.alt ? '' : TX(pick(it.es, w) || '');
   return `<article class="ex${done >= n ? ' all' : ''}" id="x-${id}">
     <div class="exr"><button class="exh" data-open="${id}" aria-expanded="${isOpen}">
       <span class="thumb">${figSvg(f)}</span>
       <span class="exn"><b>${esc(nm)}</b>${sub && LANG !== 'es' && sub.toLowerCase() !== nm.toLowerCase() ? `<small>${esc(sub)}</small>` : ''}${sets ? `<span class="ld">${doseText(it, w, sets)}</span>` : `<span class="ld">${esc(TP(pick(it.d, w)))}</span>`}<small class="cnt">${done ? done + '/' + n : ''}</small></span>
     </button><button class="quick" data-quick="${id}" aria-pressed="${done >= n}" aria-label="${U('allDone')}"><span class="ck"></span></button></div>
     <div class="exb"${isOpen ? '' : ' hidden'}>
-      ${f && FIGK.has(f) || it.how ? `<div class="big${f && FIGK.has(f) ? '' : ' nf'}">${f && FIGK.has(f) ? FIG.svg(f, 'lg') : ''}${it.how ? `<p class="how"><b>${U('howTo')}</b> ${esc(howTr(it.how))}</p>` : ''}</div>` : ''}
+      ${f && FIGK.has(f) || how ? `<div class="big${f && FIGK.has(f) ? '' : ' nf'}">${f && FIGK.has(f) ? FIG.svg(f, 'lg') : ''}${how ? `<p class="how"><b>${U('howTo')}</b> ${esc(howTr(how))}</p>` : ''}</div>` : ''}
       <div class="lg" data-lg="${id}">${loggerHTML(it, id, w, dk, blk.rest || 0)}</div>
     </div></article>`;
 }
