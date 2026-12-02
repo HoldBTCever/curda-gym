@@ -576,7 +576,18 @@ def('remada_deit', { f: [ { t: 90, h1: -90, k1: 0, s1: 0, e1: 0, y: 55, x: 46 },
 // prevenção
 def('nordica', { f: [ { t: 0, h1: 0, k1: 90, s1: 25, e1: 60 }, { t: 62, h1: -62, k1: 28, s1: 30, e1: 30 } ], anchor: 'K1', props: [{ k: 'arrow', x1: 70, y1: 45, x2: 78, y2: 60 }] });
 const COP = { t: 72, h1: -72, k1: 0, s1: 0, e1: 90, g: 2 };
-def('copenhagen', { f: [ { t: 97, h1: -114, s1: 0, e1: 90, g: 2 }, { t: 106, h1: -106, s1: 0, e1: 90, g: 2 } ], anchor: 'E1', props: [{ k: 'bench', at: 'A1', dx: -10, dy: 2.5, w: 16 }] });
+// prancha Copenhagen (lateral) vista de frente: antebraço no chão, perna de cima apoiada no banco, perna de baixo solta; o quadril sobe e fica alinhado
+def('copenhagen', { f: [{}], custom: time => {
+  const per = 1.6, tt = time % (2 * per), k = tt < per ? tt / per : 2 - tt / per, u = ease(Math.min(1, k * 1.4));
+  const L = (p, q, c) => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" class="${c}"/>`;
+  const E = [17, 88.5], S = [19, 73], F = [82, 53.5], P = [50, 72 - u * 7], H = [10.5, 70.5 - u * 1];
+  const K2 = [60, P[1] + 10], A2 = [70, 87 - u * 3];
+  return `<rect x="64" y="56" width="28" height="4" rx="1.5" class="pq"/><line x1="68" y1="60" x2="68" y2="90" class="pg"/><line x1="88" y1="60" x2="88" y2="90" class="pg"/>` +
+    L(P, K2, 'lf') + L(K2, A2, 'lf') + L(A2, [A2[0] + 1, A2[1] + 3], 'lf ft') +
+    L(E, [10, 89.5], 'lm') + L(S, E, 'lm') + L(S, P, 'lt') + `<circle cx="${H[0]}" cy="${H[1].toFixed(1)}" r="4.6" class="hd"/>` +
+    L(S, [28, 61 - u * 2], 'lm') + L([28, 61 - u * 2], [36, P[1] - 4], 'lm') +
+    L(P, [66, (P[1] + F[1]) / 2 - 1], 'lm') + L([66, (P[1] + F[1]) / 2 - 1], F, 'lm') + L(F, [86, 50.5], 'lm ft');
+} });
 def('prancha_lat', { f: [ COP, { ...COP, h2: -110 } ], anchor: 'E1' });
 def('pescoco', { f: [ { t: 0, s1: 160, e1: -150, s2: 160, e2: -150 }, { t: 0, hd: 6, s1: 160, e1: -150 } ], props: [{ k: 'neck' }] });
 def('pescoco_cap', { f: [ { t: 0, hd: -12, s1: 0 }, { t: 0, hd: 14, s1: 0 } ], props: [{ k: 'helmet' }, { k: 'neck' }] });
@@ -709,7 +720,7 @@ const DICT = {
 'Multissaltos horizontais (5 seguidos)': ['Multisaltos horizontales (5 seguidos)', 'Horizontal bounds (5 in a row)'],
 'Aceleração 10 m': ['Aceleración 10 m', 'Acceleration 10 m'],
 'Arremesso de medicine ball do peito (5 → 3 kg)': ['Lanzamiento de balón medicinal de pecho (5 → 3 kg)', 'Medicine ball chest throw (5 → 3 kg)'],
-'Flexão nórdica': ['Nórdicos', 'Nordic hamstring curl'], 'Prancha Copenhagen': ['Plancha Copenhague', 'Copenhagen plank'],
+'Flexão nórdica': ['Nórdicos', 'Nordic hamstring curl'], 'Prancha Copenhagen': ['Plancha Copenhague (lateral)', 'Copenhagen side plank'],
 'Isometria de pescoço 4 direções': ['Cuello isométrico 4 direcciones', 'Isometric neck, 4 directions'],
 '20" por grupo muscular': ['20" por grupo muscular', '20" per muscle group'],
 'Skipping · marcha A · rebotes de tornozelo': ['Skipping · marcha A · rebotes', 'Skipping · A-march · ankle bounces'],
