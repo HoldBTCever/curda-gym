@@ -607,6 +607,18 @@ def('encolh_halter', { f: [ { front: true, t: 0, s1: 18, h1: 6 }, { front: true,
 def('elev_lateral', { f: [ { front: true, t: 0, s1: 12, e1: 5, h1: 6 }, { front: true, t: 0, s1: 88, e1: 5, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
 def('remada_alta', { f: [ { front: true, t: 0, s1: 10, e1: -15, h1: 6 }, { front: true, t: 0, s1: 100, e1: -150, h1: 6 } ], props: [{ k: 'barF', a: 'W1', b: 'W2' }] });
 def('desenv', { f: [ { front: true, t: 0, s1: 95, e1: 85, h1: 6 }, { front: true, t: 0, s1: 165, e1: 10, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
+// rotação externa deitado de lado, vista de frente: cotovelo colado na cintura, antebraço sai da barriga e gira até apontar para o teto
+def('rot_deit', { f: [{}], custom: time => {
+  const per = 1.5, tt = time % (2 * per), k = tt < per ? tt / per : 2 - tt / per, u = ease(Math.min(1, Math.max(0, (k - .1) / .8))), ph = u * 165 * D;
+  const X = x => 48 + (x - 48) * .69, f = v => v.toFixed(1);
+  const L = (p, q, c) => `<line x1="${f(X(p[0]))}" y1="${f(p[1])}" x2="${f(X(q[0]))}" y2="${f(q[1])}" class="${c}"/>`;
+  const S = [26, 77], E = [41, 78.5], W = [X(41) + Math.sin(ph) * 2, E[1] + Math.cos(ph) * 9.5], r = 2.2 + Math.sin(ph) * .9;
+  return `<g transform="translate(48 89) scale(1.55) translate(-48 -89)"><rect x="${f(X(8))}" y="87.5" width="${f(84 * .69)}" height="2" rx="1" class="pq"/><rect x="${f(X(38))}" y="80" width="4" height="2.5" rx="1" class="pq"/>` +
+    L([24, 84], [8, 86], 'lf') + L([56, 82], [72, 86], 'lf') + L([72, 86], [88, 87], 'lf ft') +
+    `<circle cx="${f(X(15))}" cy="79.5" r="3.6" class="hd"/>` + L([21, 80], [57, 81], 'lt') + L([57, 81], [71, 80], 'lm') + L([71, 80], [87, 84], 'lm') + L([87, 84], [89, 80.5], 'lm ft') +
+    L(S, E, 'lm') + `<line x1="${f(X(41))}" y1="78.5" x2="${f(W[0])}" y2="${f(W[1])}" class="lm"/><rect x="${f(W[0] - r)}" y="${f(W[1] - r)}" width="${f(2 * r)}" height="${f(2 * r)}" rx="1" class="pf"/>` +
+    `<path d="M ${f(X(41) + 5)} 86 A 8 8 0 0 0 ${f(X(41) + 5)} 70" fill="none" class="pg" stroke-dasharray="1.5 2.5"/></g>`;
+} });
 def('rot_ext', { f: [ { front: true, t: 0, s1: 90, e1: -90, h1: 6 }, { front: true, t: 0, s1: 90, e1: 90, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
 def('rot_polia', { f: [ { front: true, t: 0, s1: 12, e1: -102, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 }, { front: true, t: 0, s1: 12, e1: 78, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 } ], props: [{ k: 'cable', x: 4, y: 46, to: 'W1' }] });
 def('rot_band', { f: [ { front: true, t: 0, s1: 90, e1: -90, s2: 10, e2: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 90, s2: 10, e2: 0, h1: 6 } ], props: [{ k: 'cable', x: 96, y: 70, to: 'W1' }] });
@@ -926,6 +938,7 @@ const HOW_T = {
   remadaAlta: ['Barra adelante de los muslos, agarre cerrado. Tirá hasta el pecho llevando los codos arriba y afuera.', 'Bar in front of thighs, narrow grip. Pull to chest height leading with elbows up and out.'],
   desenv: ['Mancuernas a la altura de los hombros. Empujá arriba hasta extender los brazos y bajá controlando.', 'Dumbbells at shoulder height. Press up to straight arms and lower with control.'],
   punhoFlex: ['Antebrazos apoyados en los muslos, barra en las manos. Mové solo la muñeca, subiendo y bajando la barra.', 'Forearms on your thighs, bar in hand. Move only the wrist, raising and lowering the bar.'],
+  rotDeit: ['Acostado de costado, con una toalla doblada entre el codo y la cintura. El codo queda pegado al cuerpo y doblado a 90°, con la mancuerna delante de la panza. Girá el antebrazo hacia arriba hasta apuntar al techo, sin despegar el codo, y bajá lento. Trabaja el manguito rotador. Hacé todas de un lado y cambiá.', 'Lie on your side with a folded towel between elbow and waist. Keep the elbow against your body, bent at 90°, dumbbell in front of your belly. Rotate the forearm up until it points at the ceiling without lifting the elbow, then lower slowly. Works the rotator cuff. Do all reps on one side, then switch.'],
   rotExt: ['Brazo abierto a 90°, codo a 90°. Girá el antebrazo hacia arriba contra la resistencia y volvé lento.', 'Arm out at 90°, elbow at 90°. Rotate the forearm up against the resistance and return slowly.'],
   ytw: ['Con banda, los brazos forman Y, después T, después W, apretando los omóplatos en cada posición.', 'With a band, arms make a Y, then T, then W, squeezing the shoulder blades in each position.'],
   facePull: ['Soga de la polea a la altura de la cara. Tirá hacia la frente abriendo los codos afuera y arriba.', 'Cable rope at face height. Pull toward your forehead, elbows out and high.'],
@@ -1321,6 +1334,7 @@ const HOW = {
   remadaAlta: 'Barra à frente das coxas, pegada fechada. Puxe até o peito levando os cotovelos para cima e para fora.',
   desenv: 'Halteres na altura dos ombros. Empurre para cima até estender os braços e desça controlando.',
   punhoFlex: 'Antebraços apoiados nas coxas, barra nas mãos. Mexa só o punho, subindo e descendo a barra.',
+  rotDeit: 'Deitado de lado, com uma toalha dobrada entre o cotovelo e a cintura. O cotovelo fica colado no corpo e dobrado a 90°, com o halter na frente da barriga. Gire o antebraço para cima até apontar para o teto, sem desgrudar o cotovelo, e desça devagar. Trabalha o manguito rotador. Faça todas de um lado e troque.',
   rotExt: 'Braço aberto a 90°, cotovelo dobrado a 90°. Gire o antebraço para cima contra a resistência e volte devagar.',
   ytw: 'Com elástico, braços formam Y, depois T, depois W, apertando as escápulas em cada posição.',
   facePull: 'Corda da polia na altura do rosto. Puxe em direção à testa abrindo os cotovelos para fora e para cima.',
@@ -1410,7 +1424,7 @@ const SESS = {
       ['rosca', 'Rosca martelo com halteres', 'bíceps martillo', HOW.rosca], ['triceps_frances', 'Tríceps francês com barra', 'tríceps francés', HOW.triFrances],
       ['remada_alta', 'Remada alta', 'remo al mentón', HOW.remadaAlta], ['desenv', 'Desenvolvimento militar com halteres', 'press militar', HOW.desenv],
       ['punho', 'Extensão de punho / rolo', 'antebrazo', HOW.punhoFlex], ['pescoco_cap', 'Pescoço com capacete 4 direções', 'cuello con casco', HOW.pescocoCap, '10'],
-      ['rot_ext', 'Rotação externa deitado com halter', 'infraespinoso', HOW.rotExt], ['face_pull', 'Face pull com corda', 'manguito rotador', HOW.facePull] ])] } },
+      ['rot_deit', 'Rotação externa deitado com halter', 'manguito rotador', HOW.rotDeit], ['face_pull', 'Face pull com corda', 'manguito rotador', HOW.facePull] ])] } },
   5: { id: 'sexC', t: 'Academia C', sub: 'Segundo tempo + plio de intensidade + lançamentos', blocks: [ MOB,
     { n: 'Core (aquecimento)', m: 'pausa 30"', borg: 6, rest: 30, s: [3, 3, 4], items: [
       { f: 'lombar_peso', n: 'Lombar com peso (barra ou anilha)', es: 'lumbares con peso', d: ['5 kg · 12', '5 kg · 15', '10 kg · 12'], how: HOW.lombarPeso },
@@ -1439,7 +1453,7 @@ const SESS = {
       ['rosca', 'Rosca concentrada', 'bíceps concentrado', HOW.rosca], ['triceps_banco', 'Tríceps no banco', 'tríceps fondos en banco', HOW.triBanco],
       ['encolh_halter', 'Encolhimento com halteres', 'encogimientos c/ manc', HOW.encolh], ['cruc_inv', 'Crucifixo invertido', 'vuelos posteriores', HOW.crucInv],
       ['pinca', 'Pegada de anilhas (pinça)', 'agarre de discos', HOW.pinca], ['pescoco', 'Pescoço com elástico 4 direções', 'cuello c/ banda', HOW.pescocoCap, '10'],
-      ['rot_band', 'Rotação externa com elástico a 90°', 'infraespinoso', HOW.rotExt], ['rot_band', 'Rotação interna com elástico', 'manguito rotador', 'Braço aberto a 90°, cotovelo a 90°. Gire o antebraço para baixo contra o elástico e volte devagar.'] ])] } },
+      ['rot_band', 'Rotação externa com elástico a 90°', 'manguito rotador', HOW.rotExt], ['rot_band', 'Rotação interna com elástico', 'manguito rotador', 'Braço aberto a 90°, cotovelo a 90°. Gire o antebraço para baixo contra o elástico e volte devagar.'] ])] } },
   0: null,
 };
 const DAYN = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
