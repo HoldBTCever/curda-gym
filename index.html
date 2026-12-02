@@ -669,7 +669,7 @@ const DICT = {
 'Rosca direta com barra': ['Bíceps con barra', 'Barbell curl'], 'Tríceps na polia': ['Tríceps en polea', 'Cable triceps pushdown'],
 'Encolhimento com barra': ['Encogimientos con barra', 'Barbell shrug'], 'Elevação lateral': ['Vuelos laterales', 'Lateral raise'],
 'Flexão de punho com barra': ['Flexión de muñeca con barra', 'Barbell wrist curl'], 'Rotação externa na polia': ['Rotación externa en polea', 'Cable external rotation'],
-'Y-T-W com elástico': ['Y-T-W con banda', 'Band Y-T-W'], 'Y-T-W no TRX': ['Y-T-W en TRX', 'TRX Y-T-W'],
+'Y-T-W com elástico': ['Y-T-W con banda', 'Band Y-T-W'], 'Y-T-W no TRX': ['Y-T-W en TRX', 'TRX Y-T-W'], 'Corda numa perna só': ['Soga a una pierna', 'Single-leg rope skips'], 'Escada de agilidade numa perna': ['Escalera de coordinación a una pierna', 'Single-leg agility ladder'], 'Quadrado numa perna': ['Cuadrado a una pierna', 'Single-leg square hops'], 'Salto no caixote': ['Salto al cajón', 'Box jump'], 'Salto prisioneiro': ['Salto prisionero', 'Prisoner jump'],
 'Hiperextensão com crucifixo invertido (halter)': ['Lumbares con vuelos (mancuerna)', 'Back extension + reverse fly (dumbbell)'],
 'Abdominal na barra cruzando as pernas': ['Abdominales colgado en barra cruzando piernas', 'Hanging knee raise with twist'],
 'Oblíquo no banco com anilha': ['Oblicuos en banco con disco', 'Bench oblique twist with plate'],
@@ -711,7 +711,7 @@ const DICT = {
 'Acumulação': ['Acumulación', 'Accumulation'],
 };
 // pedaços de frases (doses e metas): aplicados por substituição
-const PHR = [
+const PHR = [[/por perna/g, 'por pierna', 'per leg'], 
   [/cada lado/g, 'por lado', 'each side'], [/cada perna/g, 'por pierna', 'each leg'], [/cada braço/g, 'por brazo', 'each arm'], [/(\d) m cada/g, '$1 m c/u', '$1 m each'],
   [/séries/g, 'series', 'sets'], [/série/g, 'serie', 'set'], [/voltas/g, 'vueltas', 'rounds'], [/pausa/g, 'pausa', 'rest'],
   [/entre exerc\./g, 'entre ejerc.', 'between exercises'], [/entre voltas/g, 'entre vueltas', 'between rounds'],
@@ -791,6 +791,11 @@ const U = k => { const v = UI[k]; return v ? v[LANG === 'pt' ? 0 : LANG === 'es'
 
 /* explicações "como fazer" em espanhol e inglês (mesmas chaves de HOW) */
 const HOW_T = {
+  plSoga: ['Semana impar. Saltá la soga en una pierna, saltos cortos y rápidos en punta de pie. Hacé las repeticiones con una pierna y después con la otra.', 'Odd week. Skip rope on one leg, short quick hops on the ball of the foot. Do the reps on one leg, then the other.'],
+  plEscada: ['Semana impar. En la escalera de coordinación, saltá en una pierna casillero por casillero, una pasada hacia adelante y otra de costado. Una pierna y después la otra.', 'Odd week. On the agility ladder, hop on one leg square by square, one pass forward and one sideways. One leg, then the other.'],
+  plQuadrado: ['Semana impar. Marcá 4 puntos en el suelo (unos 50 cm). En una pierna, saltá por las esquinas: adelante, costado, atrás, costado. Una pierna y después la otra.', 'Odd week. Mark 4 points on the floor (about 50 cm). On one leg, hop around the corners: forward, side, back, side. One leg, then the other.'],
+  plCaixa: ['Semana par. Con las dos piernas, saltá arriba del cajón, caé suave con las rodillas alineadas y bajá caminando.', 'Even week. With both legs, jump onto the box, land softly with knees aligned and step down.'],
+  plPris: ['Semana par. Manos detrás de la nuca, bajá hasta media sentadilla y saltá lo más alto posible. Caé suave y prepará el siguiente.', 'Even week. Hands behind the head, drop to a half squat and jump as high as you can. Land softly and load the next one.'],
   ytwTrx: ['En el TRX, de frente al anclaje, cuerpo recto e inclinado hacia atrás, brazos extendidos al frente. Tirá abriendo los brazos en Y, después T, después W, apretando los omóplatos. Cuanto más inclinado, más difícil.', 'On the TRX, facing the anchor, body straight and leaning back, arms extended in front. Pull opening the arms into a Y, then T, then W, squeezing the shoulder blades. The more you lean, the harder it gets.'],
   plioImpar: ['Hacé los tres, uno después del otro. 1) Soga: saltá la soga en una pierna, cambiando de pierna en cada serie. 2) Escalera: en la escalera de coordinación, saltá en una pierna casillero por casillero, hacia adelante y después de costado. 3) Cuadrado: marcá 4 puntos en el suelo (unos 50 cm) y saltá en una pierna por las esquinas: adelante, costado, atrás y costado. Contacto rápido con el suelo y rodilla alineada con el pie.', 'Do all three, one after the other. 1) Rope: skip rope on one leg, switching legs each set. 2) Ladder: on the agility ladder, hop on one leg square by square, forward and then sideways. 3) Square: mark 4 points on the floor (about 50 cm apart) and hop on one leg around the corners: forward, side, back, side. Quick ground contact, knee in line with the foot.'],
   plioPar: ['Hacé los dos. 1) Cajón: saltá con las dos piernas arriba del cajón, caé suave y bajá caminando. 2) Salto prisionero: manos detrás de la nuca, bajá hasta media sentadilla y saltá lo más alto posible, cayendo suave y preparando el siguiente. Contacto rápido con el suelo.', 'Do both. 1) Box: jump with both legs onto the box, land softly and step down. 2) Prisoner jump: hands behind the head, drop to a half squat and jump as high as you can, landing softly and loading the next one. Quick ground contact.'],
@@ -1175,6 +1180,11 @@ const R = (warm, work) => { const a = warm.map(([kg, r]) => ({ kg, r, w: 1 })); 
 const MOB = { n: 'Mobilidade', m: '1 série · Borg 3', items: [{ f: 'mob', n: 'Tornozelo, quadril 90/90 e torácica', es: 'movilidad tobillo · cadera 90/90 · torácica', d: '8 min', s: 1, how: 'Meio-ajoelhado: leve o joelho da frente além da ponta do pé sem tirar o calcanhar do chão. Depois quadril 90/90 sentado e giros de tronco com o braço subindo.' }] };
 const ALONG = { n: 'Alongamento', m: 'Borg 2', items: [{ f: 'alongamento', n: '20" por grupo muscular', es: 'elongación', d: '10 min', s: 1, how: 'Segure 20 segundos cada grupo, sem balançar: posterior, quadríceps, flexor do quadril, glúteo, panturrilha, peito, costas e pescoço.' }] };
 const HOW = {
+  plSoga: 'Semana ímpar. Pule corda numa perna só, pulos curtos e rápidos na ponta do pé. Faça as repetições com uma perna e depois com a outra.',
+  plEscada: 'Semana ímpar. Na escada de agilidade, salte numa perna casa por casa, uma passada para frente e outra de lado. Uma perna, depois a outra.',
+  plQuadrado: 'Semana ímpar. Marque 4 pontos no chão (uns 50 cm). Numa perna, salte pelos cantos: frente, lado, trás, lado. Uma perna, depois a outra.',
+  plCaixa: 'Semana par. Com as duas pernas, salte para cima do caixote, aterrisse macio com os joelhos alinhados e desça caminhando.',
+  plPris: 'Semana par. Mãos atrás da cabeça, desça até meio agachamento e salte o mais alto possível. Caia macio e já prepare o próximo.',
   ytwTrx: 'No TRX, de frente para a âncora, corpo reto e inclinado para trás, braços estendidos à frente. Puxe abrindo os braços em Y, depois T, depois W, apertando as escápulas. Quanto mais inclinado, mais difícil.',
   plioImpar: 'Faça os três, um depois do outro. 1) Corda: pule corda numa perna só, trocando de perna a cada série. 2) Escada: na escada de agilidade, salte numa perna casa por casa, para frente e depois de lado. 3) Quadrado: marque 4 pontos no chão (uns 50 cm) e salte numa perna pelos cantos, frente, lado, trás e lado. Contato rápido com o chão e joelho alinhado com o pé.',
   plioPar: 'Faça os dois. 1) Caixa: salte com as duas pernas para cima do caixote, aterrisse macio e desça caminhando. 2) Salto prisioneiro: mãos atrás da cabeça, agache até a metade e salte o mais alto possível, caindo macio e já preparando o próximo. Contato rápido com o chão.',
@@ -1298,7 +1308,11 @@ const SESS = {
     { n: 'Potência', m: 'pausa 2\'', borg: 6, rest: 120, items: [
       { f: 'clean', n: 'Power clean suspenso', es: 'cargada de potencia de colgado · máx. 96 kg', L: [R([[57.5, 4]], [67.5, 4, 4]), R([[57.5, null], [67.5, null]], [72.5, 4, 3]), R([[57.5, null], [67.5, null]], [77.5, 4, 3])], how: HOW.clean } ] },
     { n: 'Pliometria N1', m: '3 séries · pausa 30–120"', borg: 6, rest: 90, s: 3, items: [
-      { f: ['unipodal', 'box_jump', 'unipodal'], n: 'Semana ímpar: unipodais (corda, escada, quadrado) · semana par: caixas e salto prisioneiro', alt: ['Saltos unipodais (corda, escada, quadrado)', 'Saltos na caixa e salto prisioneiro'], altF: ['unipodal', 'box_jump'], altHow: [HOW.plioImpar, HOW.plioPar], es: ['~300 contatos', '~300 contatos', '~350 contatos'], d: '8–10', how: HOW.plio } ] },
+      { wk: 1, f: 'unipodal', n: 'Corda numa perna só', d: '3 × 8–10 por perna', how: HOW.plSoga },
+      { wk: 1, f: 'unipodal', n: 'Escada de agilidade numa perna', d: '3 × 8–10 por perna', how: HOW.plEscada },
+      { wk: 1, f: 'unipodal', n: 'Quadrado numa perna', d: '3 × 8–10 por perna', how: HOW.plQuadrado },
+      { wk: 0, f: 'box_jump', n: 'Salto no caixote', d: '3 × 8–10', how: HOW.plCaixa },
+      { wk: 0, f: 'cmj', n: 'Salto prisioneiro', d: '3 × 8–10', how: HOW.plPris } ] },
     { n: 'Força rápida', m: 'pausa 2\'', borg: 6, rest: 120, items: [
       { f: 'jump_squat', n: 'Meio agachamento + salto com barra', es: ['25% do agachamento livre', '30% do agachamento livre', '30% do agachamento livre'], L: [R([], [52.5, 3, 5]), R([], [62.5, 4, 5]), R([], [62.5, 4, 5])], how: HOW.jumpSquat } ] },
     { n: 'Transferência (até 6")', m: '3 séries · pausa 1\'30"', borg: 6, rest: 90, s: 3, items: [
@@ -1659,7 +1673,7 @@ function blocksHTML(blocks, sid, w, dk, pre) {
     const m2 = s != null ? bm.replace(/^\d+ (séries|série) · ?/, '') : bm;
     const meta = [s ? `${s} ${b.sl || (s > 1 ? 'séries' : 'série')}` : '', m2, b.borg ? `Borg ${prog ? b.borg + w - 1 : b.borg} ${EMO[prog ? b.borg + w - 1 : b.borg]}` : ''].filter(Boolean).join(' · ');
     return `<section class="blk${b.opt ? ' opt' : ''}"><h3><span>${esc(TX(b.n))}</span><small>${esc(TP(meta))}</small></h3>
-      ${b.items.map((it, ii) => { const it2 = b.s != null && it.s == null ? { ...it, s: b.s } : it; const it3 = b.tm && !it2.tm && ii === 0 ? { ...it2, tm: b.tm } : it2; return itemHTML(it3, `${sid}-${pre}${bi}-${ii}`, w, dk, b); }).join('')}</section>`;
+      ${b.items.map((it, ii) => { if (it.wk != null && w % 2 !== it.wk) return ''; const it2 = b.s != null && it.s == null ? { ...it, s: b.s } : it; const it3 = b.tm && !it2.tm && ii === 0 ? { ...it2, tm: b.tm } : it2; return itemHTML(it3, `${sid}-${pre}${bi}-${ii}`, w, dk, b); }).join('')}</section>`;
   }).join('');
 }
 function findItem(id) {
