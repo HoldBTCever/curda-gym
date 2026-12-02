@@ -489,7 +489,17 @@ const SUP = { t: -90, h1: 145, k1: 125, s1: -135, e1: -140, g: 2 };
 def('abd_anilha', { f: [ SUP, { ...SUP, t: -50, s1: -100 } ], anchor: 'A1', props: [{ k: 'plate', at: 'H', dx: -3, dy: 2 }] });
 def('obl_cruz', { f: [ { t: -90, h1: 95, k1: 5, h2: 145, k2: 125, s1: -135, e1: -140, g: 2 }, { t: -60, h1: 165, k1: 110, h2: 145, k2: 125, s1: -105, e1: -140, g: 2 } ], anchor: 'A2' });
 def('transverso', { f: [ { ...SUP, s1: 90, e1: 0 }, { ...SUP, s1: 90, e1: 0, t: -92 } ], anchor: 'A1', props: [{ k: 'arrow', x1: 52, y1: 70, x2: 52, y2: 80 }] });
-def('pernas90', { f: [ { t: -90, h1: 180, k1: 0, s1: 90, g: 2 }, { t: -90, h1: 140, k1: 0, s1: 90, g: 2 }, { t: -90, h1: 180, k1: 0, s1: 90, g: 2 }, { t: -90, h1: 215, k1: 0, s1: 90, g: 2 } ], anchor: 'P' });
+// limpador de para-brisa: visto dos pés, deitado; as pernas juntas a 90° caem para um lado e para o outro
+def('pernas90', { f: [{}], custom: time => {
+  const fr = [0, 58, 0, -58], per = 1.15, hold = .35, tt = time % (fr.length * per), i = Math.floor(tt / per), loc = tt - i * per;
+  const t = loc < hold ? 0 : ease(Math.min(1, (loc - hold) / (per - hold))), ang = (fr[i] + (fr[(i + 1) % fr.length] - fr[i]) * t) * D;
+  const L = (x1, y1, x2, y2, c) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${c}"/>`;
+  const hx = 57, hy = 85, leg = (dx, c) => { const sx = hx + dx * Math.cos(ang), sy = hy + dx * Math.sin(ang), ex = sx + Math.sin(ang) * 33, ey = sy - Math.cos(ang) * 33;
+    return L(sx, sy, ex, ey, c) + L(ex, ey, ex + Math.sin(ang) * 4 - Math.cos(ang) * 0, ey - Math.cos(ang) * 4, c + ' ft'); };
+  const R = 40, arc = `<path d="M ${(hx - Math.sin(58 * D) * R).toFixed(1)} ${(hy - Math.cos(58 * D) * R).toFixed(1)} A ${R} ${R} 0 0 1 ${(hx + Math.sin(58 * D) * R).toFixed(1)} ${(hy - Math.cos(58 * D) * R).toFixed(1)}" fill="none" class="pg" stroke-dasharray="2 3"/>`;
+  return `<rect x="8" y="87.5" width="84" height="3" rx="1.5" class="pq"/>` + arc + `<circle cx="37" cy="74.5" r="4.6" class="hd"/>` +
+    L(29, 81, 12, 87.5, 'lm') + L(50, 82.5, 70, 87.5, 'lm') + L(29, 81, 50, 82.5, 'lt') + L(39.5, 81.8, 56, 85, 'lt') + leg(2.2, 'lf') + leg(-2.2, 'lm');
+} });
 def('abd_barra', { f: [ { t: 0, s1: 180, h1: 0, k1: 5, g: 3, gy: 12 }, { t: -5, s1: 180, h1: 95, k1: 95, h2: 80, k2: 85, g: 3, gy: 12 } ], anchor: 'W1', props: [{ k: 'pullbar', y: 12 }] });
 // levantamentos olímpicos
 const HANG = { t: 28, h1: 18, k1: 28, s1: -2, e1: 0 }, EXT = { t: -6, h1: -4, k1: 0, s1: 10, e1: 0, pt: 25, sh: 3, lift: 3 };
@@ -613,6 +623,7 @@ function svg(key, cls) {
 }
 function draw(el, time) {
   const a = prep(el.dataset.fig);
+  if (a.custom) { el.lastChild.innerHTML = a.custom(time); return; }
   const { J, props } = frameAt(a, time);
   el.lastChild.innerHTML = render(J, props, a.front);
 }
@@ -691,7 +702,7 @@ const DICT = {
 'Hiperextensão com crucifixo invertido (halter)': ['Lumbares con vuelos (mancuerna)', 'Back extension + reverse fly (dumbbell)'],
 'Abdominal na barra cruzando as pernas': ['Abdominales colgado en barra cruzando piernas', 'Hanging knee raise with twist'],
 'Oblíquo no banco com anilha': ['Oblicuos en banco con disco', 'Side bench crunch with plate'],
-'Pernas a 90° de um lado ao outro': ['Piernas a 90° de lado a lado', 'Windshield wipers (legs at 90°)'],
+'Pernas a 90° de um lado ao outro': ['Piernas a 90° de lado a lado (limpiaparabrisas)', 'Windshield wipers (legs at 90°)'],
 'Power clean suspenso': ['Cargada de potencia de colgado', 'Hang power clean'],
 'Saltos unipodais (corda, escada, quadrado)': ['Saltos unipodales (soga, escalera, cuadrado)', 'Single-leg hops (rope, ladder, square)'], 'Saltos na caixa e salto prisioneiro': ['Saltos al cajón y salto prisionero', 'Box jumps and prisoner jumps'], 'Semana ímpar: unipodais (corda, escada, quadrado) · semana par: caixas e salto prisioneiro': ['Semana impar: unipodales (soga, escalera, cuadrado) · semana par: cajones y salto prisionero', 'Odd week: single-leg hops (rope, ladder, square) · even week: box jumps and prisoner jumps'],
 'Meio agachamento + salto com barra': ['Media sentadilla + salto con barra', 'Half squat jump with bar'],
@@ -848,7 +859,7 @@ const HOW_T = {
   circuito: ['Carga moderada (~65%) que permita las 12 repeticiones con técnica. 15" entre ejercicios y 1\'30" entre vueltas.', 'Moderate load (~65%) that allows 12 clean reps. 15" between exercises, 1\'30" between rounds.'],
   barraAbd: ['Colgado de la barra, subí las rodillas al pecho girando hacia un lado y luego al otro. Sin balancearte.', 'Hanging from the bar, raise your knees to your chest twisting to one side, then the other. No swinging.'],
   oblBanco: ['Acostate de costado en el banco con la cadera apoyada cerca de la punta y los pies trabados debajo del rodillo. El tronco queda fuera del banco, con el disco agarrado en el pecho. Bajá el tronco de costado, por debajo de la línea del banco, y subí contrayendo el oblicuo, sin girar. Hacé todas de un lado y después cambiá.', 'Lie on your side on the bench with your hip near the end and feet hooked under the roller. Your torso hangs off the bench, plate held at your chest. Lower your torso sideways below the bench line and come up by squeezing the oblique, without twisting. Do all reps on one side, then switch.'],
-  pernas90: ['Acostado, brazos abiertos, piernas arriba a 90°. Llevá las piernas juntas a un lado y al otro sin despegar los hombros.', 'Lying down, arms out, legs up at 90°. Lower both legs to one side and then the other without lifting your shoulders.'],
+  pernas90: ['Limpiaparabrisas. Acostado boca arriba, brazos abiertos en el piso con las palmas hacia abajo, piernas juntas y estiradas apuntando al techo. Llevá las piernas juntas a la derecha hasta casi tocar el piso, volvé al centro y llevalas a la izquierda. Los hombros no se despegan del piso y el movimiento es controlado, sin tirar las piernas. Derecha e izquierda cuentan como 1 de cada lado.', 'Windshield wipers. Lie on your back, arms out on the floor with palms down, legs together and straight pointing at the ceiling. Lower both legs to the right until they almost touch the floor, come back to center and lower them to the left. Keep your shoulders on the floor and move with control, without swinging. Right and left count as 1 per side.'],
   plio: ['Semana impar: saltos a una pierna (soga, escalera, cuadrado). Semana par: cajones y salto prisionero. Contacto rápido con el suelo.', 'Odd week: single-leg hops (rope, ladder, square). Even week: box jumps and prisoner jumps. Quick ground contacts.'],
   jumpSquat: ['Barra en la espalda, bajá a media sentadilla y saltá a máxima velocidad. Caé suave y repetí.', 'Bar on your back, dip to a half squat and jump as fast as possible. Land softly and repeat.'],
   elastico: ['Banda atada arriba y a la cintura ayudando a subir. Saltos rápidos y altos, contacto corto.', 'Band anchored above and around the waist to assist. Fast, high jumps with short contacts.'],
@@ -1243,7 +1254,7 @@ const HOW = {
   circuito: 'Carga moderada (~65%), que permita as 12 repetições com técnica. 15" entre exercícios e 1\'30" entre voltas.',
   barraAbd: 'Pendurado na barra, suba os joelhos em direção ao peito girando para um lado, depois para o outro. Sem balançar.',
   oblBanco: 'Deite de lado no banco com o quadril apoiado perto da ponta e os pés presos embaixo do rolo. O tronco fica para fora do banco, com a anilha segura no peito. Desça o tronco de lado, abaixo da linha do banco, e suba contraindo o oblíquo, sem girar. Faça todas de um lado e depois troque.',
-  pernas90: 'Deitado, braços abertos no chão, pernas para cima a 90°. Leve as pernas juntas para um lado e para o outro sem tirar os ombros do chão.',
+  pernas90: 'Limpador de para-brisa. Deitado de barriga para cima, braços abertos no chão com as palmas para baixo, pernas juntas e esticadas apontando para o teto. Leve as pernas juntas para a direita até quase tocar o chão, volte ao centro e leve para a esquerda. Os ombros não saem do chão e o movimento é controlado, sem jogar as pernas. Direita e esquerda contam como 1 de cada lado.',
   plio: 'Semana ímpar: saltos em uma perna (corda, escada, quadrado). Semana par: saltos na caixa e salto prisioneiro. Contato rápido com o chão.',
   jumpSquat: 'Barra nas costas, desça até meio agachamento e salte com a máxima velocidade. Aterrisse macio e repita.',
   elastico: 'Elástico preso acima e na cintura ajudando a subir. Saltos rápidos e altos, contato curto com o chão.',
