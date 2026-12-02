@@ -572,7 +572,7 @@ def('terra_uni', { f: [ { t: 0, s1: 0, h1: 0, k1: 0, h2: 0 }, { t: 85, h1: 0, k1
 def('hip_thrust', { f: [ { t: -55, h1: 125, k1: 120, s1: -20, e1: 60, g: 0, y: 72, x: 46 }, { t: -90, h1: 90, k1: 90, s1: -20, e1: 60, x: 46, y: 70 } ], anchor: 'N', props: [{ k: 'bench', x: 14, y: 61, w: 18 }, { k: 'bar', at: 'P', dy: -6 }] });
 def('panturrilha', { f: [ { t: 0, s1: 20, e1: 20, h2: 30, k2: 70, lift: 5, pt: 40 }, { t: 0, s1: 20, e1: 20, h2: 30, k2: 70, lift: -1, pt: -15 } ], props: [{ k: 'step', x: 44, y: 84, w: 18 }] });
 def('barra_fixa', { f: [ { t: 0, s1: 175, e1: 0, h1: 5, k1: 30, g: 3, gy: 10 }, { t: -2, s1: 15, e1: 155, h1: 5, k1: 30 } ], anchor: 'W1', props: [{ k: 'pullbar', y: 10 }, { k: 'plate', at: 'P', dy: 8, r: 4.5 }] });
-def('remada_deit', { f: [ { t: 90, h1: -90, k1: 0, s1: 0, e1: 0, y: 55, x: 46 }, { t: 90, h1: -90, k1: 0, s1: -70, e1: 115, y: 55, x: 46 } ], props: [{ k: 'bench', x: 18, y: 58, w: 52 }, { k: 'bar', at: 'W1' }] });
+def('remada_deit', { f: [ { t: 90, h1: -90, k1: 0, s1: 0, e1: 0, y: 55, x: 46 }, { t: 90, h1: -90, k1: 0, s1: -140, e1: 140, y: 55, x: 46 } ], props: [{ k: 'bench', x: 18, y: 58, w: 52 }, { k: 'bar', at: 'W1' }] });
 // prevenção
 def('nordica', { f: [ { t: 0, h1: 0, k1: 90, s1: 25, e1: 60 }, { t: 62, h1: -62, k1: 28, s1: 30, e1: 30 } ], anchor: 'K1', props: [{ k: 'arrow', x1: 70, y1: 45, x2: 78, y2: 60 }] });
 const COP = { t: 72, h1: -72, k1: 0, s1: 0, e1: 90, g: 2 };
@@ -605,7 +605,7 @@ def('triceps_banco', { f: [ { t: 0, s1: -15, e1: 0, h1: 85, k1: 10, g: 0, y: 56,
 def('encolhimento', { f: [ { front: true, t: 0, s1: 12, h1: 6 }, { front: true, t: 0, s1: 12, h1: 6, sh: 4 } ], props: [{ k: 'barF', a: 'W1', b: 'W2' }] });
 def('encolh_halter', { f: [ { front: true, t: 0, s1: 18, h1: 6 }, { front: true, t: 0, s1: 18, h1: 6, sh: 4 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
 def('elev_lateral', { f: [ { front: true, t: 0, s1: 12, e1: 5, h1: 6 }, { front: true, t: 0, s1: 88, e1: 5, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
-def('remada_alta', { f: [ { front: true, t: 0, s1: 10, e1: -15, h1: 6 }, { front: true, t: 0, s1: 100, e1: 150, h1: 6 } ], props: [{ k: 'barF', a: 'W1', b: 'W2' }] });
+def('remada_alta', { f: [ { front: true, t: 0, s1: 10, e1: -15, h1: 6 }, { front: true, t: 0, s1: 100, e1: -150, h1: 6 } ], props: [{ k: 'barF', a: 'W1', b: 'W2' }] });
 def('desenv', { f: [ { front: true, t: 0, s1: 95, e1: 85, h1: 6 }, { front: true, t: 0, s1: 165, e1: 10, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
 def('rot_ext', { f: [ { front: true, t: 0, s1: 90, e1: -90, h1: 6 }, { front: true, t: 0, s1: 90, e1: 90, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
 def('rot_polia', { f: [ { front: true, t: 0, s1: 12, e1: -102, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 }, { front: true, t: 0, s1: 12, e1: 78, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 } ], props: [{ k: 'cable', x: 4, y: 46, to: 'W1' }] });
