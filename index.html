@@ -675,6 +675,8 @@ const TAL = { t: 6, h1: -4, k1: 160, h2: 8, k2: 8, s1: -40, e1: 90, s2: 45, e2: 
 def('talones', { f: [ TAL, { ...TAL, h1: 8, k1: 8, h2: -4, k2: 160, s1: 45, s2: -40 } ], props: [{ k: 'arrow', x1: 30, y1: 96, x2: 70, y2: 96 }] });
 const REB = { t: 2, h1: 4, k1: 4, s1: -25, e1: 80, s2: 25, e2: 80, pt: 40 };
 def('rebote', { f: [ REB, { ...REB, pt: 50, lift: 5, x: 54 } ], props: [{ k: 'arrow', x1: 30, y1: 96, x2: 70, y2: 96 }] });
+def('saida_cai', { f: [ { t: 0, s1: 0, e1: 10, s2: 0, e2: 10 }, { t: 24, h1: -24, h2: -24, s1: 0, e1: 10, s2: 0, e2: 10, pt: 24 }, { ...RUN(40)[0], x: 58 } ], props: [{ k: 'speed' }] });
+def('saida_par', { f: [ { t: 14, h1: 22, k1: 30, h2: -22, k2: 12, s1: -35, e1: 70, s2: 35, e2: 70, pt: 15 }, { ...RUN(35)[1], x: 58 } ], props: [{ k: 'speed' }] });
 // novos (fichas padrão, 03/12)
 const STD0 = { t: 0, s1: 0, e1: 5, s2: 0, e2: 5 }, LUN = { t: 0, h1: 80, k1: 80, h2: -15, k2: 95, s1: 0, e1: 5, s2: 0, e2: 5 }, LUN2 = { ...LUN, h1: -15, k1: 95, h2: 80, k2: 80 };
 def('estocada', { f: [ STD0, LUN, STD0, LUN2 ], props: [{ k: 'db', at: 'W1' }, { k: 'db', at: 'W2' }] });
@@ -798,7 +800,7 @@ const DICT = {
 'Isometria de pescoço 4 direções': ['Cuello isométrico 4 direcciones', 'Isometric neck, 4 directions'],
 '20" por grupo muscular': ['20" por grupo muscular', '20" per muscle group'],
 'Skipping · marcha A · rebotes de tornozelo': ['Skipping · marcha A · rebotes', 'Skipping · A-march · ankle bounces'],
-'Saídas: 3 apoios · caindo para frente · parado': ['Salidas: 3 apoyos · cayendo · parado', 'Starts: 3-point · falling · standing'],
+"Saída em 3 apoios": ["Salida en 3 apoyos", "3-point start"], "Saída caindo para frente": ["Salida cayendo", "Falling start"], "Saída parado": ["Salida parado", "Standing start"], 'Saídas: 3 apoios · caindo para frente · parado': ['Salidas: 3 apoyos · cayendo · parado', 'Starts: 3-point · falling · standing'],
 'Saída parado': ['Salida parado', 'Standing start'],
 '15" × 15" na velocidade do teste de 1200 m': ['15" × 15" a la velocidad del test de 1200 m', '15" × 15" at your 1200 m test speed'],
 'Prancha dinâmica (toques no ombro / cotovelos)': ['Plancha dinámica (toques de hombro / codos)', 'Dynamic plank (shoulder taps / elbows)'],
@@ -947,6 +949,9 @@ const HOW_T = {
   rebote: ["Piernas casi estiradas, saltá corto y rápido solo con los tobillos, en punta de pie, avanzando un poco en cada salto. Poco tiempo de contacto con el piso.", "Legs almost straight, make short quick hops using only the ankles, on the balls of your feet, moving forward a little each hop. Minimal ground contact."],
   talones: ["Corré avanzando despacio llevando los talones hacia el glúteo, rodillas apuntando hacia abajo, ritmo rápido y brazos coordinados.", "Run forward slowly kicking the heels up toward the glutes, knees pointing down, quick rhythm with coordinated arms."],
   ritmo: ["Corré los 20 m cambiando la velocidad: empezá despacio, acelerá fuerte unos pasos, volvé a trotar y acelerá otra vez.", "Run the 20 m changing pace: start easy, accelerate hard for a few steps, ease back to a jog and accelerate again."],
+  saida3s: ["Tres apoyos: una mano en el suelo, piernas separadas una delante de la otra. Salí explosivo, antepié en el suelo, tibia inclinada, primeros pasos cortos y potentes, y acelerá los 10 m.", "Three-point stance: one hand down, feet staggered. Explode out on the forefoot with the shin angled, short powerful first steps, and accelerate the 10 m."],
+  saidaCai: ["De pie, pies juntos, inclinate con el cuerpo recto hacia adelante hasta casi caer y, en ese momento, da el primer paso rápido y acelerá los 10 m.", "Stand with feet together, lean forward with a straight body until you almost fall, then take a quick first step and accelerate the 10 m."],
+  saidaPar: ["De pie, un pie delante del otro, rodillas levemente flexionadas y tronco un poco inclinado. Salí explosivo empujando el piso con la pierna de adelante y acelerá los 10 m.", "Standing, one foot in front of the other, knees slightly bent and torso leaning a little. Explode out pushing through the front leg and accelerate the 10 m."],
   plCaixa: ['Semana par. Con las dos piernas, saltá arriba del cajón, caé suave con las rodillas alineadas y bajá caminando.', 'Even week. With both legs, jump onto the box, land softly with knees aligned and step down.'],
   plPris: ['Semana par. Manos detrás de la nuca, bajá hasta media sentadilla y saltá lo más alto posible. Caé suave y prepará el siguiente.', 'Even week. Hands behind the head, drop to a half squat and jump as high as you can. Land softly and load the next one.'],
   ytwTrx: ['En el TRX, de frente al anclaje, cuerpo recto e inclinado hacia atrás, brazos extendidos al frente. Tirá abriendo los brazos en Y, después T, después W, apretando los omóplatos. Cuanto más inclinado, más difícil.', 'On the TRX, facing the anchor, body straight and leaning back, arms extended in front. Pull opening the arms into a Y, then T, then W, squeezing the shoulder blades. The more you lean, the harder it gets.'],
@@ -1360,6 +1365,9 @@ const HOW = {
   rebote: 'Pernas quase esticadas, pule curto e rápido só com os tornozelos, na ponta dos pés, avançando pouco a cada salto. Pouco tempo de contato com o chão.',
   talones: 'Corra avançando devagar levando os calcanhares em direção ao glúteo, joelhos apontando para baixo, ritmo rápido e braços coordenados.',
   ritmo: 'Corra os 20 m trocando de velocidade: comece devagar, acelere forte por alguns passos, volte a trotar e acelere de novo.',
+  saida3s: 'Três apoios: uma mão no chão, pernas afastadas uma à frente da outra. Saia explosivo, antepé no chão, tíbia inclinada, primeiros passos curtos e potentes, e acelere os 10 m.',
+  saidaCai: 'Em pé, pés juntos, incline o corpo reto para frente até quase cair e, nesse momento, dê o primeiro passo rápido e acelere os 10 m.',
+  saidaPar: 'Em pé, um pé à frente do outro, joelhos levemente dobrados e tronco um pouco inclinado. Saia explosivo empurrando o chão com a perna da frente e acelere os 10 m.',
   plCaixa: 'Semana par. Com as duas pernas, salte para cima do caixote, aterrisse macio com os joelhos alinhados e desça caminhando.',
   plPris: 'Semana par. Mãos atrás da cabeça, desça até meio agachamento e salte o mais alto possível. Caia macio e já prepare o próximo.',
   ytwTrx: 'No TRX, de frente para a âncora, corpo reto e inclinado para trás, braços estendidos à frente. Puxe abrindo os braços em Y, depois T, depois W, apertando as escápulas. Quanto mais inclinado, mais difícil.',
@@ -1469,7 +1477,7 @@ const SESS = {
     ALONG ] },
   2: { id: 'terC', t: 'Campo obrigatório', sub: 'Aceleração 0–20 m', notes: ['', '8/12 é feriado: mova a sessão.', ''], blocks: [
     { n: 'Ativação técnica', m: '2 séries · pausa 30" · Borg 4', rest: 30, s: 2, items: [{ f: 'skipping', n: 'Skipping', es: 'skipping', d: '20 m', how: HOW.skipping1 }, { f: 'skipping', n: 'Marcha A', es: 'marcha A', d: '20 m', how: HOW.marchaA }, { f: 'rebote', n: 'Rebotes de tornozelo', es: 'rebotes de tobillo', d: '20 m', how: HOW.rebote }] },
-    { n: 'Drills de aceleração', m: 'pausa 1\'30"', borg: 6, rest: 90, items: [{ f: 'saida3', n: 'Saídas: 3 apoios · caindo para frente · parado', es: 'antepé, tibia inclinada', d: ['6 × 10 m', '8 × 10 m', '8 × 10 m'], s: [6, 8, 8], how: HOW.saida3 }] },
+    { n: 'Drills de aceleração', m: 'pausa 1\'30"', borg: 6, rest: 90, items: [{ f: 'saida3', n: 'Saída em 3 apoios', es: 'salida en 3 apoyos', d: ['2 × 10 m', '3 × 10 m', '3 × 10 m'], s: [2, 3, 3], how: HOW.saida3s }, { f: 'saida_cai', n: 'Saída caindo para frente', es: 'salida cayendo', d: ['2 × 10 m', '3 × 10 m', '3 × 10 m'], s: [2, 3, 3], how: HOW.saidaCai }, { f: 'saida_par', n: 'Saída parado', es: 'salida parado', d: ['2 × 10 m', '2 × 10 m', '2 × 10 m'], s: [2, 2, 2], how: HOW.saidaPar }] },
     { n: 'Aceleração 20 m', m: 'pausa 2\'', borg: 6, rest: 120, items: [{ f: 'sprint', n: 'Saída parado', es: 'salida parado 20 m', d: ['3 × 20 m', '4 × 20 m', '4 × 20 m'], s: [3, 4, 4], how: HOW.acel }] },
     { n: 'Intermitente', m: '', borg: 6, items: [{ f: 'intermitente', n: '15" × 15" na velocidade do teste de 1200 m', es: 'intermitente', d: ['15 min', '20 min', '20 min'], s: 1, tm: ['int15', 'int20', 'int20'], how: HOW.intermit }] },
     ALONG ], opt: { note: OPC_NOTE, blocks: [CORE_OPC, CIRC([
