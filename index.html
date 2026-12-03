@@ -671,6 +671,10 @@ def('cruc_inv', { f: [ { t: 70, h1: 15, k1: 25, s1: 0, e1: 10 }, { t: 70, h1: 15
 def('punho', { f: [ { t: 30, h1: 85, k1: 85, s1: 30, e1: 55, y: 60 }, { t: 30, h1: 85, k1: 85, s1: 30, e1: 80, y: 60 } ], props: [{ k: 'bench', x: 26, y: 61, w: 30 }, { k: 'bar', at: 'W1' }] });
 def('pinca', { f: [ { front: true, t: 0, s1: 14, h1: 6 }, { front: true, t: 0, s1: 14, h1: 6, sh: 1.5 } ], props: [{ k: 'plate', at: 'W1', dy: 4, r: 5 }, { k: 'plate', at: 'W2', dy: 4, r: 5 }] });
 
+const TAL = { t: 6, h1: -4, k1: 160, h2: 8, k2: 8, s1: -40, e1: 90, s2: 45, e2: 90, pt: 30 };
+def('talones', { f: [ TAL, { ...TAL, h1: 8, k1: 8, h2: -4, k2: 160, s1: 45, s2: -40 } ], props: [{ k: 'arrow', x1: 30, y1: 96, x2: 70, y2: 96 }] });
+const REB = { t: 2, h1: 4, k1: 4, s1: -25, e1: 80, s2: 25, e2: 80, pt: 40 };
+def('rebote', { f: [ REB, { ...REB, pt: 50, lift: 5, x: 54 } ], props: [{ k: 'arrow', x1: 30, y1: 96, x2: 70, y2: 96 }] });
 // novos (fichas padrão, 03/12)
 const STD0 = { t: 0, s1: 0, e1: 5, s2: 0, e2: 5 }, LUN = { t: 0, h1: 80, k1: 80, h2: -15, k2: 95, s1: 0, e1: 5, s2: 0, e2: 5 }, LUN2 = { ...LUN, h1: -15, k1: 95, h2: 80, k2: 80 };
 def('estocada', { f: [ STD0, LUN, STD0, LUN2 ], props: [{ k: 'db', at: 'W1' }, { k: 'db', at: 'W2' }] });
@@ -815,7 +819,7 @@ const DICT = {
 'Salto assistido com elástico': ['Saltos asistidos con goma', 'Band-assisted jumps'], 'Salto com contramovimento': ['Salto con contramovimiento (CMJ)', 'Countermovement jump'],
 'Aceleração 5–10 m': ['Aceleración 5–10 m', 'Acceleration 5–10 m'], 'Terra unilateral': ['Peso muerto a 1 pierna', 'Single-leg RDL'],
 '+ Elevação pélvica (hip thrust)': ['+ Elevación de cadera (hip thrust)', '+ Hip thrust'], 'Panturrilha excêntrica unilateral': ['Gemelos excéntricos a 1 pierna', 'Single-leg eccentric calf raise'],
-'Skipping · calcanhar no glúteo · mudanças de ritmo': ['Skipping · talones · cambios de ritmo', 'Skipping · butt kicks · rhythm changes'],
+"Skipping": ["Skipping", "Skipping"], "Marcha A": ["Marcha A", "A-march"], "Rebotes de tornozelo": ["Rebotes de tobillo", "Ankle bounces"], "Calcanhar no glúteo": ["Talones a los glúteos", "Butt kicks"], "Mudanças de ritmo": ["Cambios de ritmo", "Pace changes"], 'Skipping · calcanhar no glúteo · mudanças de ritmo': ['Skipping · talones · cambios de ritmo', 'Skipping · butt kicks · rhythm changes'],
 'Acelerar 10 m e frear em 3 passos (marca no chão)': ['Acelerar 10 m y frenar en 3 pasos (marca en el suelo)', 'Accelerate 10 m, stop in 3 steps (floor mark)'],
 '45° e 90° para cada lado': ['45° y 90° a cada lado', '45° and 90° cuts, both sides'],
 'Aceleração progressiva + trecho a ≥ 90%': ['Aceleración progresiva + tramo a ≥ 90%', 'Build-up + section at ≥ 90%'],
@@ -938,6 +942,11 @@ const HOW_T = {
   turca: ["Acostado, pesa rusa o mancuerna con el brazo estirado hacia el techo, rodilla del mismo lado flexionada. Mirando el peso, subí apoyando el codo del otro brazo, después la mano, con el brazo del peso siempre estirado. Volvé por el mismo camino. Hacé un lado y después el otro.", "Lying down, kettlebell or dumbbell held with the arm straight up, same-side knee bent. Eyes on the weight, rise onto the other elbow, then onto the hand, keeping the loaded arm straight. Return the same way. Do one side, then the other."],
   pared: ["De frente a la pared, manos apoyadas a la altura del pecho, cuerpo inclinado y recto como en un empuje de scrum. Empujá la pared con fuerza, cadera firme y abdomen apretado, alternando el apoyo de los pies como si fueras a avanzar, durante el tiempo indicado.", "Facing the wall, hands at chest height, body leaning and straight as in a scrum drive. Push the wall hard, hips firm and core braced, alternating your feet as if driving forward, for the set time."],
   spiderman: ["En plancha con los brazos estirados, cuerpo recto. Llevá una rodilla por afuera hacia el codo del mismo lado, sin que suba la cadera, y volvé. Alterná los lados.", "In a high plank, body straight. Bring one knee around the outside toward the same-side elbow without lifting the hips, then return. Alternate sides."],
+  skipping1: ["Corré avanzando despacio, subiendo las rodillas hasta la altura de la cadera, apoyo en punta de pie y brazos coordinados.", "Run forward slowly, lifting the knees to hip height, on the balls of your feet with coordinated arms."],
+  marchaA: ["Caminando, subí una rodilla hasta la altura de la cadera con el pie flexionado y bajá apoyando la punta del pie debajo del cuerpo. El brazo contrario acompaña. Alterná las piernas.", "Walking, drive one knee to hip height with the foot flexed and step down on the ball of the foot under your body. Opposite arm follows. Alternate legs."],
+  rebote: ["Piernas casi estiradas, saltá corto y rápido solo con los tobillos, en punta de pie, avanzando un poco en cada salto. Poco tiempo de contacto con el piso.", "Legs almost straight, make short quick hops using only the ankles, on the balls of your feet, moving forward a little each hop. Minimal ground contact."],
+  talones: ["Corré avanzando despacio llevando los talones hacia el glúteo, rodillas apuntando hacia abajo, ritmo rápido y brazos coordinados.", "Run forward slowly kicking the heels up toward the glutes, knees pointing down, quick rhythm with coordinated arms."],
+  ritmo: ["Corré los 20 m cambiando la velocidad: empezá despacio, acelerá fuerte unos pasos, volvé a trotar y acelerá otra vez.", "Run the 20 m changing pace: start easy, accelerate hard for a few steps, ease back to a jog and accelerate again."],
   plCaixa: ['Semana par. Con las dos piernas, saltá arriba del cajón, caé suave con las rodillas alineadas y bajá caminando.', 'Even week. With both legs, jump onto the box, land softly with knees aligned and step down.'],
   plPris: ['Semana par. Manos detrás de la nuca, bajá hasta media sentadilla y saltá lo más alto posible. Caé suave y prepará el siguiente.', 'Even week. Hands behind the head, drop to a half squat and jump as high as you can. Land softly and load the next one.'],
   ytwTrx: ['En el TRX, de frente al anclaje, cuerpo recto e inclinado hacia atrás, brazos extendidos al frente. Tirá abriendo los brazos en Y, después T, después W, apretando los omóplatos. Cuanto más inclinado, más difícil.', 'On the TRX, facing the anchor, body straight and leaning back, arms extended in front. Pull opening the arms into a Y, then T, then W, squeezing the shoulder blades. The more you lean, the harder it gets.'],
@@ -1346,6 +1355,11 @@ const HOW = {
   turca: 'Deitado, kettlebell ou halter com o braço esticado para o teto, joelho do mesmo lado dobrado. Olhando para o peso, suba apoiando no cotovelo do outro braço, depois na mão, braço do peso sempre esticado. Volte pelo mesmo caminho. Faça de um lado e depois do outro.',
   pared: 'De frente para a parede, mãos apoiadas na altura do peito, corpo inclinado e reto como num empurre de scrum. Empurre a parede com força, quadril firme e abdômen contraído, alternando o apoio dos pés como se fosse avançar, pelo tempo pedido.',
   spiderman: 'Em prancha com os braços esticados, corpo reto. Leve um joelho por fora em direção ao cotovelo do mesmo lado, sem deixar o quadril subir, e volte. Alterne os lados.',
+  skipping1: 'Corra no lugar avançando devagar, elevando os joelhos até a altura do quadril, apoio na ponta dos pés e braços coordenados.',
+  marchaA: 'Caminhando, suba um joelho até a altura do quadril com o pé flexionado e desça apoiando a ponta do pé embaixo do corpo. Braço contrário acompanha. Alterne as pernas.',
+  rebote: 'Pernas quase esticadas, pule curto e rápido só com os tornozelos, na ponta dos pés, avançando pouco a cada salto. Pouco tempo de contato com o chão.',
+  talones: 'Corra avançando devagar levando os calcanhares em direção ao glúteo, joelhos apontando para baixo, ritmo rápido e braços coordenados.',
+  ritmo: 'Corra os 20 m trocando de velocidade: comece devagar, acelere forte por alguns passos, volte a trotar e acelere de novo.',
   plCaixa: 'Semana par. Com as duas pernas, salte para cima do caixote, aterrisse macio com os joelhos alinhados e desça caminhando.',
   plPris: 'Semana par. Mãos atrás da cabeça, desça até meio agachamento e salte o mais alto possível. Caia macio e já prepare o próximo.',
   ytwTrx: 'No TRX, de frente para a âncora, corpo reto e inclinado para trás, braços estendidos à frente. Puxe abrindo os braços em Y, depois T, depois W, apertando as escápulas. Quanto mais inclinado, mais difícil.',
@@ -1454,7 +1468,7 @@ const SESS = {
       { f: 'pescoco', n: 'Isometria de pescoço 4 direções', es: 'cuello isométrico', d: '10"', how: HOW.pescoco } ] },
     ALONG ] },
   2: { id: 'terC', t: 'Campo obrigatório', sub: 'Aceleração 0–20 m', notes: ['', '8/12 é feriado: mova a sessão.', ''], blocks: [
-    { n: 'Ativação técnica', m: '2 séries · pausa 30" · Borg 4', rest: 30, s: 2, items: [{ f: 'skipping', n: 'Skipping · marcha A · rebotes de tornozelo', es: 'skipping · marcha a · rebotes', d: '20 m cada', how: HOW.skipping }] },
+    { n: 'Ativação técnica', m: '2 séries · pausa 30" · Borg 4', rest: 30, s: 2, items: [{ f: 'skipping', n: 'Skipping', es: 'skipping', d: '20 m', how: HOW.skipping1 }, { f: 'skipping', n: 'Marcha A', es: 'marcha A', d: '20 m', how: HOW.marchaA }, { f: 'rebote', n: 'Rebotes de tornozelo', es: 'rebotes de tobillo', d: '20 m', how: HOW.rebote }] },
     { n: 'Drills de aceleração', m: 'pausa 1\'30"', borg: 6, rest: 90, items: [{ f: 'saida3', n: 'Saídas: 3 apoios · caindo para frente · parado', es: 'antepé, tibia inclinada', d: ['6 × 10 m', '8 × 10 m', '8 × 10 m'], s: [6, 8, 8], how: HOW.saida3 }] },
     { n: 'Aceleração 20 m', m: 'pausa 2\'', borg: 6, rest: 120, items: [{ f: 'sprint', n: 'Saída parado', es: 'salida parado 20 m', d: ['3 × 20 m', '4 × 20 m', '4 × 20 m'], s: [3, 4, 4], how: HOW.acel }] },
     { n: 'Intermitente', m: '', borg: 6, items: [{ f: 'intermitente', n: '15" × 15" na velocidade do teste de 1200 m', es: 'intermitente', d: ['15 min', '20 min', '20 min'], s: 1, tm: ['int15', 'int20', 'int20'], how: HOW.intermit }] },
@@ -1491,7 +1505,7 @@ const SESS = {
       { f: 'pescoco', n: 'Isometria de pescoço 4 direções', es: 'cuello isométrico', d: '10"', how: HOW.pescoco } ] },
     ALONG ] },
   4: { id: 'quiC', t: 'Campo obrigatório', sub: 'Frenagem, mudança de direção e velocidade máxima', blocks: [
-    { n: 'Ativação técnica', m: '2 séries · pausa 30" · Borg 4', rest: 30, s: 2, items: [{ f: 'skipping', n: 'Skipping · calcanhar no glúteo · mudanças de ritmo', es: 'skipping · talones', d: '20 m cada', how: HOW.skipping }] },
+    { n: 'Ativação técnica', m: '2 séries · pausa 30" · Borg 4', rest: 30, s: 2, items: [{ f: 'skipping', n: 'Skipping', es: 'skipping', d: '20 m', how: HOW.skipping1 }, { f: 'talones', n: 'Calcanhar no glúteo', es: 'talones', d: '20 m', how: HOW.talones }, { f: 'sprint', n: 'Mudanças de ritmo', es: 'cambios de ritmo', d: '20 m', how: HOW.ritmo }] },
     { n: 'Frenagem', m: 'pausa 1\'30"', borg: 6, rest: 90, items: [{ f: 'frenagem', n: 'Acelerar 10 m e frear em 3 passos (marca no chão)', es: 'frenado', d: '6 ×', s: 6, how: HOW.frenagem }] },
     { n: 'Mudança de direção', m: 'pausa 1\'30"', borg: 6, rest: 90, items: [{ f: 'mud_dir', n: '45° e 90° para cada lado', es: 'cambio de dirección', d: '6 × 1 cada lado', s: 6, how: HOW.mudDir }] },
     { n: 'Velocidade máxima', m: 'pausa 3\'', borg: 6, rest: 180, items: [{ f: 'vel_max', n: 'Aceleração progressiva + trecho a ≥ 90%', es: 'velocidad máxima', d: ['2 × 30 m', '3 × 30 m', '3 × 30 m'], s: [2, 3, 3], how: HOW.velMax }] },
