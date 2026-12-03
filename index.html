@@ -544,7 +544,7 @@ const RUN = (t, sp) => [ { t, h1: 75, k1: 95, h2: -25, k2: 25, s1: -60, e1: 90, 
 def('sprint', { f: RUN(32), props: [{ k: 'speed' }] });
 def('vel_max', { f: RUN(10), props: [{ k: 'speed' }] });
 def('intermitente', { f: RUN(15), props: [{ k: 'speed' }, { k: 'clock' }] });
-def('skipping', { f: [ { t: 0, h1: 95, k1: 95, s1: -40, e1: 90, s2: 45, e2: 90, pt: 30 }, { t: 0, h2: 95, k2: 95, s2: -40, e2: 90, s1: 45, e1: 90, pt: 30 } ] });
+def('skipping', { f: [ { t: 0, h1: 90, k1: 95, h2: 0, k2: 0, s1: -40, e1: 90, s2: 45, e2: 90, pt: 30 }, { t: 0, h2: 90, k2: 95, h1: 0, k1: 0, s2: -40, e2: 90, s1: 45, e1: 90, pt: 30 } ] });
 def('saida3', { f: [ { t: 75, h1: 75, k1: 105, h2: 15, k2: 75, s1: 0, e1: 0, s2: -40, e2: 30 }, { t: 45, h1: 80, k1: 100, h2: -30, k2: 15, s1: -60, e1: 90, s2: 60, e2: 80, pt: 30 } ], props: [{ k: 'speed' }] });
 def('frenagem', { f: [ RUN(30)[0], { t: -12, h1: 45, k1: 25, h2: -35, k2: 50, s1: 40, e1: 40, s2: -20, e2: 40 } ], props: [{ k: 'cone', x: 80 }, { k: 'arrow', x1: 60, y1: 96, x2: 80, y2: 96 }] });
 def('mud_dir', { f: [ RUN(30)[0], { t: 25, h1: 50, k1: 60, h2: -10, k2: 30, s1: 40, e1: 60, s2: -30, e2: 60 } ], props: [{ k: 'arrow', x1: 70, y1: 92, x2: 88, y2: 78 }, { k: 'cone', x: 92 }] });
@@ -629,6 +629,18 @@ def('copenhagen', { f: [{}], custom: time => {
     L(E, [10, 89.5], 'lm') + L(S, E, 'lm') + L(S, P, 'lt') + `<circle cx="${H[0]}" cy="${H[1].toFixed(1)}" r="4.6" class="hd"/>` +
     L(S, [28, 61 - u * 2], 'lm') + L([28, 61 - u * 2], [36, P[1] - 4], 'lm') +
     L(P, [66, (P[1] + F[1]) / 2 - 1], 'lm') + L([66, (P[1] + F[1]) / 2 - 1], F, 'lm') + L(F, [86, 50.5], 'lm ft');
+} });
+// prancha lateral no antebraço com abdução: a perna de cima sobe e desce, corpo reto
+def('prancha_abd', { f: [{}], custom: time => {
+  const per = 1.2, tt = time % (2 * per), k = tt < per ? tt / per : 2 - tt / per, u = ease(Math.min(1, k * 1.3));
+  const L = (p, q, c) => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" class="${c}"/>`;
+  const E = [17, 88.5], S = [19, 73], P = [52, 80.4], A1 = [85, 88], K1 = [(P[0] + A1[0]) / 2, (P[1] + A1[1]) / 2];
+  const base = Math.atan2(A1[1] - P[1], A1[0] - P[0]), a = base - u * 38 * D, len = 34;
+  const A2 = [P[0] + Math.cos(a) * len, P[1] + Math.sin(a) * len - 1.5], K2 = [(P[0] + A2[0]) / 2, (P[1] + A2[1]) / 2 - .8];
+  return L(P, K1, 'lf') + L(K1, A1, 'lf') + L(A1, [A1[0] + 1.5, A1[1] - 3], 'lf ft') +
+    L(E, [10, 89.5], 'lm') + L(S, E, 'lm') + L(S, P, 'lt') + `<circle cx="11" cy="69.5" r="4.6" class="hd"/>` +
+    L(S, [30, 64], 'lm') + L([30, 64], [44, 76], 'lm') +
+    L(P, K2, 'lm') + L(K2, A2, 'lm') + L(A2, [A2[0] + Math.cos(a - 90 * D) * 3.5, A2[1] + Math.sin(a - 90 * D) * 3.5], 'lm ft');
 } });
 def('prancha_lat', { f: [ COP, { ...COP, h2: -110 } ], anchor: 'E1' });
 def('pescoco', { f: [ { t: 0, s1: 160, e1: -150, s2: 160, e2: -150 }, { t: 0, hd: 6, s1: 160, e1: -150 } ], props: [{ k: 'neck' }] });
@@ -980,7 +992,7 @@ const HOW_T = {
   frenagem: ['Acelerá 10 m y frená en 3 pasos hasta la marca: tronco bajo, cadera atrás, pies adelante del cuerpo.', 'Accelerate 10 m and stop in 3 steps at the mark: low torso, hips back, feet ahead of your body.'],
   mudDir: ['Corré, apoyá el pie de afuera con la cadera baja y salí a 45° o 90°. Para los dos lados.', 'Run, plant the outside foot with hips low and cut at 45° or 90°. Both sides.'],
   velMax: ['Acelerá progresivamente y mantené un tramo al 90% o más, tronco alto y zancada suelta. Pausa completa.', 'Build up gradually and hold a section at 90%+ with tall posture and relaxed stride. Full rest.'],
-  pranchaLat: ['Plancha lateral sobre el antebrazo, cuerpo recto. Levantá la pierna de arriba y sostené.', 'Side plank on the forearm, body straight. Lift the top leg and hold.'],
+  pranchaLat: ['Plancha lateral sobre el antebrazo, cuerpo recto. Subí y bajá la pierna de arriba, sin dejar caer la cadera.', 'Side plank on the forearm, body straight. Raise and lower the top leg without letting the hips drop.'],
   pranchaDin: ['Plancha. Tocá el hombro contrario con la mano (o alterná codos y manos) sin que la cadera gire.', 'Plank. Tap the opposite shoulder (or switch elbows and hands) without letting your hips rotate.'],
   birdDog: ['Cuadrupedia. Extendé el brazo adelante y la pierna contraria atrás a la vez, espalda recta. Alterná.', 'On all fours. Reach one arm forward and the opposite leg back at the same time, back flat. Alternate.'],
   glutBand: ['Banda arriba de las rodillas, semiflexionado. Pasos laterales cortos sin dejar que las rodillas se vayan adentro.', 'Band above the knees, half squat. Short side steps without letting the knees cave in.'],
@@ -1396,7 +1408,7 @@ const HOW = {
   frenagem: 'Acelere 10 m e pare em 3 passos até a marca no chão: tronco baixo, quadril para trás, pés à frente do corpo.',
   mudDir: 'Corra, plante o pé de fora com o quadril baixo e saia em 45° ou 90°. Para os dois lados.',
   velMax: 'Acelere progressivamente e mantenha um trecho a 90% ou mais, com tronco alto e passada solta. Pausa completa.',
-  pranchaLat: 'Prancha lateral no antebraço, corpo reto. Levante a perna de cima e segure.',
+  pranchaLat: 'Prancha lateral no antebraço, corpo reto. Suba e desça a perna de cima, sem deixar o quadril cair.',
   pranchaDin: 'Prancha. Toque o ombro oposto com a mão (ou alterne cotovelos e mãos) sem deixar o quadril girar.',
   birdDog: 'Quatro apoios. Estenda o braço à frente e a perna oposta para trás ao mesmo tempo, coluna reta. Alterne.',
   glutBand: 'Elástico acima dos joelhos, meio agachado. Dê passos laterais curtos sem deixar os joelhos caírem para dentro.',
@@ -1520,7 +1532,7 @@ const SESS = {
     { n: 'Prevenção (obrigatória)', m: '2 séries · pausa 1\'', borg: 6, rest: 60, s: 2, items: [
       { f: 'nordica', n: 'Flexão nórdica', es: 'nórdicos', d: ['4', '5', '5'], how: HOW.nordica },
       { f: 'copenhagen', n: 'Prancha Copenhagen', es: 'plancha copenhague', d: '15" cada lado', how: HOW.copen },
-      { f: 'prancha_lat', n: 'Prancha lateral com abdução', es: 'glúteo medio', d: '10"', how: HOW.pranchaLat } ] },
+      { f: 'prancha_abd', n: 'Prancha lateral com abdução', es: 'glúteo medio', d: '10"', how: HOW.pranchaLat } ] },
     ALONG ], opt: { note: OPC_NOTE, blocks: [CORE_OPC, CIRC([
       ['rosca', 'Rosca martelo com halteres', 'bíceps martillo', HOW.rosca], ['triceps_frances', 'Tríceps francês com barra', 'tríceps francés', HOW.triFrances],
       ['remada_alta', 'Remada alta', 'remo al mentón', HOW.remadaAlta], ['desenv', 'Desenvolvimento militar com halteres', 'press militar', HOW.desenv],
