@@ -678,7 +678,17 @@ def('rot_polia', { f: [ { front: true, t: 0, s1: 12, e1: -102, s2: -8, e2: 0, fl
 def('rot_band', { f: [ { front: true, t: 0, s1: 90, e1: -90, s2: 10, e2: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 90, s2: 10, e2: 0, h1: 6 } ], props: [{ k: 'cable', x: 96, y: 70, to: 'W1' }] });
 def('ytw', { f: [ { front: true, t: 0, s1: 150, e1: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 0, h1: 6 }, { front: true, t: 0, s1: 55, e1: 95, h1: 6 } ] });
 def('ytw_trx', { f: [ { front: true, t: 0, s1: 150, e1: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 0, h1: 6 }, { front: true, t: 0, s1: 55, e1: 95, h1: 6 } ], props: [{ k: 'cable', x: 50, y: 5, to: 'W1' }, { k: 'cable', x: 50, y: 5, to: 'W2' }] });
-def('face_pull', { f: [ { t: 0, s1: 90, e1: 0, h1: 15, k1: 10, h2: -10 }, { t: 0, s1: 100, e1: 140, h1: 15, k1: 10, h2: -10 } ], props: [{ k: 'cable', x: 95, y: 26, to: 'W1' }] });
+// face pull com corda, visto de frente: puxa abrindo os cotovelos na altura dos ombros e termina com os punhos acima dos cotovelos, ao lado da cabeça
+def('face_pull', { f: [{}], custom: time => {
+  const per = 1.15, hold = .35, tt = time % (2 * per), i = Math.floor(tt / per), loc = tt - i * per, e = loc < hold ? 0 : ease(Math.min(1, (loc - hold) / (per - hold))), u = i === 0 ? e : 1 - e;
+  const L = (p, q, c) => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" class="${c}"/>`, m = (a, b) => a + (b - a) * u;
+  const N = [50, 32], P = [50, 59], SL = [43, 35], SR = [57, 35];
+  const EL = [m(45, 30), m(42, 35)], ER = [100 - EL[0], EL[1]], WL = [m(48, 31), m(38, 21)], WR = [100 - WL[0], WL[1]], J = [50, m(30, 17)];
+  return `<line x1="50" y1="3" x2="${J[0]}" y2="${J[1].toFixed(1)}" class="pc"/><circle cx="50" cy="4" r="2" class="pf"/>` + L(J, WL, 'pb') + L(J, WR, 'pb') +
+    L(P, [45, 74], 'lm') + L([45, 74], [44, 89], 'lm') + L([44, 89], [40, 89.5], 'lm ft') + L(P, [55, 74], 'lm') + L([55, 74], [56, 89], 'lm') + L([56, 89], [60, 89.5], 'lm ft') +
+    L(P, N, 'lt') + L(SL, SR, 'lt') + `<circle cx="50" cy="25" r="4.6" class="hd"/>` +
+    L(SL, EL, 'lm') + L(EL, WL, 'lm') + L(SR, ER, 'lm') + L(ER, WR, 'lm');
+} });
 def('cruc_inv', { f: [ { t: 70, h1: 15, k1: 25, s1: 0, e1: 10 }, { t: 70, h1: 15, k1: 25, s1: -70, e1: 10 } ], props: [{ k: 'db', at: 'W1' }] });
 def('punho', { f: [ { t: 30, h1: 85, k1: 85, s1: 30, e1: 55, y: 60 }, { t: 30, h1: 85, k1: 85, s1: 30, e1: 80, y: 60 } ], props: [{ k: 'bench', x: 26, y: 61, w: 30 }, { k: 'bar', at: 'W1' }] });
 def('pinca', { f: [ { front: true, t: 0, s1: 14, h1: 6 }, { front: true, t: 0, s1: 14, h1: 6, sh: 1.5 } ], props: [{ k: 'plate', at: 'W1', dy: 4, r: 5 }, { k: 'plate', at: 'W2', dy: 4, r: 5 }] });
@@ -1034,7 +1044,7 @@ const HOW_T = {
   rotDeit: ['Acostado de costado, con una toalla doblada entre el codo y la cintura. El codo queda pegado al cuerpo y doblado a 90°, con la mancuerna delante de la panza. Girá el antebrazo hacia arriba hasta apuntar al techo, sin despegar el codo, y bajá lento. Trabaja el manguito rotador. Hacé todas de un lado y cambiá.', 'Lie on your side with a folded towel between elbow and waist. Keep the elbow against your body, bent at 90°, dumbbell in front of your belly. Rotate the forearm up until it points at the ceiling without lifting the elbow, then lower slowly. Works the rotator cuff. Do all reps on one side, then switch.'],
   rotExt: ['Brazo abierto a 90°, codo a 90°. Girá el antebrazo hacia arriba contra la resistencia y volvé lento.', 'Arm out at 90°, elbow at 90°. Rotate the forearm up against the resistance and return slowly.'],
   ytw: ['Con banda, los brazos forman Y, después T, después W, apretando los omóplatos en cada posición.', 'With a band, arms make a Y, then T, then W, squeezing the shoulder blades in each position.'],
-  facePull: ['Soga de la polea a la altura de la cara. Tirá hacia la frente abriendo los codos afuera y arriba.', 'Cable rope at face height. Pull toward your forehead, elbows out and high.'],
+  facePull: ['Soga de la polea a la altura de la cara. Tirá hacia la frente abriendo los codos afuera, a la altura de los hombros, y terminá con los puños por encima de los codos, al costado de la cabeza.', 'Cable rope at face height. Pull toward your forehead with the elbows out at shoulder height, finishing with the fists above the elbows beside your head.'],
   crucInv: ['Inclinado adelante, espalda recta, mancuernas colgando. Abrí los brazos a los costados apretando los omóplatos.', 'Hinged forward, back flat, dumbbells hanging. Raise the arms out to the sides, squeezing the shoulder blades.'],
   pinca: ['Sostené dos discos lisos juntos solo con los dedos (pinza), brazos extendidos.', 'Hold two smooth plates together with just your fingers (pinch), arms straight.'],
   pescocoCap: ['Con casco o banda, mové el cuello adelante, atrás y a los costados, lento y controlado.', 'With a harness or band, move the neck forward, back and to the sides, slowly and with control.'],
@@ -1450,7 +1460,7 @@ const HOW = {
   rotDeit: 'Deitado de lado, com uma toalha dobrada entre o cotovelo e a cintura. O cotovelo fica colado no corpo e dobrado a 90°, com o halter na frente da barriga. Gire o antebraço para cima até apontar para o teto, sem desgrudar o cotovelo, e desça devagar. Trabalha o manguito rotador. Faça todas de um lado e troque.',
   rotExt: 'Braço aberto a 90°, cotovelo dobrado a 90°. Gire o antebraço para cima contra a resistência e volte devagar.',
   ytw: 'Com elástico, braços formam Y, depois T, depois W, apertando as escápulas em cada posição.',
-  facePull: 'Corda da polia na altura do rosto. Puxe em direção à testa abrindo os cotovelos para fora e para cima.',
+  facePull: 'Corda da polia na altura do rosto. Puxe em direção à testa abrindo os cotovelos para fora, na altura dos ombros, e termine com os punhos acima dos cotovelos, ao lado da cabeça.',
   crucInv: 'Inclinado à frente, costas retas, halteres pendurados. Abra os braços para os lados apertando as escápulas.',
   pinca: 'Segure duas anilhas lisas juntas só com os dedos (pinça), braços estendidos, pelo tempo ou repetições.',
   pescocoCap: 'Com capacete ou elástico, faça o movimento do pescoço para frente, para trás e para os lados, devagar e com controle.',
