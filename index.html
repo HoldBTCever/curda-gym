@@ -1470,7 +1470,7 @@ const CORE_OPC = { n: 'Opcional · core antes do circuito', m: '3 séries · pau
   { f: 'bird_dog', n: 'Lombar cruzado em quatro apoios', es: 'lumbares cruzados (cuadrupedia)', d: '8 cada lado', how: HOW.birdDog },
   { f: 'glut_band', n: 'Glúteo médio com elástico (passos laterais)', es: 'glúteo medio c/ banda', d: '10 cada lado', how: HOW.glutBand },
   { f: 'transverso', n: 'Transverso (vácuo abdominal)', es: 'transverso profundo', d: '15"', how: HOW.transverso } ] };
-const CIRC = (items) => ({ n: 'Opcional · circuito de musculação', m: '~65% · 12 reps · 15" entre exerc. · 1\'30" entre voltas', rest: 15, opt: 1, s: [3, 3, 4], sl: 'voltas', tm: 'circuito', borg: 6, items: items.map(([f, n, es, how, d]) => ({ f, n, es, d: d || '12', how: how || HOW.circuito })) });
+const CIRC = (items) => ({ n: 'Opcional · circuito de musculação', m: '~65% · 12 reps · 15" entre exerc. · 1\'30" entre voltas', rest: 15, opt: 1, s: [3, 3, 4], sl: 'voltas', tm: 'circuito', borg: [6, 7, 8], items: items.map(([f, n, es, how, d]) => ({ f, n, es, d: d || '12', how: how || HOW.circuito })) });
 const OPC_NOTE = 'Só depois do campo, se tiver energia e estiver sem dor. Com dor ou muito cansaço, não faça e avise.';
 
 const SESS = {
@@ -1480,15 +1480,15 @@ const SESS = {
       { f: 'abd_anilha', n: 'Abdominal com anilha atrás da nuca', es: 'abdominales c/ disco trasnuca', d: ['12', '15', '12 (10 kg)'], how: HOW.abd },
       { f: 'obl_cruz', n: 'Oblíquo cruzando a perna, deitado', es: 'oblicuos cruce de pierna', d: ['10 cada lado', '12 cada lado', '12 cada lado'], how: HOW.obl },
       { f: 'lombar_iso', n: 'Lombar isométrico com anilha', es: 'lumbares isométricos c/ disco', d: ['20"', '30"', '30"'], how: HOW.iso } ] },
-    { n: 'Potência', m: 'pausa 2\'', borg: 6, rest: 120, items: [
+    { n: 'Potência', m: 'pausa 2\'', borg: [6, 7, 8], rest: 120, items: [
       { f: 'snatch', n: 'Snatch (arranco) suspenso', es: 'arranque de potencia de colgado', L: [R([[40, 4]], [47.5, 4, 4]), R([[40, 4], [47.5, 4]], [52.5, 4, 3]), R([[40, 4], [47.5, 4]], [55, 4, 3])], how: HOW.snatch } ] },
-    { n: 'Força 1 + contraste', m: 'pausa 2–3\'', borg: 6, rest: 150, items: [
-      { f: 'frontal', n: 'Agachamento frontal', es: 'sentadilla frontal', L: [R([[60, 4], [70, 4]], [80, 3, 3]), R([[60, 3], [70, 3], [80, 3]], [85, 2, 3]), R([[60, null], [70, null], [80, null]], [90, 2, 2])], how: HOW.frontal },
+    { n: 'Força 1 + contraste', m: 'pausa 2–3\'', borg: [6, 7, 8], rest: 150, items: [
+      { f: 'frontal', n: 'Agachamento frontal', es: 'sentadilla frontal', L: [R([[60, 4], [70, 4]], [80, 3, 3]), R([[60, 4], [70, 4], [80, 3]], [85, 2, 3]), R([[60, 4], [70, 4], [80, 3]], [90, 2, 2])], how: HOW.frontal },
       { f: 'cmj', n: '+ Salto com contramovimento após cada série pesada', es: 'cmj', d: '3', s: [3, 2, 2], how: HOW.cmj } ] },
-    { n: 'Força 2 + contraste', m: 'pausa 2–3\'', borg: 6, rest: 150, items: [
-      { f: 'supino', n: 'Supino reto', es: 'press de banca plano', L: [R([[60, 8], [77.5, 6]], [95, 3, 4]), R([[60, null], [77.5, null], [95, 4]], [102.5, 2, 3]), R([[60, null], [77.5, null], [95, null]], [107.5, 2, 2])], how: HOW.supino },
+    { n: 'Força 2 + contraste', m: 'pausa 2–3\'', borg: [6, 7, 8], rest: 150, items: [
+      { f: 'supino', n: 'Supino reto', es: 'press de banca plano', L: [R([[62.5, 8], [82.5, 6]], [100, 3, 4]), R([[62.5, 8], [82.5, 6], [100, 4]], [107.5, 2, 3]), R([[62.5, 8], [82.5, 6], [100, 4]], [112.5, 2, 2])], how: HOW.supino },
       { f: 'flexao_imp', n: '+ Flexão com impulso (mãos saem do chão)', es: 'flexiones con impulso', d: '4', s: [3, 2, 2], how: HOW.flexaoImp } ] },
-    { n: 'Transferência (até 6")', m: '3 séries · pausa 1\'30"', borg: 6, rest: 90, s: 3, items: [
+    { n: 'Transferência (até 6")', m: '3 séries · pausa 1\'30"', borg: [6, 7, 8], rest: 90, s: 3, items: [
       { f: 'bounds', n: 'Multissaltos horizontais (5 seguidos)', es: 'multisaltos horizontales', d: '1', how: HOW.bounds },
       { f: 'sprint', n: 'Aceleração 10 m', es: 'aceleración 10 m', d: '1', how: HOW.acel },
       { f: 'mb_peito', n: 'Arremesso de medicine ball do peito (5 → 3 kg)', es: 'lanzamiento balón med. de pecho', d: '5', how: HOW.mbPeito } ] },
@@ -1499,8 +1499,8 @@ const SESS = {
     ALONG ] },
   2: { id: 'terC', t: 'Campo obrigatório', sub: 'Aceleração 0–20 m', notes: ['', '8/12 é feriado: mova a sessão.', ''], blocks: [
     { n: 'Ativação técnica', m: '2 séries · pausa 30" · Borg 4', rest: 30, s: 2, items: [{ f: 'skipping', n: 'Skipping', es: 'skipping', d: '20 m', how: HOW.skipping1 }, { f: 'skipping', n: 'Marcha A', es: 'marcha A', d: '20 m', how: HOW.marchaA }, { f: 'rebote', n: 'Rebotes de tornozelo', es: 'rebotes de tobillo', d: '20 m', how: HOW.rebote }] },
-    { n: 'Drills de aceleração', m: 'pausa 1\'30"', borg: 6, rest: 90, items: [{ f: 'saida3', n: 'Saída em 3 apoios', es: 'salida en 3 apoyos', d: ['2 × 10 m', '3 × 10 m', '3 × 10 m'], s: [2, 3, 3], how: HOW.saida3s }, { f: 'saida_cai', n: 'Saída caindo para frente', es: 'salida cayendo', d: ['2 × 10 m', '3 × 10 m', '3 × 10 m'], s: [2, 3, 3], how: HOW.saidaCai }, { f: 'saida_par', n: 'Saída parado', es: 'salida parado', d: ['2 × 10 m', '2 × 10 m', '2 × 10 m'], s: [2, 2, 2], how: HOW.saidaPar }] },
-    { n: 'Aceleração 20 m', m: 'pausa 2\'', borg: 6, rest: 120, items: [{ f: 'sprint', n: 'Saída parado', es: 'salida parado 20 m', d: ['3 × 20 m', '4 × 20 m', '4 × 20 m'], s: [3, 4, 4], how: HOW.acel }] },
+    { n: 'Drills de aceleração', m: 'pausa 1\'30"', borg: [6, 7, 8], rest: 90, items: [{ f: 'saida3', n: 'Saída em 3 apoios', es: 'salida en 3 apoyos', d: ['2 × 10 m', '3 × 10 m', '3 × 10 m'], s: [2, 3, 3], how: HOW.saida3s }, { f: 'saida_cai', n: 'Saída caindo para frente', es: 'salida cayendo', d: ['2 × 10 m', '3 × 10 m', '3 × 10 m'], s: [2, 3, 3], how: HOW.saidaCai }, { f: 'saida_par', n: 'Saída parado', es: 'salida parado', d: ['2 × 10 m', '2 × 10 m', '2 × 10 m'], s: [2, 2, 2], how: HOW.saidaPar }] },
+    { n: 'Aceleração 20 m', m: 'pausa 2\'', borg: [6, 7, 8], rest: 120, items: [{ f: 'sprint', n: 'Saída parado', es: 'salida parado 20 m', d: ['3 × 20 m', '4 × 20 m', '4 × 20 m'], s: [3, 4, 4], how: HOW.acel }] },
     { n: 'Intermitente', m: '', borg: 6, items: [{ f: 'intermitente', n: '15" × 15" na velocidade do teste de 1200 m', es: 'intermitente', d: ['15 min', '20 min', '20 min'], s: 1, tm: ['int15', 'int20', 'int20'], how: HOW.intermit }] },
     ALONG ], opt: { note: OPC_NOTE, blocks: [CORE_OPC, CIRC([
       ['rosca_barra', 'Rosca direta com barra', 'bíceps c/ barra', HOW.rosca], ['triceps_polia', 'Tríceps na polia', 'tríceps en polea', HOW.triPolia],
@@ -1513,17 +1513,17 @@ const SESS = {
       { f: 'abd_barra', n: 'Abdominal na barra cruzando as pernas', es: 'abdominales en barra (colgado)', d: ['12', '15', '12'], how: HOW.barraAbd },
       { f: 'obl_banco', n: 'Oblíquo no banco com anilha', es: 'oblicuos en banco c/ disco', d: ['10 cada lado', '12 cada lado', '12 cada lado'], how: HOW.oblBanco },
       { f: 'pernas90', n: 'Pernas a 90° de um lado ao outro', es: 'piernas a 90°', d: ['10 cada lado', '12 cada lado', '12 cada lado'], how: HOW.pernas90 } ] },
-    { n: 'Potência', m: 'pausa 2\'', borg: 6, rest: 120, items: [
-      { f: 'clean', n: 'Power clean suspenso', es: 'cargada de potencia de colgado · máx. 96 kg', L: [R([[57.5, 4]], [67.5, 4, 4]), R([[57.5, null], [67.5, null]], [72.5, 4, 3]), R([[57.5, null], [67.5, null]], [77.5, 4, 3])], how: HOW.clean } ] },
-    { n: 'Pliometria N1', m: '3 séries · pausa 30–120"', borg: 6, rest: 90, s: 3, items: [
+    { n: 'Potência', m: 'pausa 2\'', borg: [6, 7, 8], rest: 120, items: [
+      { f: 'clean', n: 'Power clean suspenso', es: 'cargada de potencia de colgado · máx. 96 kg', L: [R([[57.5, 4]], [67.5, 4, 4]), R([[57.5, 4], [67.5, 4]], [72.5, 4, 3]), R([[57.5, 4], [67.5, 4]], [77.5, 4, 3])], how: HOW.clean } ] },
+    { n: 'Pliometria N1', m: '3 séries · pausa 30–120"', borg: [6, 7, 8], rest: 90, s: 3, items: [
       { wk: 1, f: 'unipodal', n: 'Corda numa perna só', d: '3 × 8–10 por perna', how: HOW.plSoga },
       { wk: 1, f: 'unipodal', n: 'Escada de agilidade numa perna', d: '3 × 8–10 por perna', how: HOW.plEscada },
       { wk: 1, f: 'unipodal', n: 'Quadrado numa perna', d: '3 × 8–10 por perna', how: HOW.plQuadrado },
       { wk: 0, f: 'box_jump', n: 'Salto no caixote', d: '3 × 8–10', how: HOW.plCaixa },
       { wk: 0, f: 'cmj', n: 'Salto prisioneiro', d: '3 × 8–10', how: HOW.plPris } ] },
-    { n: 'Força rápida', m: 'pausa 2\'', borg: 6, rest: 120, items: [
+    { n: 'Força rápida', m: 'pausa 2\'', borg: [6, 7, 8], rest: 120, items: [
       { f: 'jump_squat', n: 'Meio agachamento + salto com barra', es: ['25% do agachamento livre', '30% do agachamento livre', '30% do agachamento livre'], L: [R([], [52.5, 3, 5]), R([], [62.5, 4, 5]), R([], [62.5, 4, 5])], how: HOW.jumpSquat } ] },
-    { n: 'Transferência (até 6")', m: '3 séries · pausa 1\'30"', borg: 6, rest: 90, s: 3, items: [
+    { n: 'Transferência (até 6")', m: '3 séries · pausa 1\'30"', borg: [6, 7, 8], rest: 90, s: 3, items: [
       { f: 'salto_elastico', n: 'Salto assistido com elástico', es: 'saltos asistidos c/ goma', d: '5', how: HOW.elastico },
       { f: 'cmj', n: 'Salto com contramovimento', es: 'cmj', d: '3', how: HOW.cmj },
       { f: 'sprint', n: 'Aceleração 5–10 m', es: 'aceleración', d: '1', how: HOW.acel } ] },
@@ -1536,9 +1536,9 @@ const SESS = {
     ALONG ] },
   4: { id: 'quiC', t: 'Campo obrigatório', sub: 'Frenagem, mudança de direção e velocidade máxima', blocks: [
     { n: 'Ativação técnica', m: '2 séries · pausa 30" · Borg 4', rest: 30, s: 2, items: [{ f: 'skipping', n: 'Skipping', es: 'skipping', d: '20 m', how: HOW.skipping1 }, { f: 'talones', n: 'Calcanhar no glúteo', es: 'talones', d: '20 m', how: HOW.talones }, { f: 'sprint', n: 'Mudanças de ritmo', es: 'cambios de ritmo', d: '20 m', how: HOW.ritmo }] },
-    { n: 'Frenagem', m: 'pausa 1\'30"', borg: 6, rest: 90, items: [{ f: 'frenagem', n: 'Acelerar 10 m e frear em 3 passos (marca no chão)', es: 'frenado', d: '6 ×', s: 6, how: HOW.frenagem }] },
-    { n: 'Mudança de direção', m: 'pausa 1\'30"', borg: 6, rest: 90, items: [{ f: 'mud_dir', n: '45° e 90° para cada lado', es: 'cambio de dirección', d: '6 × 1 cada lado', s: 6, how: HOW.mudDir }] },
-    { n: 'Velocidade máxima', m: 'pausa 3\'', borg: 6, rest: 180, items: [{ f: 'vel_max', n: 'Aceleração progressiva + trecho a ≥ 90%', es: 'velocidad máxima', d: ['2 × 30 m', '3 × 30 m', '3 × 30 m'], s: [2, 3, 3], how: HOW.velMax }] },
+    { n: 'Frenagem', m: 'pausa 1\'30"', borg: [6, 7, 8], rest: 90, items: [{ f: 'frenagem', n: 'Acelerar 10 m e frear em 3 passos (marca no chão)', es: 'frenado', d: '6 ×', s: 6, how: HOW.frenagem }] },
+    { n: 'Mudança de direção', m: 'pausa 1\'30"', borg: [6, 7, 8], rest: 90, items: [{ f: 'mud_dir', n: '45° e 90° para cada lado', es: 'cambio de dirección', d: '6 × 1 cada lado', s: 6, how: HOW.mudDir }] },
+    { n: 'Velocidade máxima', m: 'pausa 3\'', borg: [6, 7, 8], rest: 180, items: [{ f: 'vel_max', n: 'Aceleração progressiva + trecho a ≥ 90%', es: 'velocidad máxima', d: ['2 × 30 m', '3 × 30 m', '3 × 30 m'], s: [2, 3, 3], how: HOW.velMax }] },
     { n: 'Prevenção (obrigatória)', m: '2 séries · pausa 1\'', borg: 6, rest: 60, s: 2, items: [
       { f: 'nordica', n: 'Flexão nórdica', es: 'nórdicos', d: ['4', '5', '5'], how: HOW.nordica },
       { f: 'copenhagen', n: 'Prancha Copenhagen', es: 'plancha copenhague', d: '15" cada lado', how: HOW.copen },
@@ -1554,15 +1554,15 @@ const SESS = {
       { f: 'roda', n: 'Roda abdominal em pé', es: 'rueda abdominal', d: ['12', '15', '12'], how: HOW.roda },
       { f: 'landmine', n: 'Oblíquo com barra (landmine, lado a lado)', es: 'oblicuos con barra', d: ['10 cada lado', '12 cada lado', '12 cada lado'], how: HOW.landmine },
       { f: 'russian', n: 'Russian twist com anilha', es: 'twist soviético c/ disco', d: ['10 cada lado', '12 cada lado', '12 cada lado'], how: HOW.russian } ] },
-    { n: 'Potência (dinâmico + diagonal)', m: 'pausa 2\'', borg: 6, rest: 120, items: [
+    { n: 'Potência (dinâmico + diagonal)', m: 'pausa 2\'', borg: [6, 7, 8], rest: 120, items: [
       { f: 'jerk', n: 'Push jerk (segundo tempo)', es: 'segundo tiempo de potencia', P: [R([[60, 4]], [70, 3, 4]), R([[60, 4], [70, 4]], [75, 3, 3]), R([[60, 4], [70, 4]], [80, 3, 3])], how: HOW.jerk },
       { f: 'db_snatch', n: '+ Snatch unilateral com halter (diagonal)', es: 'arranque a 1 brazo', d: '4 cada braço', s: 3, how: HOW.dbSnatch } ] },
-    { n: 'Pliometria de intensidade N1', m: '3 séries · pausa 30–120"', borg: 6, rest: 90, s: 3, items: [
+    { n: 'Pliometria de intensidade N1', m: '3 séries · pausa 30–120"', borg: [6, 7, 8], rest: 90, s: 3, items: [
       { f: 'drop', n: 'Bipodais + queda de 40 cm', es: '~300 contatos', d: '8–10', how: HOW.drop } ] },
     { n: 'Força 2', m: '4 séries · pausa 2\' · Borg 7', rest: 120, items: [
       { f: 'barra_fixa', n: 'Barra fixa com carga', es: 'dominadas c/ lastre · peso extra', add: 1, L: [R([], [20, 4, 5]), R([], [20, 4, 5]), R([], [20, 4, 5])], how: HOW.barraFixa },
       { f: 'remada_deit', n: '+ Remada deitada', es: 'remo acostado', d: '8', s: 4, how: HOW.remadaDeit } ] },
-    { n: 'Transferência (até 6")', m: '3 séries · pausa 1\'30"', borg: 6, rest: 90, s: 3, items: [
+    { n: 'Transferência (até 6")', m: '3 séries · pausa 1\'30"', borg: [6, 7, 8], rest: 90, s: 3, items: [
       { f: 'lineout', n: 'Lançamento de line-out com medicine ball', es: 'saque lateral c/ balón medicinal', d: '5', how: HOW.lineout },
       { f: 'rot_parede', n: 'Lançamento rotacional na parede', es: 'lanzamiento rotacional', d: '5 cada lado', how: HOW.rotParede },
       { f: 'flexao_imp', n: 'Flexão com impulso', es: 'flexiones con impulso', d: '5', how: HOW.flexaoImp },
@@ -1886,10 +1886,10 @@ function itemHTML(it, id, w, dk, blk) {
 function blocksHTML(blocks, sid, w, dk, pre) {
   return blocks.map((b, bi) => {
     const s = pick(b.s, w);
-    const prog = ['segA', 'quaB', 'sexC'].includes(sid) || b.tm === 'circuito';
+    const bg = Array.isArray(b.borg) ? b.borg[Math.min(w, b.borg.length) - 1] : b.borg;
     const bm = pick(b.m, w) || '';
     const m2 = s != null ? bm.replace(/^\d+ (séries|série) · ?/, '') : bm;
-    const meta = [s ? `${s} ${b.sl || (s > 1 ? 'séries' : 'série')}` : '', m2, b.borg ? `Borg ${prog ? b.borg + w - 1 : b.borg} ${EMO[prog ? b.borg + w - 1 : b.borg]}` : ''].filter(Boolean).join(' · ');
+    const meta = [s ? `${s} ${b.sl || (s > 1 ? 'séries' : 'série')}` : '', m2, bg ? `Borg ${bg} ${EMO[bg]}` : ''].filter(Boolean).join(' · ');
     const vis = b.items.filter(it => it.wk == null || w % 2 === it.wk).length;
     return `<section class="blk${b.opt ? ' opt' : ''}"><h3><span>${esc(TX(b.n))}</span><small>${esc(TP(meta))}</small></h3>${vis > 1 ? `<button class="btn circb" data-circ="${sid}|${pre}${bi}">🔁 ${U('circB')}</button>` : ''}
       ${b.items.map((it, ii) => { if (it.wk != null && w % 2 !== it.wk) return ''; const it2 = b.s != null && it.s == null ? { ...it, s: b.s } : it; const it3 = b.tm && !it2.tm && ii === 0 ? { ...it2, tm: b.tm } : it2; return itemHTML(it3, `${sid}-${pre}${bi}-${ii}`, w, dk, b); }).join('')}</section>`;
