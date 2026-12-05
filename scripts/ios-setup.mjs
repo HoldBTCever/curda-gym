@@ -6,6 +6,8 @@ const keys = {
   NSCameraUsageDescription: 'Para tirar foto do plano nutricional, do informe e de lesões.',
   NSPhotoLibraryUsageDescription: 'Para escolher fotos do plano nutricional e do informe.',
   NSFaceIDUsageDescription: 'Para entrar no CURDA Gym com Face ID, sem digitar a senha.',
+  NSMicrophoneUsageDescription: 'Para marcar lineout e chutes falando, sem pegar o celular.',
+  NSSpeechRecognitionUsageDescription: 'Para entender “bien”, “mal” e “deshacer” e marcar o lineout e os chutes por voz.',
 };
 let s = readFileSync(f, 'utf8'), n = 0;
 for (const [k, v] of Object.entries(keys)) if (!s.includes(`<key>${k}</key>`)) { s = s.replace(/<\/dict>\s*<\/plist>\s*$/, `\t<key>${k}</key>\n\t<string>${v}</string>\n</dict>\n</plist>\n`); n++; }

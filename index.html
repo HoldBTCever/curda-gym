@@ -339,7 +339,8 @@ body.circ-on{overflow:hidden}body.circ-on #rest{z-index:70;top:calc(8px + env(sa
 .xsheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:12px 14px 24px;z-index:41;box-shadow:0 -6px 20px rgba(0,0,0,.25);max-width:600px;margin:0 auto}
 .xsh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-12px;background:var(--card);padding:4px 0 8px;font-size:17px}
 .xo{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 10px;margin:6px 0;font:inherit;color:var(--ink)}.xo small{color:var(--mut);font-size:12px}.xo.on{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}.xo.bad{opacity:.75}.xo.rm{color:var(--warn);font-weight:700}.xsl{margin:8px 0 0}
-.prec .pcr{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.prec .pcr p{margin:0 0 6px}.pcb{display:flex;gap:8px}.pcb .btn{flex:1;min-height:52px;font-size:17px}.pcb .btn:last-child{flex:0 0 56px}
+.prec .pcr{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.prec .pcr p{margin:0 0 6px}.vzb{width:100%;margin:4px 0 2px;min-height:52px;font-size:17px}.vzx{margin:2px 0 6px}.vzon{border:2px solid var(--gold);border-radius:14px;padding:10px;margin:8px 0;background:var(--band)}.vzt{display:flex;align-items:center;gap:8px;margin-bottom:8px}.vzt b{flex:1;font-size:17px}.vzsc{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.vzdot{width:12px;height:12px;border-radius:50%;background:#e53935;animation:vzp 1.2s infinite}@keyframes vzp{50%{opacity:.25}}.vzc{margin-bottom:6px}.vzh{font-size:18px;font-weight:700;margin:6px 0 2px;min-height:1.4em}.prec .pcr.vzact{border-top:2px solid var(--gold)}
+.pcb{display:flex;gap:8px}.pcb .btn{flex:1;min-height:52px;font-size:17px}.pcb .btn:last-child{flex:0 0 56px}
 .pcm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.pcm input{width:70px;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.pcm .btn{min-height:40px;padding:6px 10px;font-size:14px}
 .pcg{font-weight:700;margin:0 0 4px!important}.pcbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:4px}.pcbar i{display:block;height:100%;background:var(--gold,#fac413)}.pcd{margin:8px 0 0;padding-left:18px;font-size:14px}.precb{width:100%;margin-top:12px}
 .rem .rmr{display:flex;align-items:center;gap:8px;min-height:44px}.rem .rmr span{flex:1}.rem input[type=checkbox]{width:22px;height:22px}.rem input[type=time]{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:4px 6px}
@@ -1234,6 +1235,20 @@ Object.assign(UI, {
   pcGt: ['lançamentos (ver a %)', 'lanzamientos (ver el %)', 'throws (see %)'],
   pcGa: ['até acertar', 'hasta acertar', 'until hits'],
   pcEnd: ['Terminar a série agora', 'Terminar la serie ahora', 'End set now'],
+  pcOf: ['de', 'de', 'of'],
+  pcVz: ['Marcar falando', 'Marcar hablando', 'Log by voice'],
+  pcVzTx: ['Diga “certo” ou “errou” depois de cada arremesso. “Lineout” ou “chute” troca o alvo, “desfazer” apaga o último, “placar” diz o resultado e “terminar” desliga. O app confirma em voz alta e a tela fica acesa.', 'Decí “bien” o “mal” después de cada lanzamiento. “Lineout” o “palos” cambia el objetivo, “deshacer” borra el último, “marcador” dice el resultado y “terminar” apaga. La app confirma en voz alta y la pantalla queda encendida.', 'Say “good” or “miss” after each throw. “Lineout” or “kick” switches target, “undo” removes the last one, “score” reads the result and “stop” turns it off. The app confirms out loud and keeps the screen on.'],
+  pcVzL: ['Escutando', 'Escuchando', 'Listening'],
+  pcVzStop: ['Parar', 'Parar', 'Stop'],
+  pcVzWait: ['Fale “certo” ou “errou”…', 'Decí “bien” o “mal”…', 'Say “good” or “miss”…'],
+  pcVzOn: ['Escutando.', 'Escuchando.', 'Listening.'],
+  pcVzOff: ['Voz desligada', 'Voz apagada', 'Voice off'],
+  pcVzUn: ['Apagado', 'Borrado', 'Removed'],
+  pcVzNo: ['Nada para apagar', 'Nada para borrar', 'Nothing to undo'],
+  pcVzFin: ['Série terminada:', 'Serie terminada:', 'Set done:'],
+  pcVzErr: ['O microfone parou. Toque em “Marcar falando” de novo.', 'El micrófono se detuvo. Tocá “Marcar hablando” de nuevo.', 'The microphone stopped. Tap “Log by voice” again.'],
+  pcVzPerm: ['Sem permissão do microfone. Libere em Ajustes > CURDA Gym.', 'Sin permiso del micrófono. Habilitalo en Ajustes > CURDA Gym.', 'No microphone permission. Allow it in Settings > CURDA Gym.'],
+  pcVzNone: ['Este navegador não reconhece voz. Use o app do iPhone ou o Chrome.', 'Este navegador no reconoce voz. Usá la app del iPhone o Chrome.', 'This browser has no speech recognition. Use the iPhone app or Chrome.'],
   pcTeam: ['Acertos dos últimos 30 dias', 'Aciertos de los últimos 30 días', 'Accuracy, last 30 days'],
   rmT: ['Lembretes', 'Recordatorios', 'Reminders'],
   rmTx: ['Avisos no celular para não esquecer os registros.', 'Avisos en el celular para no olvidar los registros.', 'Phone reminders so you don’t forget to log.'],
@@ -2103,20 +2118,135 @@ function precHTML(dk) {
     if (g) { const sl = hh.slice(g.from), so = sl.filter(Boolean).length; gh = `<p class="pcg">🎯 ${g.k === 't' ? `${sl.length}/${g.n} ${U('pcThrows')} · ${so} ${U('pcHits')} (${pct([so, sl.length])})` : `${so}/${g.n} ${U('pcHits')} · ${sl.length} ${U('pcThrows')} (${pct([so, sl.length])})`}</p><div class="pcbar"><i style="width:${Math.min(100, 100 * (g.k === 't' ? sl.length : so) / g.n)}%"></i></div><button class="lnk" data-precend="${c}">${U('pcEnd')}</button>`; }
     else gh = `<div class="pcm"><span class="mini">${U('pcGoal')}</span><input type="number" inputmode="numeric" min="1" value="${x.lastN || 100}" data-precn="${c}" aria-label="${U('pcGoal')}"><button class="btn" data-precg="${c}:t">${U('pcGt')}</button><button class="btn" data-precg="${c}:a">${U('pcGa')}</button></div>`;
     const dn = (x.done || []).map(r => `<li>${r.k === 't' ? `${r.n} ${U('pcThrows')} → <b>${pct([r.ok, r.tot])}</b> (${r.ok} ${U('pcHits')})` : `${r.n} ${U('pcHits')} ${U('pcIn')} <b>${r.tot}</b> ${U('pcThrows')} (${pct([r.ok, r.tot])})`}</li>`).join('');
-    return `<div class="pcr"><p><b>${U(c === 'lo' ? 'pcLo' : 'pcPk')}</b> <span class="mini">${U('pcToday')}: <b>${ok}/${hh.length}</b> ${hh.length ? '(' + pct([ok, hh.length]) + ')' : ''} · 30 d: ${pct(m[c])} · ${dk.slice(0, 4)}: ${pct(y[c])}</span></p>${gh}
+    return `<div class="pcr${VZ.on && VZ.c === c ? ' vzact' : ''}"><p><b>${VZ.on && VZ.c === c ? '🎙️ ' : ''}${U(c === 'lo' ? 'pcLo' : 'pcPk')}</b> <span class="mini">${U('pcToday')}: <b>${ok}/${hh.length}</b> ${hh.length ? '(' + pct([ok, hh.length]) + ')' : ''} · 30 d: ${pct(m[c])} · ${dk.slice(0, 4)}: ${pct(y[c])}</span></p>${gh}
     <div class="pcb"><button class="btn pri" data-prec="${c}:1">✓ ${U('pcOk')}</button><button class="btn" data-prec="${c}:0">✗ ${U('pcKo')}</button><button class="btn" data-prec="${c}:u" aria-label="${U('pcUndo')}" ${hh.length && (!g || hh.length > g.from) ? '' : 'disabled'}>↺</button></div>${dn ? `<ul class="pcd">${dn}</ul>` : ''}</div>`; };
-  return `<section class="card prec"><h3>🎯 ${U('pcT')}</h3><p class="mini">${U('pcTx')}</p>${row('lo')}${row('pk')}</section>`;
+  return `<section class="card prec"><h3>🎯 ${U('pcT')}</h3><p class="mini">${U('pcTx')}</p>${vzHTML()}${row('lo')}${row('pk')}</section>`;
+}
+function precFin(x, auto) { const g = x.g, sl = x.h.slice(g.from), r = { k: g.k, n: g.n, ok: sl.filter(Boolean).length, tot: sl.length }; delete x.g; if (r.tot) { (x.done = x.done || []).push(r); if (auto) { vib([300, 120, 300]); beep(988, .12); setTimeout(() => beep(1319, .3), 140); toast('🎯 ' + (r.k === 't' ? `${r.n} ${U('pcThrows')}: ${pct([r.ok, r.tot])}` : `${r.n} ${U('pcHits')} ${U('pcIn')} ${r.tot} ${U('pcThrows')}`)); } } return r; }
+// v: 1 acerto, 0 erro, 'u' desfazer. Devolve { ok, tot, fin } do dia (fin = série que acabou de fechar) ou null se não fez nada
+function precMark(c, v) {
+  const dk = dateOf(selW, selDow), D = day(dk), pr = D.prec = D.prec || {}, x = pr[c] = pr[c] || { h: [] }; let fin = null;
+  if (v === 'u') { if (!x.h.length || (x.g && x.h.length <= x.g.from)) return null; x.h.pop(); }
+  else { x.h.push(+v); vib(+v ? 30 : [60]); if (x.g) { const sl = x.h.slice(x.g.from); if ((x.g.k === 't' ? sl.length : sl.filter(Boolean).length) >= x.g.n) fin = precFin(x, true); } }
+  persist(dk); const el = $('#prec'); if (el) el.innerHTML = precHTML(dk);
+  return { ok: x.h.filter(Boolean).length, tot: x.h.length, fin };
 }
 $('#v-treino').addEventListener('click', e => {
-  const t = e.target.closest('[data-prec],[data-precopen],[data-precg],[data-precend]'); if (!t) return; e.stopPropagation();
+  const t = e.target.closest('[data-prec],[data-precopen],[data-precg],[data-precend],[data-vz]'); if (!t) return; e.stopPropagation();
+  if (t.dataset.vz != null) { if (t.dataset.vz) { VZ.c = t.dataset.vz; const el = $('#prec'); if (el) el.innerHTML = precHTML(dateOf(selW, selDow)); vzSay(vzName(VZ.c) + '. ' + vzScore(vzToday(VZ.c))); } else if (VZ.on) vzStop(); else vzStart(); return; }
+  if (t.dataset.prec) { const [c, v] = t.dataset.prec.split(':'); if (VZ.on) VZ.c = c; precMark(c, v); return; }
   const dk = dateOf(selW, selDow), D = day(dk), pr = D.prec = D.prec || {}, X = c => pr[c] = pr[c] || { h: [] };
-  const fin = (x, auto) => { const g = x.g, sl = x.h.slice(g.from), r = { k: g.k, n: g.n, ok: sl.filter(Boolean).length, tot: sl.length }; delete x.g; if (r.tot) { (x.done = x.done || []).push(r); if (auto) { vib([300, 120, 300]); beep(988, .12); setTimeout(() => beep(1319, .3), 140); toast('🎯 ' + (r.k === 't' ? `${r.n} ${U('pcThrows')}: ${pct([r.ok, r.tot])}` : `${r.n} ${U('pcHits')} ${U('pcIn')} ${r.tot} ${U('pcThrows')}`)); } } };
   if (t.dataset.precopen != null) { S.cfg.prec = 1; persist('cfg'); }
   else if (t.dataset.precg) { const [c, k] = t.dataset.precg.split(':'), x = X(c), n = Math.max(1, Math.round(+(($(`[data-precn="${c}"]`) || {}).value) || 100)); x.g = { k, n, from: x.h.length }; x.lastN = n; persist(dk); }
-  else if (t.dataset.precend) { const x = X(t.dataset.precend); if (x.g) fin(x); persist(dk); }
-  else { const [c, v] = t.dataset.prec.split(':'), x = X(c); if (v === 'u') x.h.pop(); else { x.h.push(+v); vib(v === '1' ? 30 : [60]); if (x.g) { const sl = x.h.slice(x.g.from); if ((x.g.k === 't' ? sl.length : sl.filter(Boolean).length) >= x.g.n) fin(x, true); } } persist(dk); }
+  else if (t.dataset.precend) { const x = X(t.dataset.precend); if (x.g) precFin(x); persist(dk); }
   const el = $('#prec'); if (el) el.innerHTML = precHTML(dk);
 }, true);
+
+/* ---------- lineout e pateo por voz: o jogador fala "bien"/"mal" e o app confirma em voz alta ---------- */
+// No iPhone/Android usa o reconhecimento nativo (plugin); no site, o do navegador (Chrome, Safari). Tela fica acesa enquanto escuta.
+const VZ = { on: false, c: 'lo', used: 0, txt: '', tm: 0, quiet: 0, talk: false, rec: null, t0: 0, fast: 0, heard: '', sid: 0 };
+const VZW = {
+  ok: 'bien bueno buena buenisimo perfecto si adentro dentro entro bem boa certo certa sim acertou acerto entrou perfeito good yes hit nice great',
+  ko: 'mal malo mala fallo falle fuera afuera no errou erro errei errado errada nao fora miss missed bad out',
+  un: 'deshacer deshace borrar borra anular anula desfazer desfaz apagar apaga undo delete cancel',
+  lo: 'lineout lineouts line lain laine lainaut lainau lanzamiento lanzamientos lancamento lancamentos arremesso',
+  pk: 'patada patadas pateo palos palo chute chutes kick kicks kicking goal goals',
+  sc: 'marcador cuanto cuantos placar quanto quantos score resultado',
+  st: 'terminar termina detener stop chega basta'
+};
+const VZK = {}; for (const k in VZW) for (const w of VZW[k].split(' ')) VZK[w] = k;
+const vzNorm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const vzCan = () => !!((NAT.on && NAT.srOk) || window.SpeechRecognition || window.webkitSpeechRecognition);
+const vzLang = () => LANG === 'pt' ? 'pt-BR' : LANG === 'en' ? 'en-US' : 'es-MX';
+let vzVoice = null, vzWake = null;
+function vzSay(t) {
+  if (!window.speechSynthesis) return; try {
+    const ss = speechSynthesis, l = vzLang().slice(0, 2);
+    if (!vzVoice || vzVoice.lang.slice(0, 2) !== l) { const vs = ss.getVoices(); vzVoice = vs.find(v => v.lang.replace('_', '-') === vzLang()) || vs.find(v => v.lang.slice(0, 2) === l) || null; }
+    const u = new SpeechSynthesisUtterance(t); u.lang = vzVoice ? vzVoice.lang : vzLang(); if (vzVoice) u.voice = vzVoice; u.rate = 1.15; u.volume = 1;
+    // o microfone ouve a própria confirmação: o que chegar enquanto o app fala (e logo depois) é ignorado
+    const id = ++VZ.sid; VZ.talk = true; const done = () => { if (id !== VZ.sid) return; VZ.sid++; VZ.talk = false; VZ.quiet = Date.now() + 450; }; u.onend = done; u.onerror = done; setTimeout(done, 4000);
+    ss.cancel(); ss.speak(u);
+  } catch (e) { VZ.talk = false; }
+}
+async function vzAwake(on) {
+  if (NAT.awake) { if (on || !T.run) NAT.awake(on); return; }
+  try { if (on && !vzWake && navigator.wakeLock) { vzWake = await navigator.wakeLock.request('screen'); vzWake.addEventListener('release', () => vzWake = null); } else if (!on && vzWake) { await vzWake.release(); vzWake = null; } } catch (e) {}
+}
+// se o celular apagar e voltar, o navegador solta a trava da tela: pega de novo
+document.addEventListener('visibilitychange', () => { if (!document.hidden && VZ.on) vzAwake(true); });
+const vzName = c => U(c === 'lo' ? 'pcLo' : 'pcPk');
+const vzScore = r => `${r.ok} ${U('pcOf')} ${r.tot}`;
+function vzToday(c) { const hh = ((day(dateOf(selW, selDow)).prec || {})[c] || {}).h || []; return { ok: hh.filter(Boolean).length, tot: hh.length }; }
+function vzShow() { const e = $('#vzh'); if (e) e.textContent = VZ.heard ? '“' + VZ.heard + '”' : U('pcVzWait'); }
+// junta o que foi dito desde a última pausa e decide. Frase longa (> 4 palavras) é conversa, não comando.
+function vzRun() {
+  clearTimeout(VZ.tm); const w = vzNorm(VZ.txt).split(' ').filter(Boolean);
+  if (w.length < VZ.used) VZ.used = w.length;
+  const nw = w.slice(VZ.used); VZ.used = w.length; if (!nw.length) return;
+  VZ.heard = nw.join(' '); vzShow();
+  if (VZ.talk || Date.now() < VZ.quiet || nw.length > 4) return;
+  let sw = null, act = null;
+  for (let i = 0; i < nw.length; i++) {
+    let k = VZK[nw[i]]; if (nw[i] === 'line' && nw[i + 1] === 'out') i++;
+    if (!k) continue;
+    if (k === 'lo' || k === 'pk') sw = k; else if (!act) act = k;
+  }
+  if (sw) VZ.c = sw;
+  if (act === 'st') { vzStop(true); return; }
+  if (act === 'ok' || act === 'ko' || act === 'un') {
+    const r = precMark(VZ.c, act === 'ok' ? 1 : act === 'ko' ? 0 : 'u');
+    if (!r) { beep(330, .2); vzSay(U('pcVzNo')); return; }
+    if (act !== 'un') beep(act === 'ok' ? 1046 : 392, .12);
+    let t = (act === 'ok' ? U('pcOk') : act === 'ko' ? U('pcKo') : U('pcVzUn')) + '. ' + vzScore(r);
+    if (r.fin) t += '. ' + U('pcVzFin') + ' ' + pct([r.fin.ok, r.fin.tot]);
+    vzSay(t); return;
+  }
+  if (sw || act === 'sc') { const el = $('#prec'); if (el) el.innerHTML = precHTML(dateOf(selW, selDow)); vzSay(vzName(VZ.c) + '. ' + vzScore(vzToday(VZ.c))); }
+}
+function vzText(t) { VZ.txt = t || ''; clearTimeout(VZ.tm); VZ.tm = setTimeout(vzRun, 650); }
+function vzEnd() {
+  if (VZ.rec) { vzRun(); VZ.rec = null; }
+  if (!VZ.on) return;
+  // reconhecedor fecha sozinho (~1 min no iPhone, silêncio no navegador): reabre. Se fechar na hora várias vezes, desiste.
+  VZ.fast = Date.now() - VZ.t0 < 1500 ? VZ.fast + 1 : 0;
+  if (VZ.fast >= 5) { vzStop(); toast('🎙️ ' + U('pcVzErr')); return; }
+  setTimeout(vzListen, VZ.fast ? 600 : 150);
+}
+function vzWeb() {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition, r = new R();
+  r.lang = vzLang(); r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += ' ' + e.results[i][0].transcript; vzText(t); };
+  r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { VZ.on = false; vzStop(); toast('🎙️ ' + U('pcVzPerm')); } };
+  r.onend = vzEnd; r.start();
+  return { stop: () => { r.onend = null; try { r.abort(); } catch (e) {} } };
+}
+async function vzListen() {
+  if (!VZ.on || VZ.rec) return; VZ.used = 0; VZ.txt = ''; VZ.t0 = Date.now();
+  try {
+    if (NAT.on && NAT.srOk) { const r = await NAT.srStart(vzLang(), Object.keys(VZK), vzText, vzEnd); if (r === 'perm') { vzStop(); toast('🎙️ ' + U('pcVzPerm')); return; } if (!r) throw 0; VZ.rec = r; }
+    else VZ.rec = vzWeb();
+  } catch (e) { VZ.rec = null; vzEnd(); }
+}
+function vzStart() {
+  if (!vzCan()) { toast('🎙️ ' + U('pcVzNone')); return; }
+  audio(); VZ.on = true; VZ.fast = 0; VZ.heard = ''; vzAwake(true);
+  vzListen(); const el = $('#prec'); if (el) el.innerHTML = precHTML(dateOf(selW, selDow));
+  vzSay(U('pcVzOn') + ' ' + vzName(VZ.c) + '.');
+}
+function vzStop(spoken) {
+  VZ.on = false; clearTimeout(VZ.tm); const r = VZ.rec; VZ.rec = null; if (r) try { r.stop(); } catch (e) {}
+  vzAwake(false);
+  const el = $('#prec'); if (el) el.innerHTML = precHTML(dateOf(selW, selDow));
+  if (spoken) { const a = vzToday('lo'), b = vzToday('pk'); vzSay(U('pcVzOff') + (a.tot ? '. ' + vzName('lo') + ' ' + vzScore(a) : '') + (b.tot ? '. ' + vzName('pk') + ' ' + vzScore(b) : '')); }
+}
+function vzHTML() {
+  if (!vzCan()) return '';
+  if (!VZ.on) return `<button class="btn vzb" data-vz="">🎙️ ${U('pcVz')}</button><p class="mini vzx">${U('pcVzTx')}</p>`;
+  return `<div class="vzon" role="status"><div class="vzt"><span class="vzdot" aria-hidden="true"></span><b>${U('pcVzL')}</b><span class="vzsc">${(r => `${r.ok}/${r.tot}`)(vzToday(VZ.c))}</span><button class="btn sm" data-vz="">${U('pcVzStop')}</button></div>
+  <div class="seg vzc">${PRECK.map(c => `<button data-vz="${c}" aria-pressed="${VZ.c === c}">${vzName(c)}</button>`).join('')}</div>
+  <p class="vzh" id="vzh">${VZ.heard ? '“' + esc(VZ.heard) + '”' : U('pcVzWait')}</p><p class="mini">${U('pcVzTx')}</p></div>`;
+}
 function precTeamHTML() {
   if (SPEC() || !TEAM || !TEAM.length) return '';
   const from = addDays(TODAY, -29), ls = TEAM.map(p => ({ p, s: precSum(p.days, from, TODAY) })).filter(x => x.s.lo[1] || x.s.pk[1]);
@@ -3586,6 +3716,21 @@ setCloud(cloud);
   N.bioGet = async reason => { try { await B().verifyIdentity({ reason, title: 'CURDA Gym' }); return await B().getCredentials({ server: SRV }); } catch (e) { return null; } };
   N.bioOff = async () => { try { localStorage.setItem('curda-bio', 'no'); await B().deleteCredentials({ server: SRV }); } catch (e) {} };
   N.bioOn = () => { try { return localStorage.getItem('curda-bio') === '1'; } catch (e) { return false; } };
+
+  // reconhecimento de voz (lineout e pateo falados). Devolve { stop } ou 'perm' (sem permissão) ou null.
+  const SR = () => P.SpeechRecognition;
+  N.srOk = !!SR();
+  N.srStart = async (lang, words, onText, onEnd) => {
+    const s = SR(); if (!s) return null;
+    try { const a = await s.available(); if (!a || !a.available) return null; } catch (e) { return null; }
+    try { let p = await s.checkPermissions(); if (p.speechRecognition !== 'granted') p = await s.requestPermissions(); if (p.speechRecognition !== 'granted') return 'perm'; } catch (e) { return 'perm'; }
+    let live = true; const hs = [];
+    const end = () => { if (!live) return; live = false; hs.forEach(h => h.remove().catch(nop)); onEnd(); };
+    hs.push(await s.addListener('partialResults', e => { if (live) onText(((e.accumulated || '') + ' ' + ((e.matches || [])[0] || '')).trim()); }));
+    hs.push(await s.addListener('listeningState', e => { if ((e.state || e.status) === 'stopped') end(); }));
+    s.start({ language: lang, partialResults: true, maxResults: 1, addPunctuation: false, contextualStrings: words }).then(r => { if (live && r && r.matches && r.matches[0]) onText(r.matches[0]); }).catch(() => setTimeout(end, 300));
+    return { stop: () => { live = false; hs.forEach(h => h.remove().catch(nop)); s.stop().catch(nop); } };
+  };
 
   const css = document.createElement('style');
   css.textContent = '.natv{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}.natv button{align-self:flex-end;margin:8px 12px;font-size:22px;background:none;border:0;color:#fff;padding:8px 12px}.natv img{max-width:100%;max-height:calc(100% - 60px);margin:auto;object-fit:contain}.natv iframe{flex:1;border:0;background:#fff;width:100%}';
