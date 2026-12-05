@@ -686,6 +686,8 @@ def('rot_deit', { f: [{}], custom: time => {
 def('rot_ext', { f: [ { front: true, t: 0, s1: 90, e1: -90, h1: 6 }, { front: true, t: 0, s1: 90, e1: 90, h1: 6 } ], props: [{ k: 'dbF', at: 'W1' }, { k: 'dbF', at: 'W2' }] });
 def('rot_polia', { f: [ { front: true, t: 0, s1: 12, e1: -102, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 }, { front: true, t: 0, s1: 12, e1: 78, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 } ], props: [{ k: 'cable', x: 4, y: 46, to: 'W1' }] });
 def('rot_band', { f: [ { front: true, t: 0, s1: 90, e1: -90, s2: 10, e2: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 90, s2: 10, e2: 0, h1: 6 } ], props: [{ k: 'cable', x: 96, y: 70, to: 'W1' }] });
+def('rot_band_ext', { f: [ { front: true, t: 0, s1: 12, e1: -102, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 }, { front: true, t: 0, s1: 12, e1: 78, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 } ], props: [{ k: 'cable', x: 4, y: 46, to: 'W1' }] });
+def('rot_band_int', { f: [ { front: true, t: 0, s1: 12, e1: 78, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 }, { front: true, t: 0, s1: 12, e1: -102, s2: -8, e2: 0, fl1: 1 }, { front: true, t: 0, s1: 12, e1: -12, s2: -8, e2: 0, fl1: 0.12 } ], props: [{ k: 'cable', x: 96, y: 46, to: 'W1' }] });
 def('ytw', { f: [ { front: true, t: 0, s1: 150, e1: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 0, h1: 6 }, { front: true, t: 0, s1: 55, e1: 95, h1: 6 } ] });
 def('ytw_trx', { f: [ { front: true, t: 0, s1: 150, e1: 0, h1: 6 }, { front: true, t: 0, s1: 90, e1: 0, h1: 6 }, { front: true, t: 0, s1: 55, e1: 95, h1: 6 } ], props: [{ k: 'cable', x: 50, y: 5, to: 'W1' }, { k: 'cable', x: 50, y: 5, to: 'W2' }] });
 // face pull com corda, visto de frente: puxa abrindo os cotovelos na altura dos ombros e termina com os punhos acima dos cotovelos, ao lado da cabeça
@@ -875,7 +877,7 @@ const DICT = {
 'Rosca concentrada': ['Bíceps concentrado', 'Concentration curl'], 'Tríceps no banco': ['Fondos de tríceps en banco', 'Bench dips'],
 'Encolhimento com halteres': ['Encogimientos con mancuernas', 'Dumbbell shrug'], 'Crucifixo invertido': ['Vuelos posteriores', 'Reverse fly'],
 'Pegada de anilhas (pinça)': ['Agarre de discos (pinza)', 'Plate pinch'], 'Pescoço com elástico 4 direções': ['Cuello con banda 4 direcciones', 'Band neck, 4 directions'],
-'Rotação externa com elástico a 90°': ['Rotación externa con banda a 90° · manguito rotador', 'Band external rotation at 90° · rotator cuff'], 'Rotação interna com elástico': ['Rotación interna con banda', 'Band internal rotation'],
+'Rotação externa com elástico': ['Rotación externa con banda · manguito rotador', 'Band external rotation · rotator cuff'], 'Rotação interna com elástico': ['Rotación interna con banda', 'Band internal rotation'],
 // subtítulos em português
 '~300 contatos': ['~300 contactos', '~300 contacts'], '~350 contatos': ['~350 contactos', '~350 contacts'],
 '25% do agachamento livre': ['25% de la sentadilla', '25% of back squat'], '30% do agachamento livre': ['30% de la sentadilla', '30% of back squat'],
@@ -1052,13 +1054,13 @@ const HOW_T = {
   desenv: ['Mancuernas a la altura de los hombros. Empujá arriba hasta extender los brazos y bajá controlando.', 'Dumbbells at shoulder height. Press up to straight arms and lower with control.'],
   punhoFlex: ['Antebrazos apoyados en los muslos, barra en las manos. Mové solo la muñeca, subiendo y bajando la barra.', 'Forearms on your thighs, bar in hand. Move only the wrist, raising and lowering the bar.'],
   rotDeit: ['Acostado de costado, con una toalla doblada entre el codo y la cintura. El codo queda pegado al cuerpo y doblado a 90°, con la mancuerna delante de la panza. Girá el antebrazo hacia arriba hasta apuntar al techo, sin despegar el codo, y bajá lento. Trabaja el manguito rotador. Hacé todas de un lado y cambiá.', 'Lie on your side with a folded towel between elbow and waist. Keep the elbow against your body, bent at 90°, dumbbell in front of your belly. Rotate the forearm up until it points at the ceiling without lifting the elbow, then lower slowly. Works the rotator cuff. Do all reps on one side, then switch.'],
-  rotExt: ['Brazo abierto a 90°, codo a 90°. Girá el antebrazo hacia arriba contra la resistencia y volvé lento.', 'Arm out at 90°, elbow at 90°. Rotate the forearm up against the resistance and return slowly.'],
+  rotExt: ['Banda atada a la altura del codo, del lado opuesto. Codo pegado al tronco y doblado a 90°. Girá el antebrazo hacia afuera contra la banda y volvé lento.', 'Band anchored at elbow height on the opposite side. Elbow tucked to your side, bent 90°. Rotate the forearm out against the band and return slowly.'],
   ytw: ['Con banda, los brazos forman Y, después T, después W, apretando los omóplatos en cada posición.', 'With a band, arms make a Y, then T, then W, squeezing the shoulder blades in each position.'],
   facePull: ['Soga de la polea a la altura de la cara. Tirá hacia la frente abriendo los codos afuera, a la altura de los hombros, y terminá con los puños por encima de los codos, al costado de la cabeza.', 'Cable rope at face height. Pull toward your forehead with the elbows out at shoulder height, finishing with the fists above the elbows beside your head.'],
   crucInv: ['Inclinado adelante, espalda recta, mancuernas colgando. Abrí los brazos a los costados apretando los omóplatos.', 'Hinged forward, back flat, dumbbells hanging. Raise the arms out to the sides, squeezing the shoulder blades.'],
   pinca: ['Sostené dos discos lisos juntos solo con los dedos (pinza), brazos extendidos.', 'Hold two smooth plates together with just your fingers (pinch), arms straight.'],
   pescocoCap: ['Con casco o banda, mové el cuello adelante, atrás y a los costados, lento y controlado.', 'With a harness or band, move the neck forward, back and to the sides, slowly and with control.'],
-  rotInt: ['Brazo abierto a 90°, codo a 90°. Girá el antebrazo hacia abajo contra la banda y volvé lento.', 'Arm out at 90°, elbow at 90°. Rotate the forearm down against the band and return slowly.'],
+  rotInt: ['Banda atada a la altura del codo, del mismo lado del brazo. Codo pegado al tronco y doblado a 90°. Girá el antebrazo hacia adentro, hasta la panza, y volvé lento.', 'Band anchored at elbow height on the same side. Elbow tucked to your side, bent 90°. Rotate the forearm in toward your belly and return slowly.'],
   mob: ['Medio arrodillado: llevá la rodilla de adelante más allá de la punta del pie sin despegar el talón. Después cadera 90/90 sentado y giros de tronco con el brazo arriba.', 'Half-kneeling: drive the front knee past your toes without lifting the heel. Then seated 90/90 hips and trunk rotations reaching the arm up.'],
   along: ['Sostené 20 segundos cada grupo sin rebotar: isquiotibiales, cuádriceps, flexor de cadera, glúteo, gemelos, pecho, espalda y cuello.', 'Hold 20 seconds per group, no bouncing: hamstrings, quads, hip flexors, glutes, calves, chest, back and neck.'],
 };
@@ -1510,7 +1512,8 @@ const HOW = {
   desenv: 'Halteres na altura dos ombros. Empurre para cima até estender os braços e desça controlando.',
   punhoFlex: 'Antebraços apoiados nas coxas, barra nas mãos. Mexa só o punho, subindo e descendo a barra.',
   rotDeit: 'Deitado de lado, com uma toalha dobrada entre o cotovelo e a cintura. O cotovelo fica colado no corpo e dobrado a 90°, com o halter na frente da barriga. Gire o antebraço para cima até apontar para o teto, sem desgrudar o cotovelo, e desça devagar. Trabalha o manguito rotador. Faça todas de um lado e troque.',
-  rotExt: 'Braço aberto a 90°, cotovelo dobrado a 90°. Gire o antebraço para cima contra a resistência e volte devagar.',
+  rotExt: 'Elástico preso na altura do cotovelo, do lado oposto. Cotovelo grudado no tronco e dobrado a 90°. Gire o antebraço para fora contra o elástico e volte devagar.',
+  rotInt: 'Elástico preso na altura do cotovelo, do mesmo lado do braço. Cotovelo grudado no tronco e dobrado a 90°. Gire o antebraço para dentro, até a barriga, e volte devagar.',
   ytw: 'Com elástico, braços formam Y, depois T, depois W, apertando as escápulas em cada posição.',
   facePull: 'Corda da polia na altura do rosto. Puxe em direção à testa abrindo os cotovelos para fora, na altura dos ombros, e termine com os punhos acima dos cotovelos, ao lado da cabeça.',
   crucInv: 'Inclinado à frente, costas retas, halteres pendurados. Abra os braços para os lados apertando as escápulas.',
@@ -1628,7 +1631,7 @@ const SESS = {
       ['rosca', 'Rosca concentrada', 'bíceps concentrado', HOW.rosca], ['triceps_banco', 'Tríceps no banco', 'tríceps fondos en banco', HOW.triBanco],
       ['encolh_halter', 'Encolhimento com halteres', 'encogimientos c/ manc', HOW.encolh], ['cruc_inv', 'Crucifixo invertido', 'vuelos posteriores', HOW.crucInv],
       ['pinca', 'Pegada de anilhas (pinça)', 'agarre de discos', HOW.pinca], ['pescoco', 'Pescoço com elástico 4 direções', 'cuello c/ banda', HOW.pescocoCap, '10'],
-      ['rot_band', 'Rotação externa com elástico a 90°', 'manguito rotador', HOW.rotExt], ['rot_band', 'Rotação interna com elástico', 'manguito rotador', 'Braço aberto a 90°, cotovelo a 90°. Gire o antebraço para baixo contra o elástico e volte devagar.'] ])] } },
+      ['rot_band_ext', 'Rotação externa com elástico', 'manguito rotador', HOW.rotExt], ['rot_band_int', 'Rotação interna com elástico', 'manguito rotador', HOW.rotInt] ])] } },
   0: null,
 };
 const DAYN = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
