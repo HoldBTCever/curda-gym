@@ -3410,6 +3410,8 @@ setCloud(cloud);
 };
 </script>
 <script>
+// No app das lojas (Capacitor) a página roda em capacitor://localhost; links de e-mail e convites apontam sempre para o site.
+const SITE = (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) ? 'https://holdbtcever.github.io/curda-gym/' : location.origin + location.pathname;
 /* ===== CURDA Gym · login e banco (Supabase) ===== */
 const SB_URL = 'https://gzdglmexxqyoqzzgjdln.supabase.co', SB_KEY = 'sb_publishable_Y-jrh_t3iGsPIgij5D38bw_aVCRHoca';
 window.__noAI = true;
@@ -3449,7 +3451,7 @@ window.__nutriUp = true;
   }
   document.addEventListener('click', async e => {
     const b = e.target.closest('#login [data-m]'); if (!b) return;
-    if (b.dataset.m === 'forgot') { const em = $('#lgf [name=e]').value.trim(); if (!em) { $('#lgf [name=e]').focus(); return; } const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }); form(error ? t('err') : t('sent')); return; }
+    if (b.dataset.m === 'forgot') { const em = $('#lgf [name=e]').value.trim(); if (!em) { $('#lgf [name=e]').focus(); return; } const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: SITE }); form(error ? t('err') : t('sent')); return; }
     mode = b.dataset.m; form();
   });
   document.addEventListener('submit', async e => {
@@ -3469,7 +3471,7 @@ window.__nutriUp = true;
     if (invTok()) { try { const r = await sb.rpc('redeem_staff_invite', { t: invTok() }); invMsg = r.data === 'ok' ? t('invOk') : r.data === 'invalid' ? t('invBad') : ''; } catch (e) {} try { localStorage.removeItem('curda-inv'); } catch (e) {} }
     let role = null; try { const r = await sb.rpc('my_role'); role = r.data || null; } catch (e) {}
     window.__role = role;
-    window.__invite = async r0 => { const r = await sb.rpc('create_staff_invite', { r: r0 || 'coach' }); if (r.error || !r.data) throw r.error || new Error('x'); return location.origin + location.pathname + '?convite=' + r.data; };
+    window.__invite = async r0 => { const r = await sb.rpc('create_staff_invite', { r: r0 || 'coach' }); if (r.error || !r.data) throw r.error || new Error('x'); return SITE + '?convite=' + r.data; };
     if (invMsg) setTimeout(() => { const el = document.getElementById('toast'); if (el) { el.textContent = invMsg; el.hidden = false; el.classList.add('on'); setTimeout(() => { el.classList.remove('on'); el.hidden = true; }, 5000); } else alert(invMsg); }, 1200);
     const ownerOf = p => { const m = /^team\/all\/([^/]+)\//.exec(p); return m ? m[1] : uid; };
     const DB = {
