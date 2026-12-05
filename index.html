@@ -1207,6 +1207,12 @@ Object.assign(UI, {
   manBad: ['Não reconheci a resposta. Copie tudo que o Claude respondeu, do { ao }.', 'No reconocí la respuesta. Copiá todo lo que respondió Claude, del { al }.', 'Could not read the reply. Copy everything Claude answered, from { to }.'],
   shareTx2: ['Seus treinos ficam salvos na sua conta. Só você e a comissão técnica do CURDA veem seus registros.', 'Tus entrenos quedan guardados en tu cuenta. Solo vos y el cuerpo técnico del CURDA ven tus registros.', 'Your sessions are saved to your account. Only you and the CURDA coaching staff can see them.'],
   logout: ['Sair da conta', 'Cerrar sesión', 'Sign out'],
+  priv: ['Política de privacidade', 'Política de privacidad', 'Privacy policy'],
+  delAcct: ['Apagar minha conta', 'Eliminar mi cuenta', 'Delete my account'],
+  delConf: ['Apagar sua conta e todos os seus dados (perfil, treinos, cargas, pós-jogo, nutrição)? Não dá para desfazer.', '¿Eliminar tu cuenta y todos tus datos (perfil, entrenos, cargas, post partido, nutrición)? No se puede deshacer.', 'Delete your account and all your data (profile, sessions, loads, post-match, nutrition)? This cannot be undone.'],
+  delOk: ['Conta apagada.', 'Cuenta eliminada.', 'Account deleted.'],
+  delAdmin: ['O administrador não pode apagar a própria conta pelo app. Passe o papel de admin para outra pessoa antes.', 'El administrador no puede eliminar su cuenta desde la app. Pasá el rol de admin a otra persona antes.', 'The admin cannot delete their own account in the app. Hand the admin role to someone else first.'],
+  delErr: ['Não deu para apagar agora. Tente de novo com internet.', 'No se pudo eliminar ahora. Probá de nuevo con internet.', 'Could not delete now. Try again online.'],
 });
 
 /* escolha de plano e plano nutricional */
@@ -3018,6 +3024,8 @@ function renderPerfil() {
   }
   if (p) h += `<p class="mini">${window.__noAI ? U('shareTx2') : U('shareTx')}</p>`;
   if (window.__logout) h += `<p class="mini">${esc(window.__email || '')}</p><button class="btn" data-logout>${U('logout')}</button>`;
+  if (window.__priv) h += `<p class="mini"><a href="${window.__priv}" target="_blank" rel="noopener" style="color:var(--mut)">${U('priv')}</a></p>`;
+  if (window.__delAcct) h += `<button class="btn" data-delacct style="color:var(--warn)">${U('delAcct')}</button>`;
   el.innerHTML = h;
 }
 $('#v-perfil').addEventListener('click', e => {
@@ -3028,6 +3036,7 @@ $('#v-perfil').addEventListener('click', e => {
   if (t.dataset.pfpos) { const o = S.prof || PF, n = +t.dataset.pfpos, c = o.posns || []; if (!S.prof) { PF.name = ($('[data-pf=name]') || {}).value || PF.name; PF.pos = ($('[data-pf=pos]') || {}).value || PF.pos; } o.posns = c.includes(n) ? c.filter(x => x !== n) : [...c, n].sort((a, b) => a - b); if (S.prof) persist('prof'); renderPerfil(); return; }
   if (tapeClick(t)) return;
   if (t.dataset.logout != null) { window.__logout(); return; }
+  if (t.dataset.delacct != null) { if (!confirm(U('delConf'))) return; t.disabled = true; window.__delAcct().then(r => { if (r === 'ok') { alert(U('delOk')); location.reload(); } else { t.disabled = false; alert(r === 'admin' ? U('delAdmin') : U('delErr')); } }).catch(() => { t.disabled = false; alert(U('delErr')); }); return; }
   if (cmClick(t)) return;
   if (t.dataset.impopen != null) { PICK = false; IMP.open = true; IMP.files = []; IMP.msg = ''; renderPerfil(); return; }
   if (t.dataset.planpick != null) { PICK = true; IMP.open = false; renderPerfil(); return; }
@@ -3412,6 +3421,7 @@ setCloud(cloud);
 <script>
 // No app das lojas (Capacitor) a página roda em capacitor://localhost; links de e-mail e convites apontam sempre para o site.
 const SITE = (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) ? 'https://holdbtcever.github.io/curda-gym/' : location.origin + location.pathname;
+window.__priv = 'https://holdbtcever.github.io/curda-gym/privacidade.html';
 /* ===== CURDA Gym · login e banco (Supabase) ===== */
 const SB_URL = 'https://gzdglmexxqyoqzzgjdln.supabase.co', SB_KEY = 'sb_publishable_Y-jrh_t3iGsPIgij5D38bw_aVCRHoca';
 window.__noAI = true;
@@ -3423,6 +3433,7 @@ window.__nutriUp = true;
   const T = {
     t: ['Entre na sua conta', 'Entrá a tu cuenta', 'Sign in'], email: ['E-mail', 'E-mail', 'Email'], pass: ['Senha', 'Contraseña', 'Password'],
     in: ['Entrar', 'Entrar', 'Sign in'], up: ['Criar conta', 'Crear cuenta', 'Create account'], toUp: ['Primeira vez? Criar conta', '¿Primera vez? Crear cuenta', 'First time? Create account'], toIn: ['Já tenho conta', 'Ya tengo cuenta', 'I have an account'],
+    priv: ['Política de privacidade', 'Política de privacidad', 'Privacy policy'],
     forgot: ['Esqueci a senha', 'Olvidé la contraseña', 'Forgot password'], sent: ['Enviamos um e-mail para trocar a senha.', 'Te mandamos un e-mail para cambiar la contraseña.', 'We sent you an email to reset your password.'],
     bad: ['E-mail ou senha errados.', 'E-mail o contraseña incorrectos.', 'Wrong email or password.'], short: ['A senha precisa de pelo menos 6 caracteres.', 'La contraseña necesita al menos 6 caracteres.', 'Password needs at least 6 characters.'],
     confirm: ['Conta criada. Confira seu e-mail para confirmar e depois entre.', 'Cuenta creada. Revisá tu e-mail para confirmar y después entrá.', 'Account created. Check your email to confirm, then sign in.'],
@@ -3447,7 +3458,7 @@ window.__nutriUp = true;
       `<label>${t('email')}<input name="e" type="email" autocomplete="email" required></label><label>${t('pass')}<input name="p" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}" required minlength="6"></label>
       <button class="btn pri">${mode === 'up' ? t('up') : t('in')}</button>`}</form>
       ${reset ? '' : `<button class="lnk" data-m="${mode === 'up' ? 'in' : 'up'}">${mode === 'up' ? t('toIn') : t('toUp')}</button>${mode === 'in' ? `<button class="lnk" data-m="forgot">${t('forgot')}</button>` : ''}`}
-      <p class="lgm" role="status">${msg || (invTok() ? t('inv') : '')}</p></div>`;
+      <p class="lgm" role="status">${msg || (invTok() ? t('inv') : '')}</p><a class="lnk" href="${window.__priv}" target="_blank" rel="noopener">${t('priv')}</a></div>`;
   }
   document.addEventListener('click', async e => {
     const b = e.target.closest('#login [data-m]'); if (!b) return;
@@ -3499,6 +3510,12 @@ window.__nutriUp = true;
     window.__dump = async () => { const { data, error } = await sb.from('docs').select('path,data,updated_at'); if (error) throw error; return data; };
     const USER = { id: async () => uid, isOwner: async () => role === 'admin' };
     window.claude = { use: async n => n === 'db' ? DB : n === 'user' ? USER : null };
+    window.__delAcct = async () => {
+      try { const { data: fl } = await sb.storage.from('nutri').list(uid, { limit: 1000 }); if (fl && fl.length) await sb.storage.from('nutri').remove(fl.map(f => uid + '/' + f.name)); } catch (e) {}
+      const { data, error } = await sb.rpc('delete_my_account'); if (error) throw error;
+      if (data === 'ok') { try { await sb.auth.signOut(); } catch (e) {} try { localStorage.clear(); } catch (e) {} }
+      return data;
+    };
     window.__logout = async () => { await sb.auth.signOut(); try { localStorage.removeItem('curda-app-v1'); } catch (e) {} location.reload(); };
     window.startApp();
   }

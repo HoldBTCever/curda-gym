@@ -48,8 +48,8 @@ O login é por e-mail e senha, funciona igual no app. Dois links saem por e-mail
 
 ## Antes de mandar para as lojas
 
-- **Apagar conta pelo app**: Apple e Google exigem, porque o app deixa criar conta. Ainda falta fazer.
-- **Política de privacidade**: precisa de um link público (pode ser uma página no próprio site).
+- **Apagar conta pelo app** (Perfil > Eliminar mi cuenta): rode uma vez o `apagar_conta.sql` no Supabase (SQL Editor > New query > Run). Sem isso o botão mostra erro.
+- **Política de privacidade**: https://holdbtcever.github.io/curda-gym/privacidade.html (link no login e no Perfil). Use esse endereço nas duas lojas.
 - Contas: Apple Developer (US$ 99/ano) e Google Play Console (US$ 25 uma vez).
 - Os arquivos PDF/fotos do plano nutricional abrem com `window.open`; vale testar no iPhone se abrem bem.
 
