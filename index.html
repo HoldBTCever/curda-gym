@@ -339,6 +339,10 @@ body.circ-on{overflow:hidden}body.circ-on #rest{z-index:70;top:calc(8px + env(sa
 .xsheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:12px 14px 24px;z-index:41;box-shadow:0 -6px 20px rgba(0,0,0,.25);max-width:600px;margin:0 auto}
 .xsh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-12px;background:var(--card);padding:4px 0 8px;font-size:17px}
 .xo{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 10px;margin:6px 0;font:inherit;color:var(--ink)}.xo small{color:var(--mut);font-size:12px}.xo.on{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}.xo.bad{opacity:.75}.xo.rm{color:var(--warn);font-weight:700}.xsl{margin:8px 0 0}
+.prec .pcr{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.prec .pcr p{margin:0 0 6px}.pcb{display:flex;gap:8px}.pcb .btn{flex:1;min-height:52px;font-size:17px}.pcb .btn:last-child{flex:0 0 56px}
+.pcm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.pcm input{width:70px;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.pcm .btn{min-height:40px;padding:6px 10px;font-size:14px}
+.pcg{font-weight:700;margin:0 0 4px!important}.pcbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:4px}.pcbar i{display:block;height:100%;background:var(--gold,#fac413)}.pcd{margin:8px 0 0;padding-left:18px;font-size:14px}.precb{width:100%;margin-top:12px}
+.rem .rmr{display:flex;align-items:center;gap:8px;min-height:44px}.rem .rmr span{flex:1}.rem input[type=checkbox]{width:22px;height:22px}.rem input[type=time]{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:4px 6px}
 .man textarea{min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font:inherit;font-size:14px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -1208,6 +1212,42 @@ Object.assign(UI, {
   shareTx2: ['Seus treinos ficam salvos na sua conta. Só você e a comissão técnica do CURDA veem seus registros.', 'Tus entrenos quedan guardados en tu cuenta. Solo vos y el cuerpo técnico del CURDA ven tus registros.', 'Your sessions are saved to your account. Only you and the CURDA coaching staff can see them.'],
   logout: ['Sair da conta', 'Cerrar sesión', 'Sign out'],
   priv: ['Política de privacidade', 'Política de privacidad', 'Privacy policy'],
+  nWork: ['¡Vamos! Trabalho', '¡Vamos! Trabajo', 'Go! Work'],
+  nRest: ['Pausa', 'Pausa', 'Rest'],
+  nEnd: ['¡Terminado! Bom trabalho', '¡Terminado! Buen trabajo', 'Done! Good work'],
+  nRestEnd: ['Descanso terminado: próxima série', 'Descanso terminado: próxima serie', 'Rest over: next set'],
+  xSerie: ['Série', 'Serie', 'Set'],
+  pcT: ['Lineout e chute', 'Lineout y pateo', 'Lineout and kicking'],
+  pcTx: ['Marque cada arremesso de lineout e cada chute aos postes, no treino ou no jogo.', 'Marcá cada lanzamiento de lineout y cada patada a los palos, en el entreno o en el partido.', 'Log every lineout throw and every kick at goal, in training or matches.'],
+  pcLo: ['Lineout', 'Lineout', 'Lineout'],
+  pcPk: ['Chute aos postes', 'Patada a los palos', 'Kick at goal'],
+  pcOk: ['Certo', 'Bien', 'Good'],
+  pcKo: ['Errado', 'Mal', 'Miss'],
+  pcUndo: ['Desfazer o último', 'Deshacer el último', 'Undo last'],
+  pcToday: ['Hoje', 'Hoy', 'Today'],
+  pcThrows: ['lançamentos', 'lanzamientos', 'throws'],
+  pcHits: ['acertos', 'aciertos', 'hits'],
+  pcIn: ['em', 'en', 'in'],
+  pcGoal: ['Meta da série:', 'Meta de la serie:', 'Set goal:'],
+  pcGt: ['lançamentos (ver a %)', 'lanzamientos (ver el %)', 'throws (see %)'],
+  pcGa: ['até acertar', 'hasta acertar', 'until hits'],
+  pcEnd: ['Terminar a série agora', 'Terminar la serie ahora', 'End set now'],
+  pcTeam: ['Acertos dos últimos 30 dias', 'Aciertos de los últimos 30 días', 'Accuracy, last 30 days'],
+  rmT: ['Lembretes', 'Recordatorios', 'Reminders'],
+  rmTx: ['Avisos no celular para não esquecer os registros.', 'Avisos en el celular para no olvidar los registros.', 'Phone reminders so you don’t forget to log.'],
+  rmW: ['Bem-estar de manhã', 'Bienestar a la mañana', 'Morning wellness'],
+  rmR: ['Nota de esforço do treino', 'Nota de esfuerzo del entreno', 'Session effort rating'],
+  rmM: ['Pós-jogo (dias em que estou convocado, 20h)', 'Post partido (días en que estoy convocado, 20 h)', 'Post-match (days I’m selected, 8 pm)'],
+  rmWT: ['Bom dia! Como você está?', '¡Buen día! ¿Cómo estás?', 'Good morning! How are you?'],
+  rmWB: ['Preencha o bem-estar de hoje no CURDA Gym.', 'Completá el bienestar de hoy en CURDA Gym.', 'Fill in today’s wellness in CURDA Gym.'],
+  rmRT: ['Treinou hoje?', '¿Entrenaste hoy?', 'Trained today?'],
+  rmRB: ['Dê a nota de esforço e os minutos do treino.', 'Poné la nota de esfuerzo y los minutos del entreno.', 'Rate your effort and minutes.'],
+  rmMT: ['Pós-jogo', 'Post partido', 'Post-match'],
+  rmMB: ['Conte como foi o jogo: minutos, esforço e dores.', 'Contá cómo fue el partido: minutos, esfuerzo y dolores.', 'Log the match: minutes, effort and pain.'],
+  rmDenied: ['Ative as notificações do CURDA Gym nos Ajustes do iPhone.', 'Activá las notificaciones de CURDA Gym en Ajustes del iPhone.', 'Turn on CURDA Gym notifications in iPhone Settings.'],
+  bioOnTx: ['ativado', 'activado', 'on'],
+  bioOffTx: ['desativado (é oferecido ao entrar com a senha)', 'desactivado (se ofrece al entrar con la contraseña)', 'off (offered when you sign in with your password)'],
+  bioOffB: ['Desativar Face ID', 'Desactivar Face ID', 'Turn off Face ID'],
   delAcct: ['Apagar minha conta', 'Eliminar mi cuenta', 'Delete my account'],
   delConf: ['Apagar sua conta e todos os seus dados (perfil, treinos, cargas, pós-jogo, nutrição)? Não dá para desfazer.', '¿Eliminar tu cuenta y todos tus datos (perfil, entrenos, cargas, post partido, nutrición)? No se puede deshacer.', 'Delete your account and all your data (profile, sessions, loads, post-match, nutrition)? This cannot be undone.'],
   delOk: ['Conta apagada.', 'Cuenta eliminada.', 'Account deleted.'],
@@ -1652,6 +1692,7 @@ let realWeek = weekOf(TODAY);
 /* ---------- estado e gravação ---------- */
 const LS = 'curda-app-v1';
 let S = { cfg: {}, d: {} };
+const NAT = window.__nat || {};
 try { const j = JSON.parse(localStorage.getItem(LS) || 'null'); if (j && j.d) S = j; } catch (e) {}
 const NAVL = (navigator.language || 'pt').slice(0, 2);
 LANG = ['pt', 'es', 'en'].includes(S.cfg.lang) ? S.cfg.lang : window.__defLang || (['es', 'en'].includes(NAVL) ? NAVL : 'pt');
@@ -1689,7 +1730,7 @@ function persist(k) {
     else { body = S.d[k]; ref = db.collection('team/all/' + uid).doc('d-' + k); }
     if (!body) return;
     body.u = Date.now();
-    chains[k] = (chains[k] || Promise.resolve()).then(() => ref.set(JSON.parse(JSON.stringify(body)))).then(() => setCloud('nuvem')).catch(e => { setCloud(e && e.code === 'quota_exceeded' ? 'cheio' : 'local'); });
+    chains[k] = (chains[k] || Promise.resolve()).then(() => ref.set(JSON.parse(JSON.stringify(body)))).then(() => { setCloud('nuvem'); if (S.pend && S.pend[k]) { delete S.pend[k]; saveLocal(); } }).catch(e => { setCloud(e && e.code === 'quota_exceeded' ? 'cheio' : 'local'); (S.pend = S.pend || {})[k] = 1; saveLocal(); });
   }, k === 'prof' || k === 'plan' ? 50 : 900);
 }
 let SUBJ = null;
@@ -1700,6 +1741,18 @@ function saveFor(p, k, body) {
 }
 function withSubj(p, fn) { const c0 = S.comp, n0 = S.nutri; S.comp = p.comp; S.nutri = p.nutri; SUBJ = p; try { return fn(); } finally { p.comp = S.comp; p.nutri = S.nutri; S.comp = c0; S.nutri = n0; SUBJ = null; } }
 function setCloud(c) { cloud = c; const el = $('#sync'); if (el) el.textContent = c === 'nuvem' ? U('saved') : c === 'cheio' ? '!' : U('savedLocal'); }
+function remSync() {
+  if (!NAT.on || !NAT.schedule) return;
+  const rm = S.cfg.rem || {}, ids = Array.from({ length: 20 }, (_, i) => 100 + i), list = [];
+  const hm = v => { const [a, b] = String(v).split(':'); return { hour: +a || 0, minute: +b || 0 }; };
+  if (rm.w) list.push({ id: 100, title: U('rmWT'), body: U('rmWB'), schedule: { on: hm(rm.w), allowWhileIdle: true } });
+  if (rm.r) list.push({ id: 101, title: U('rmRT'), body: U('rmRB'), schedule: { on: hm(rm.r), allowWhileIdle: true } });
+  if (rm.m) { let i = 0; for (const d of Object.keys(S.pub || {}).sort()) { if (d < TODAY || i >= 10) continue; if ((S.pub[d].teams || []).some(t => (t.s || []).some(x => x.id === uid))) { const at = parse(d); at.setHours(20, 0, 0, 0); if (at > new Date()) list.push({ id: 110 + i++, title: U('rmMT'), body: U('rmMB'), schedule: { at, allowWhileIdle: true } }); } } }
+  NAT.cancel(ids).then(() => NAT.schedule(list));
+}
+function flushPend() { if (!db || !uid || !S.pend) return; for (const k of Object.keys(S.pend)) persist(k); }
+window.addEventListener('online', flushPend);
+if (NAT.on) NAT.onFront = () => { if (navigator.onLine) flushPend(); };
 const withTime = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r('t'), 10000))]);
 (async () => {
   await 0;
@@ -1711,6 +1764,7 @@ const withTime = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(
     if (!db || !uid) { db = null; throw 0; }
     try { isOwn = !!(await user.isOwner()); } catch (e) { isOwn = false; }
     if (S.uid && S.uid !== uid) S = { cfg: { lang: S.cfg.lang }, d: {} };
+    if (navigator.onLine === false) throw 0;
     S.uid = uid; S.own = isOwn;
     const [legacy, mine, ros, pubs, agp, mur] = await withTime(Promise.all([
       db.collection('data/users/' + uid).get().catch(() => ({ docs: [] })),
@@ -1744,7 +1798,7 @@ const withTime = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(
     boot();
     // envia para a pasta da equipe o que ainda não está lá (dias antigos e deste aparelho)
     for (const k in S.d) if (!inTeam.has('d-' + k) && Object.keys(S.d[k].t || {}).length + Object.keys(S.d[k].n || {}).length + (S.d[k].borg != null ? 1 : 0) > 0) persist(k);
-    setCloud('nuvem');
+    setCloud('nuvem'); flushPend(); remSync();
   } catch (e) {
     if (db && uid) { setCloud('local'); }
     else { db = null; isOwn = true; if (!S.prof) S.prof = JSON.parse(JSON.stringify(FABIO)); }
@@ -1762,10 +1816,10 @@ function beep(f = 880, d = .14, v = .35) {
 let esV = null;
 function say(t) { if (S.cfg.voz === false || !window.speechSynthesis) return; try { const ss = speechSynthesis; if (!esV) { const vs = ss.getVoices(); esV = vs.find(v => /^es[-_](AR|PY|UY|419|US|MX)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; } const u = new SpeechSynthesisUtterance(t); u.lang = esV ? esV.lang : 'es-ES'; if (esV) u.voice = esV; u.rate = 1.1; u.volume = 1; ss.cancel(); ss.speak(u); } catch (e) {} }
 if (window.speechSynthesis) try { speechSynthesis.onvoiceschanged = () => { esV = null; }; } catch (e) {}
-const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const vib = p => { if (NAT.vib) return NAT.vib(p); try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 document.addEventListener('pointerdown', audio, { once: true });
 let wake = null;
-async function keepAwake(on) { try { if (on && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } else if (!on && wake) { await wake.release(); wake = null; } } catch (e) {} }
+async function keepAwake(on) { if (NAT.awake) return NAT.awake(on); try { if (on && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } else if (!on && wake) { await wake.release(); wake = null; } } catch (e) {} }
 
 /* ---------- navegação ---------- */
 const VIEWS = ['treino', 'cronometro', 'nutricao', 'equipe', 'escala', 'perfil', 'carregando'];
@@ -2028,8 +2082,43 @@ function renderTreino() {
       <button class="btn done-b" data-done aria-pressed="${!!D.done}">${D.done ? U('done') : U('markDone')}</button>
       ${P.builtin ? `<p class="mini">${U('rules')}</p>` : P.notes ? `<p class="mini">${esc(P.notes)}</p>` : ''}</section>`;
   }
+  h += `<div id="prec">${precHTML(dk)}</div>`;
   $('#v-treino').innerHTML = h;
   FIG.mount($('#v-treino'));
+}
+/* ---------- lineout e pateo: acertos e erros ---------- */
+const PRECK = ['lo', 'pk'];
+function precSum(days, from, to) { const o = { lo: [0, 0], pk: [0, 0] }; for (const k in days || {}) { if (k < from || k > to) continue; const pr = (days[k] || {}).prec; if (!pr) continue; for (const c of PRECK) { const hh = (pr[c] || {}).h || []; o[c][0] += hh.filter(Boolean).length; o[c][1] += hh.length; } } return o; }
+const pct = a => a[1] ? Math.round(100 * a[0] / a[1]) + '%' : '–';
+function precHTML(dk) {
+  const D = day(dk), pr = D.prec || {}, posns = (S.prof && S.prof.posns) || [];
+  const open = S.cfg.prec || posns.includes(2) || PRECK.some(c => ((pr[c] || {}).h || []).length);
+  if (!open) return `<button class="btn precb" data-precopen>🎯 ${U('pcT')}</button>`;
+  const m = precSum(S.d, addDays(dk, -29), dk), y = precSum(S.d, dk.slice(0, 4) + '-01-01', dk);
+  const row = c => { const x = pr[c] || {}, hh = x.h || [], ok = hh.filter(Boolean).length, g = x.g;
+    let gh = '';
+    if (g) { const sl = hh.slice(g.from), so = sl.filter(Boolean).length; gh = `<p class="pcg">🎯 ${g.k === 't' ? `${sl.length}/${g.n} ${U('pcThrows')} · ${so} ${U('pcHits')} (${pct([so, sl.length])})` : `${so}/${g.n} ${U('pcHits')} · ${sl.length} ${U('pcThrows')} (${pct([so, sl.length])})`}</p><div class="pcbar"><i style="width:${Math.min(100, 100 * (g.k === 't' ? sl.length : so) / g.n)}%"></i></div><button class="lnk" data-precend="${c}">${U('pcEnd')}</button>`; }
+    else gh = `<div class="pcm"><span class="mini">${U('pcGoal')}</span><input type="number" inputmode="numeric" min="1" value="${x.lastN || 100}" data-precn="${c}" aria-label="${U('pcGoal')}"><button class="btn" data-precg="${c}:t">${U('pcGt')}</button><button class="btn" data-precg="${c}:a">${U('pcGa')}</button></div>`;
+    const dn = (x.done || []).map(r => `<li>${r.k === 't' ? `${r.n} ${U('pcThrows')} → <b>${pct([r.ok, r.tot])}</b> (${r.ok} ${U('pcHits')})` : `${r.n} ${U('pcHits')} ${U('pcIn')} <b>${r.tot}</b> ${U('pcThrows')} (${pct([r.ok, r.tot])})`}</li>`).join('');
+    return `<div class="pcr"><p><b>${U(c === 'lo' ? 'pcLo' : 'pcPk')}</b> <span class="mini">${U('pcToday')}: <b>${ok}/${hh.length}</b> ${hh.length ? '(' + pct([ok, hh.length]) + ')' : ''} · 30 d: ${pct(m[c])} · ${dk.slice(0, 4)}: ${pct(y[c])}</span></p>${gh}
+    <div class="pcb"><button class="btn pri" data-prec="${c}:1">✓ ${U('pcOk')}</button><button class="btn" data-prec="${c}:0">✗ ${U('pcKo')}</button><button class="btn" data-prec="${c}:u" aria-label="${U('pcUndo')}" ${hh.length && (!g || hh.length > g.from) ? '' : 'disabled'}>↺</button></div>${dn ? `<ul class="pcd">${dn}</ul>` : ''}</div>`; };
+  return `<section class="card prec"><h3>🎯 ${U('pcT')}</h3><p class="mini">${U('pcTx')}</p>${row('lo')}${row('pk')}</section>`;
+}
+$('#v-treino').addEventListener('click', e => {
+  const t = e.target.closest('[data-prec],[data-precopen],[data-precg],[data-precend]'); if (!t) return; e.stopPropagation();
+  const dk = dateOf(selW, selDow), D = day(dk), pr = D.prec = D.prec || {}, X = c => pr[c] = pr[c] || { h: [] };
+  const fin = (x, auto) => { const g = x.g, sl = x.h.slice(g.from), r = { k: g.k, n: g.n, ok: sl.filter(Boolean).length, tot: sl.length }; delete x.g; if (r.tot) { (x.done = x.done || []).push(r); if (auto) { vib([300, 120, 300]); beep(988, .12); setTimeout(() => beep(1319, .3), 140); toast('🎯 ' + (r.k === 't' ? `${r.n} ${U('pcThrows')}: ${pct([r.ok, r.tot])}` : `${r.n} ${U('pcHits')} ${U('pcIn')} ${r.tot} ${U('pcThrows')}`)); } } };
+  if (t.dataset.precopen != null) { S.cfg.prec = 1; persist('cfg'); }
+  else if (t.dataset.precg) { const [c, k] = t.dataset.precg.split(':'), x = X(c), n = Math.max(1, Math.round(+(($(`[data-precn="${c}"]`) || {}).value) || 100)); x.g = { k, n, from: x.h.length }; x.lastN = n; persist(dk); }
+  else if (t.dataset.precend) { const x = X(t.dataset.precend); if (x.g) fin(x); persist(dk); }
+  else { const [c, v] = t.dataset.prec.split(':'), x = X(c); if (v === 'u') x.h.pop(); else { x.h.push(+v); vib(v === '1' ? 30 : [60]); if (x.g) { const sl = x.h.slice(x.g.from); if ((x.g.k === 't' ? sl.length : sl.filter(Boolean).length) >= x.g.n) fin(x, true); } } persist(dk); }
+  const el = $('#prec'); if (el) el.innerHTML = precHTML(dk);
+}, true);
+function precTeamHTML() {
+  if (SPEC() || !TEAM || !TEAM.length) return '';
+  const from = addDays(TODAY, -29), ls = TEAM.map(p => ({ p, s: precSum(p.days, from, TODAY) })).filter(x => x.s.lo[1] || x.s.pk[1]);
+  if (!ls.length) return '';
+  return `<details class="card rk"><summary><span>🎯 <b>${U('pcT')}</b></span><small>${U('pcTeam')}</small></summary><ul>${ls.map(x => `<li><b>${esc(x.p.name || '–')}</b> <small>${x.s.lo[1] ? `${U('pcLo')} ${x.s.lo[0]}/${x.s.lo[1]} (${pct(x.s.lo)})` : ''}${x.s.lo[1] && x.s.pk[1] ? ' · ' : ''}${x.s.pk[1] ? `${U('pcPk')} ${x.s.pk[0]}/${x.s.pk[1]} (${pct(x.s.pk)})` : ''}</small></li>`).join('')}</ul></details>`;
 }
 function hrHTML(D) {
   const hr = D.hr || {};
@@ -2171,7 +2260,7 @@ $('#v-treino').addEventListener('change', e => {
 
 /* ---------- descanso entre séries ---------- */
 let restEnd = 0, restIv = 0, restTot = 0;
-function startRest(sec) { restTot = sec; restEnd = Date.now() + sec * 1000; $('#rest').hidden = false; clearInterval(restIv); restIv = setInterval(tickRest, 200); tickRest(); }
+function startRest(sec) { if (NAT.perm) NAT.perm(true); restTot = sec; restEnd = Date.now() + sec * 1000; $('#rest').hidden = false; clearInterval(restIv); restIv = setInterval(tickRest, 200); tickRest(); }
 function tickRest() {
   const left = Math.ceil((restEnd - Date.now()) / 1000);
   const el = $('#rest');
@@ -2183,6 +2272,12 @@ function tickRest() {
 }
 $('#rest').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.add) { restEnd += 15000; restTot += 15; tickRest(); } else { clearInterval(restIv); $('#rest').hidden = true; } });
 
+if (NAT.onBg) NAT.onBg(() => {
+  const ev = [];
+  if (restIv && restEnd > Date.now()) ev.push({ at: restEnd, title: U('nRestEnd') });
+  if (T.run) { let at = T.end; for (let i = T.i + 1; i < T.ph.length; i++) { const p = T.ph[i]; if (p.k === 'work') ev.push({ at, title: U('nWork'), body: (T.cfg.sets ? U('xSerie') + ' ' + p.s + ' · ' : '') + p.r + '/' + T.cfg.rounds }); else if (p.k === 'rest') ev.push({ at, title: U('nRest'), body: mmss(p.d) }); at += p.d * 1000; } ev.push({ at, title: U('nEnd') }); }
+  return ev.sort((a, b) => a.at - b.at);
+});
 /* ================= CRONÔMETRO ================= */
 let T = { cfg: TIMERS.int15, key: 'int15', ph: [], i: 0, end: 0, run: false, left: 0, iv: 0 };
 function build(c) {
@@ -2212,14 +2307,14 @@ function tick() {
   while (left <= 0) {
     T.i++;
     if (T.i >= T.ph.length) { stopTimer(); beep(880, .25); setTimeout(() => beep(1175, .6), 300); say('¡Terminado! Buen trabajo'); vib([500, 150, 500]); T.fin = true; renderTimer(); return; }
-    T.end += T.ph[T.i].d * 1000; left = (T.end - now) / 1000; phaseStart();
+    T.end += T.ph[T.i].d * 1000; left = (T.end - now) / 1000; if (left > 0) phaseStart();
   }
   const p = T.ph[T.i], s = Math.ceil(left);
   if (s <= 3 && s >= 1 && s !== T.lastS && p.k !== 'wait' && p.d > 4) { if (S.cfg.voz === false || !window.speechSynthesis) beep(740, .09); else say(['uno', 'dos', 'tres'][s - 1]); }
   T.lastS = s; T.left = left;
   paintTimer();
 }
-function startTimer() { audio(); if (T.i === 0 && !T.run) say(T.ph[0] && T.ph[0].k === 'prep' ? 'Preparados' : '¡Vamos!'); if (T.fin) { T.fin = false; T.ph = build(T.cfg); T.i = 0; T.left = T.ph[0].d; } T.end = Date.now() + T.left * 1000; T.run = true; clearInterval(T.iv); T.iv = setInterval(tick, 100); keepAwake(true); renderTimer(); }
+function startTimer() { audio(); if (NAT.perm) NAT.perm(true); if (T.i === 0 && !T.run) say(T.ph[0] && T.ph[0].k === 'prep' ? 'Preparados' : '¡Vamos!'); if (T.fin) { T.fin = false; T.ph = build(T.cfg); T.i = 0; T.left = T.ph[0].d; } T.end = Date.now() + T.left * 1000; T.run = true; clearInterval(T.iv); T.iv = setInterval(tick, 100); keepAwake(true); renderTimer(); }
 function pauseTimer() { T.run = false; clearInterval(T.iv); T.left = (T.end - Date.now()) / 1000; keepAwake(false); renderTimer(); }
 function stopTimer(silent) { T.run = false; clearInterval(T.iv); keepAwake(false); if (!silent) { } }
 function paintTimer() {
@@ -2784,9 +2879,10 @@ async function nutriFile(pid, name, type, b, src) {
   o.data = await toDataURL(b); return o;
 }
 function openNF(f) {
+  if (f.sp && window.__store && NAT.open) { window.__store.url(f.sp).then(u => NAT.open(u)).catch(() => toast(U('stFail'))); return; }
   if (f.sp && window.__store) { const w = window.open('', '_blank'); window.__store.url(f.sp).then(u => { if (w) w.location.href = u; else location.href = u; }).catch(() => { if (w) w.close(); toast(U('stFail')); }); return; }
   try { const [h, b64] = f.data.split(','); const bin = atob(b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-    const url = URL.createObjectURL(new Blob([u8], { type: f.type })); const w = window.open(url, '_blank'); if (!w) location.href = url; } catch (e) {}
+    const url = URL.createObjectURL(new Blob([u8], { type: f.type })); if (NAT.view) { NAT.view(url, f.type); return; } const w = window.open(url, '_blank'); if (!w) location.href = url; } catch (e) {}
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-nf]'); if (!b) return; e.preventDefault(); e.stopPropagation();
@@ -3024,6 +3120,12 @@ function renderPerfil() {
   }
   if (p) h += `<p class="mini">${window.__noAI ? U('shareTx2') : U('shareTx')}</p>`;
   if (window.__logout) h += `<p class="mini">${esc(window.__email || '')}</p><button class="btn" data-logout>${U('logout')}</button>`;
+  if (NAT.on && p) { const rm = S.cfg.rem || {}, bio = window.__bio;
+    h += `<section class="card rem"><h3>🔔 ${U('rmT')}</h3><p class="mini">${U('rmTx')}</p>
+      <label class="rmr"><input type="checkbox" data-rem="w" ${rm.w ? 'checked' : ''}> <span>${U('rmW')}</span> <input type="time" data-remt="w" value="${rm.w || '08:00'}"></label>
+      <label class="rmr"><input type="checkbox" data-rem="r" ${rm.r ? 'checked' : ''}> <span>${U('rmR')}</span> <input type="time" data-remt="r" value="${rm.r || '21:00'}"></label>
+      <label class="rmr"><input type="checkbox" data-rem="m" ${rm.m ? 'checked' : ''}> <span>${U('rmM')}</span></label>
+      ${bio && bio.avail ? `<p class="mini">🔒 Face ID: <b>${bio.on() ? U('bioOnTx') : U('bioOffTx')}</b></p>${bio.on() ? `<button class="btn" data-biooff>${U('bioOffB')}</button>` : ''}` : ''}</section>`; }
   if (window.__priv) h += `<p class="mini"><a href="${window.__priv}" target="_blank" rel="noopener" style="color:var(--mut)">${U('priv')}</a></p>`;
   if (window.__delAcct) h += `<button class="btn" data-delacct style="color:var(--warn)">${U('delAcct')}</button>`;
   el.innerHTML = h;
@@ -3036,6 +3138,7 @@ $('#v-perfil').addEventListener('click', e => {
   if (t.dataset.pfpos) { const o = S.prof || PF, n = +t.dataset.pfpos, c = o.posns || []; if (!S.prof) { PF.name = ($('[data-pf=name]') || {}).value || PF.name; PF.pos = ($('[data-pf=pos]') || {}).value || PF.pos; } o.posns = c.includes(n) ? c.filter(x => x !== n) : [...c, n].sort((a, b) => a - b); if (S.prof) persist('prof'); renderPerfil(); return; }
   if (tapeClick(t)) return;
   if (t.dataset.logout != null) { window.__logout(); return; }
+  if (t.dataset.biooff != null) { window.__bio.off().then(() => renderPerfil()); return; }
   if (t.dataset.delacct != null) { if (!confirm(U('delConf'))) return; t.disabled = true; window.__delAcct().then(r => { if (r === 'ok') { alert(U('delOk')); location.reload(); } else { t.disabled = false; alert(r === 'admin' ? U('delAdmin') : U('delErr')); } }).catch(() => { t.disabled = false; alert(U('delErr')); }); return; }
   if (cmClick(t)) return;
   if (t.dataset.impopen != null) { PICK = false; IMP.open = true; IMP.files = []; IMP.msg = ''; renderPerfil(); return; }
@@ -3055,6 +3158,11 @@ $('#v-perfil').addEventListener('click', e => {
 });
 $('#v-equipe').addEventListener('change', e => { const t = e.target; if (t.dataset.nutfilesx != null) { const sp = TEAM && TEAM.find(x => x.id === eqSel); if (sp) addNutriFor(sp, [...t.files]); t.value = ''; } });
 $('#v-perfil').addEventListener('change', e => {
+  const rt = e.target.closest('[data-rem],[data-remt]');
+  if (rt) { const rm = S.cfg.rem = S.cfg.rem || {}, k = rt.dataset.rem || rt.dataset.remt;
+    if (rt.dataset.rem) { const tv = ($(`[data-remt="${k}"]`) || {}).value; rm[k] = rt.checked ? (k === 'm' ? 1 : tv || (k === 'w' ? '08:00' : '21:00')) : 0; }
+    else if (rm[k]) rm[k] = rt.value;
+    persist('cfg'); if (rt.checked !== false && NAT.perm) NAT.perm(true).then(ok => { if (!ok && rt.dataset.rem && rt.checked) toast(U('rmDenied')); remSync(); }); else remSync(); return; }
   const t = e.target;
   if (t.dataset.nutfiles != null) { addNutri([...t.files]); t.value = ''; return; }
   if (t.dataset.impfiles != null) { IMP.files.push(...t.files); IMP.msg = [...t.files].some(f => /\.(pdf|xls|numbers)$/i.test(f.name)) ? U('impPdf') : ''; renderPerfil(); return; }
@@ -3149,7 +3257,7 @@ function renderEquipe() {
   h += muralCardHTML();
   if (SPEC()) h += weekCardHTML();
   if (SPEC() === 'kine') h += KAL + tapesDayHTML();
-  h += rankHTML() + nofigHTML();
+  h += rankHTML() + precTeamHTML() + nofigHTML();
   if (!TEAM.length) h += `<p class="note">${U('eqEmpty')}</p>`;
   h += TEAM.map(p => { const ks = Object.keys(p.days); const wk = ks.filter(k => k >= wk0 && k < addDays(wk0, 7)); const ua = wk.reduce((a, k) => a + (uaOf(p.days[k]) || 0), 0); const ses = wk.filter(k => p.days[k].done || p.days[k].borg != null).length; const last = ks.filter(k => { const D = p.days[k]; return D.done || D.borg != null || Object.keys(D.t || {}).length; }).sort().pop();
     const ac = acwrOf(p.days), wbK = Object.keys(p.days).filter(k => k <= TODAY && k > addDays(TODAY, -3) && wbSum(p.days[k].wb) != null).sort().pop(), wbT = wbK ? p.days[wbK].wb : null;
@@ -3419,6 +3527,58 @@ setCloud(cloud);
 };
 </script>
 <script>
+/* ===== CURDA Gym · recursos do iPhone/Android (Capacitor). No site (navegador) nada disto roda. ===== */
+(function () {
+  const C = window.Capacitor, on = !!(C && C.isNativePlatform && C.isNativePlatform());
+  const N = window.__nat = { on };
+  if (!on) return;
+  const P = C.Plugins || {}, nop = () => {};
+  document.documentElement.classList.add('nat');
+
+  // vibração de verdade (o iPhone não tem navigator.vibrate)
+  N.vib = p => { const H = P.Haptics; if (!H) return; const a = Array.isArray(p) ? p : [p]; let t = 0;
+    a.forEach((v, i) => { if (i % 2 === 0) setTimeout(() => (v >= 250 ? H.notification({ type: 'WARNING' }) : H.impact({ style: v >= 100 ? 'HEAVY' : 'MEDIUM' })).catch(nop), t); t += v; }); };
+
+  // tela sempre acesa durante o cronômetro
+  N.awake = keep => { const K = P.KeepAwake; if (K) (keep ? K.keepAwake() : K.allowSleep()).catch(nop); };
+
+  // notificações locais (avisos do próprio celular; não precisam de servidor)
+  const L = () => P.LocalNotifications;
+  N.perm = async ask => { try { const l = L(); if (!l) return false; let r = await l.checkPermissions(); if (r.display !== 'granted' && ask) r = await l.requestPermissions(); return r.display === 'granted'; } catch (e) { return false; } };
+  N.cancel = async ids => { try { if (L() && ids.length) await L().cancel({ notifications: ids.map(id => ({ id })) }); } catch (e) {} };
+  N.schedule = async list => { try { if (L() && list.length && await N.perm(false)) await L().schedule({ notifications: list }); } catch (e) {} };
+
+  // cronômetro com o app fechado: agenda um aviso para cada troca de fase (ids 9000–9059)
+  const BG = Array.from({ length: 60 }, (_, i) => 9000 + i);
+  N.bgSet = evs => N.cancel(BG).then(() => N.schedule(evs.filter(e => e.at > Date.now() + 500).slice(0, 60).map((e, i) => ({ id: 9000 + i, title: e.title, body: e.body || '', schedule: { at: new Date(e.at), allowWhileIdle: true } }))));
+  N.bgClear = () => N.cancel(BG);
+  let bgFn = null; N.onBg = fn => { bgFn = fn; };
+  const vis = hidden => { if (hidden) { if (bgFn) { const evs = bgFn(); if (evs && evs.length) N.bgSet(evs); } } else { N.bgClear(); if (N.onFront) N.onFront(); } };
+  document.addEventListener('visibilitychange', () => vis(document.hidden));
+  try { if (P.App) P.App.addListener('appStateChange', st => vis(!st.isActive)); } catch (e) {}
+
+  // abrir PDF/foto dentro do app
+  N.open = url => { if (P.Browser) P.Browser.open({ url }).catch(() => { location.href = url; }); else location.href = url; };
+  N.view = (url, type) => {
+    const d = document.createElement('div'); d.className = 'natv';
+    d.innerHTML = `<button aria-label="Cerrar">✕</button>${/^image\//.test(type) ? `<img src="${url}" alt="">` : `<iframe src="${url}" title="PDF"></iframe>`}`;
+    d.querySelector('button').onclick = () => { d.remove(); try { URL.revokeObjectURL(url); } catch (e) {} };
+    document.body.appendChild(d);
+  };
+
+  // Face ID / Touch ID (a senha fica guardada no chaveiro do iPhone, protegida pela biometria)
+  const B = () => P.NativeBiometric, SRV = 'com.curda.gym';
+  N.bioAvail = async () => { try { const r = await B().isAvailable(); return !!(r && r.isAvailable); } catch (e) { return false; } };
+  N.bioSave = async (u, p) => { try { await B().setCredentials({ username: u, password: p, server: SRV }); localStorage.setItem('curda-bio', '1'); return true; } catch (e) { return false; } };
+  N.bioGet = async reason => { try { await B().verifyIdentity({ reason, title: 'CURDA Gym' }); return await B().getCredentials({ server: SRV }); } catch (e) { return null; } };
+  N.bioOff = async () => { try { localStorage.setItem('curda-bio', 'no'); await B().deleteCredentials({ server: SRV }); } catch (e) {} };
+  N.bioOn = () => { try { return localStorage.getItem('curda-bio') === '1'; } catch (e) { return false; } };
+
+  const css = document.createElement('style');
+  css.textContent = '.natv{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}.natv button{align-self:flex-end;margin:8px 12px;font-size:22px;background:none;border:0;color:#fff;padding:8px 12px}.natv img{max-width:100%;max-height:calc(100% - 60px);margin:auto;object-fit:contain}.natv iframe{flex:1;border:0;background:#fff;width:100%}';
+  document.head.appendChild(css);
+})();
+
 // No app das lojas (Capacitor) a página roda em capacitor://localhost; links de e-mail e convites apontam sempre para o site.
 const SITE = (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) ? 'https://holdbtcever.github.io/curda-gym/' : location.origin + location.pathname;
 window.__priv = 'https://holdbtcever.github.io/curda-gym/privacidade.html';
@@ -3428,11 +3588,14 @@ window.__noAI = true;
 window.__defLang = 'es';
 window.__nutriUp = true;
 (function () {
+  const NAT0 = window.__nat || {};
+  if (NAT0.on) { window.__bio = { avail: false, on: NAT0.bioOn, off: NAT0.bioOff }; NAT0.bioAvail().then(a => { window.__bio.avail = a; }); }
   const $ = s => document.querySelector(s);
   const L = () => { const l = (localStorage.getItem('curda-lang') || 'es').slice(0, 2); return l === 'es' ? 1 : l === 'en' ? 2 : 0; };
   const T = {
     t: ['Entre na sua conta', 'Entrá a tu cuenta', 'Sign in'], email: ['E-mail', 'E-mail', 'Email'], pass: ['Senha', 'Contraseña', 'Password'],
     in: ['Entrar', 'Entrar', 'Sign in'], up: ['Criar conta', 'Crear cuenta', 'Create account'], toUp: ['Primeira vez? Criar conta', '¿Primera vez? Crear cuenta', 'First time? Create account'], toIn: ['Já tenho conta', 'Ya tengo cuenta', 'I have an account'],
+    bioAsk: ['Usar Face ID para entrar da próxima vez?', '¿Usar Face ID para entrar la próxima vez?', 'Use Face ID to sign in next time?'], bioB: ['Entrar com Face ID', 'Entrar con Face ID', 'Sign in with Face ID'], bioWhy: ['Entrar no CURDA Gym', 'Entrar a CURDA Gym', 'Sign in to CURDA Gym'],
     priv: ['Política de privacidade', 'Política de privacidad', 'Privacy policy'],
     forgot: ['Esqueci a senha', 'Olvidé la contraseña', 'Forgot password'], sent: ['Enviamos um e-mail para trocar a senha.', 'Te mandamos un e-mail para cambiar la contraseña.', 'We sent you an email to reset your password.'],
     bad: ['E-mail ou senha errados.', 'E-mail o contraseña incorrectos.', 'Wrong email or password.'], short: ['A senha precisa de pelo menos 6 caracteres.', 'La contraseña necesita al menos 6 caracteres.', 'Password needs at least 6 characters.'],
@@ -3457,11 +3620,12 @@ window.__nutriUp = true;
       <form id="lgf">${reset ? `<label>${t('newp')}<input name="p" type="password" autocomplete="new-password" required minlength="6"></label><button class="btn pri">${t('save')}</button>` :
       `<label>${t('email')}<input name="e" type="email" autocomplete="email" required></label><label>${t('pass')}<input name="p" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}" required minlength="6"></label>
       <button class="btn pri">${mode === 'up' ? t('up') : t('in')}</button>`}</form>
-      ${reset ? '' : `<button class="lnk" data-m="${mode === 'up' ? 'in' : 'up'}">${mode === 'up' ? t('toIn') : t('toUp')}</button>${mode === 'in' ? `<button class="lnk" data-m="forgot">${t('forgot')}</button>` : ''}`}
+      ${reset ? '' : `<button class="lnk" data-m="${mode === 'up' ? 'in' : 'up'}">${mode === 'up' ? t('toIn') : t('toUp')}</button>${mode === 'in' ? `<button class="lnk" data-m="forgot">${t('forgot')}</button>` : ''}${mode === 'in' && NAT0.on && NAT0.bioOn() ? `<button class="btn" data-m="bio">🔒 ${t('bioB')}</button>` : ''}`}
       <p class="lgm" role="status">${msg || (invTok() ? t('inv') : '')}</p><a class="lnk" href="${window.__priv}" target="_blank" rel="noopener">${t('priv')}</a></div>`;
   }
   document.addEventListener('click', async e => {
     const b = e.target.closest('#login [data-m]'); if (!b) return;
+    if (b.dataset.m === 'bio') { const c = await NAT0.bioGet(t('bioWhy')); if (!c) return; const { data, error } = await sb.auth.signInWithPassword({ email: c.username, password: c.password }); if (error) { await NAT0.bioOff(); form(t('bad')); return; } go(data.session); return; }
     if (b.dataset.m === 'forgot') { const em = $('#lgf [name=e]').value.trim(); if (!em) { $('#lgf [name=e]').focus(); return; } const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: SITE }); form(error ? t('err') : t('sent')); return; }
     mode = b.dataset.m; form();
   });
@@ -3472,8 +3636,9 @@ window.__nutriUp = true;
     const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = '…';
     if (location.hash.includes('type=recovery') || mode === 'reset') { const { error } = await sb.auth.updateUser({ password: pw }); if (error) { form(t('err')); return; } history.replaceState(null, '', location.pathname); mode = 'in'; const { data } = await sb.auth.getSession(); if (data.session) go(data.session); return; }
     if (mode === 'up') { const { data, error } = await sb.auth.signUp({ email: em, password: pw }); if (error) { form(error.message); return; } if (data.session) go(data.session); else { mode = 'in'; form(t('confirm')); } return; }
-    const { data, error } = await sb.auth.signInWithPassword({ email: em, password: pw }); if (error) { form(t('bad')); return; } go(data.session);
+    const { data, error } = await sb.auth.signInWithPassword({ email: em, password: pw }); if (error) { form(t('bad')); return; } await bioOffer(em, pw); go(data.session);
   });
+  async function bioOffer(em, pw) { try { if (!NAT0.on || localStorage.getItem('curda-bio') || !(await NAT0.bioAvail())) return; if (confirm(t('bioAsk'))) await NAT0.bioSave(em, pw); else localStorage.setItem('curda-bio', 'no'); } catch (e) {} }
   async function go(session) {
     if (started) return; started = true;
     $('#login').hidden = true;
@@ -3513,13 +3678,13 @@ window.__nutriUp = true;
     window.__delAcct = async () => {
       try { const { data: fl } = await sb.storage.from('nutri').list(uid, { limit: 1000 }); if (fl && fl.length) await sb.storage.from('nutri').remove(fl.map(f => uid + '/' + f.name)); } catch (e) {}
       const { data, error } = await sb.rpc('delete_my_account'); if (error) throw error;
-      if (data === 'ok') { try { await sb.auth.signOut(); } catch (e) {} try { localStorage.clear(); } catch (e) {} }
+      if (data === 'ok') { if (NAT0.bioOff) await NAT0.bioOff(); try { await sb.auth.signOut(); } catch (e) {} try { localStorage.clear(); } catch (e) {} }
       return data;
     };
     window.__logout = async () => { await sb.auth.signOut(); try { localStorage.removeItem('curda-app-v1'); } catch (e) {} location.reload(); };
     window.startApp();
   }
-  sb.auth.getSession().then(({ data }) => { if (data.session && !location.hash.includes('type=recovery')) go(data.session); else form(); });
+  sb.auth.getSession().then(({ data }) => { if (data.session && !location.hash.includes('type=recovery')) go(data.session); else { form(); if (NAT0.on && NAT0.bioOn() && mode === 'in') setTimeout(() => { const b = document.querySelector('#login [data-m=bio]'); if (b) b.click(); }, 400); } });
   sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY') { mode = 'reset'; form(); } });
 })();
 

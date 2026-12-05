@@ -27,8 +27,11 @@ npm run icons         # gera ícone e tela de abertura a partir de assets/
 
 ```bash
 git pull
+npm install
 npm run ios
 ```
+
+`npm run ios` também coloca no `Info.plist` os textos que o iPhone exige para câmera, fotos e Face ID (`scripts/ios-setup.mjs`).
 
 No Xcode:
 
@@ -38,6 +41,16 @@ No Xcode:
 4. Na primeira vez, no iPhone: **Ajustes > Geral > VPN e Gerenciamento de Dispositivo** > confie no seu Apple ID. No iOS 16+ também ligue **Ajustes > Privacidade e Segurança > Modo de Desenvolvedor**.
 
 Com Apple ID grátis o app instalado vale por 7 dias; depois é só dar Play de novo.
+
+## Recursos que só o app tem
+
+- **Cronômetro:** tela sempre acesa, vibração de verdade e aviso no celular a cada troca de fase e no fim do descanso, mesmo com o app fechado.
+- **Lembretes** (Perfil): bem-estar de manhã, nota de esforço à noite e pós-jogo nos dias em que você está convocado.
+- **Abre sem internet:** a biblioteca do login vai dentro do app; o que for salvo sem sinal é enviado quando a internet volta.
+- **Fotos e PDFs:** abrem dentro do app; a câmera aparece ao anexar arquivos.
+- **Face ID:** oferecido depois de entrar com a senha; dá para desligar no Perfil.
+
+Plugins: `@capacitor/app`, `browser`, `haptics`, `local-notifications`, `@capacitor-community/keep-awake`, `@capgo/capacitor-native-biometric`.
 
 ## Login dentro do app
 
