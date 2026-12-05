@@ -1819,7 +1819,7 @@ if (window.speechSynthesis) try { speechSynthesis.onvoiceschanged = () => { esV 
 const vib = p => { if (NAT.vib) return NAT.vib(p); try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 document.addEventListener('pointerdown', audio, { once: true });
 let wake = null;
-async function keepAwake(on) { if (NAT.awake) return NAT.awake(on); try { if (on && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } else if (!on && wake) { await wake.release(); wake = null; } } catch (e) {} }
+async function keepAwake(on) { if (NAT.alive) NAT.alive('tm', on); if (NAT.awake) return NAT.awake(on); try { if (on && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } else if (!on && wake) { await wake.release(); wake = null; } } catch (e) {} }
 
 /* ---------- navegação ---------- */
 const VIEWS = ['treino', 'cronometro', 'nutricao', 'equipe', 'escala', 'perfil', 'carregando'];
@@ -2260,17 +2260,17 @@ $('#v-treino').addEventListener('change', e => {
 
 /* ---------- descanso entre séries ---------- */
 let restEnd = 0, restIv = 0, restTot = 0;
-function startRest(sec) { if (NAT.perm) NAT.perm(true); restTot = sec; restEnd = Date.now() + sec * 1000; $('#rest').hidden = false; clearInterval(restIv); restIv = setInterval(tickRest, 200); tickRest(); }
+function startRest(sec) { if (NAT.perm) NAT.perm(true); if (NAT.alive) NAT.alive('rest', true); restTot = sec; restEnd = Date.now() + sec * 1000; $('#rest').hidden = false; clearInterval(restIv); restIv = setInterval(tickRest, 200); tickRest(); }
 function tickRest() {
   const left = Math.ceil((restEnd - Date.now()) / 1000);
   const el = $('#rest');
-  if (left <= 0) { clearInterval(restIv); beep(1046, .5); vib([300, 120, 300]); $('#rest-t').textContent = shout('go'); $('#rest-bar').style.width = '100%'; el.classList.add('go'); setTimeout(() => { el.hidden = true; el.classList.remove('go'); }, 2500); return; }
+  if (left <= 0) { clearInterval(restIv); restIv = 0; if (NAT.alive) NAT.alive('rest', false); beep(1046, .5); vib([300, 120, 300]); $('#rest-t').textContent = shout('go'); $('#rest-bar').style.width = '100%'; el.classList.add('go'); setTimeout(() => { el.hidden = true; el.classList.remove('go'); }, 2500); return; }
   if (left <= 3 && left !== el._last) { beep(660, .1); vib(80); }
   el._last = left;
   $('#rest-t').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   $('#rest-bar').style.width = (100 * (1 - left / restTot)) + '%';
 }
-$('#rest').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.add) { restEnd += 15000; restTot += 15; tickRest(); } else { clearInterval(restIv); $('#rest').hidden = true; } });
+$('#rest').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.add) { restEnd += 15000; restTot += 15; tickRest(); } else { clearInterval(restIv); restIv = 0; if (NAT.alive) NAT.alive('rest', false); $('#rest').hidden = true; } });
 
 if (NAT.onBg) NAT.onBg(() => {
   const ev = [];
@@ -3542,6 +3542,16 @@ setCloud(cloud);
   // tela sempre acesa durante o cronômetro
   N.awake = keep => { const K = P.KeepAwake; if (K) (keep ? K.keepAwake() : K.allowSleep()).catch(nop); };
 
+  // áudio em segundo plano: um som mudo em loop mantém o app vivo com a tela travada,
+  // para a voz e os bipes do cronômetro continuarem (precisa do modo 'audio' no Info.plist)
+  let el = null; const why = new Set();
+  const silent = () => { const n = 8000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, t) => [...t].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); };
+  N.alive = (r, on) => { if (on) why.add(r); else why.delete(r);
+    try { if (why.size) { if (!el) { el = new Audio(silent()); el.loop = true; el.setAttribute('playsinline', ''); } el.play().catch(nop); } else if (el) el.pause(); } catch (e) {} };
+  N.aliveOn = () => !!(why.size && el && !el.paused);
+
   // notificações locais (avisos do próprio celular; não precisam de servidor)
   const L = () => P.LocalNotifications;
   N.perm = async ask => { try { const l = L(); if (!l) return false; let r = await l.checkPermissions(); if (r.display !== 'granted' && ask) r = await l.requestPermissions(); return r.display === 'granted'; } catch (e) { return false; } };
@@ -3553,7 +3563,7 @@ setCloud(cloud);
   N.bgSet = evs => N.cancel(BG).then(() => N.schedule(evs.filter(e => e.at > Date.now() + 500).slice(0, 60).map((e, i) => ({ id: 9000 + i, title: e.title, body: e.body || '', schedule: { at: new Date(e.at), allowWhileIdle: true } }))));
   N.bgClear = () => N.cancel(BG);
   let bgFn = null; N.onBg = fn => { bgFn = fn; };
-  const vis = hidden => { if (hidden) { if (bgFn) { const evs = bgFn(); if (evs && evs.length) N.bgSet(evs); } } else { N.bgClear(); if (N.onFront) N.onFront(); } };
+  const vis = hidden => { if (hidden) { if (bgFn && !N.aliveOn()) { const evs = bgFn(); if (evs && evs.length) N.bgSet(evs); } } else { N.bgClear(); if (N.onFront) N.onFront(); } };
   document.addEventListener('visibilitychange', () => vis(document.hidden));
   try { if (P.App) P.App.addListener('appStateChange', st => vis(!st.isActive)); } catch (e) {}
 

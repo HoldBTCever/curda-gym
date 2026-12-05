@@ -9,5 +9,18 @@ const keys = {
 };
 let s = readFileSync(f, 'utf8'), n = 0;
 for (const [k, v] of Object.entries(keys)) if (!s.includes(`<key>${k}</key>`)) { s = s.replace(/<\/dict>\s*<\/plist>\s*$/, `\t<key>${k}</key>\n\t<string>${v}</string>\n</dict>\n</plist>\n`); n++; }
+if (!s.includes('<key>UIBackgroundModes</key>')) { s = s.replace(/<\/dict>\s*<\/plist>\s*$/, `\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>audio</string>\n\t</array>\n</dict>\n</plist>\n`); n++; }
+else if (!/<key>UIBackgroundModes<\/key>\s*<array>[\s\S]*?<string>audio<\/string>/.test(s)) { s = s.replace(/(<key>UIBackgroundModes<\/key>\s*<array>)/, '$1\n\t\t<string>audio</string>'); n++; }
 writeFileSync(f, s);
 console.log('Info.plist ok', n ? `(+${n})` : '');
+
+// voz e bipes do cronômetro com a tela travada: sessão de áudio 'playback' (mistura com a música do usuário)
+const ad = 'ios/App/App/AppDelegate.swift';
+if (existsSync(ad)) {
+  let a = readFileSync(ad, 'utf8');
+  if (!a.includes('CURDA: audio')) {
+    if (!a.includes('import AVFoundation')) a = a.replace('import UIKit', 'import UIKit\nimport AVFoundation');
+    a = a.replace(/(didFinishLaunchingWithOptions[^{]*\{)/, `$1\n        // CURDA: audio do cronômetro continua com a tela travada\n        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])\n        try? AVAudioSession.sharedInstance().setActive(true)`);
+    writeFileSync(ad, a); console.log('AppDelegate ok (áudio)');
+  }
+}
