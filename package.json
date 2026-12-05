@@ -1,0 +1,22 @@
+{
+  "name": "curda-gym",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CURDA Gym: site (GitHub Pages) e app iOS/Android (Capacitor)",
+  "scripts": {
+    "build": "node scripts/copy-www.mjs",
+    "sync": "npm run build && npx cap sync",
+    "icons": "npx capacitor-assets generate --iconBackgroundColor '#1c1414' --iconBackgroundColorDark '#1c1414' --splashBackgroundColor '#1c1414' --splashBackgroundColorDark '#1c1414'",
+    "ios": "npm run sync && npx cap open ios",
+    "android": "npm run sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/ios": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0"
+  }
+}
