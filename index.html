@@ -357,6 +357,7 @@ body.circ-on{overflow:hidden}body.circ-on #rest{z-index:70;top:calc(8px + env(sa
 #sync{display:block;text-align:left;font:600 11px Inter,system-ui,sans-serif;color:#fac413;opacity:.85;margin-top:2px;overflow:hidden;text-overflow:ellipsis}#sync[hidden]{display:none}
 .langs:not(.open) button:not([aria-pressed=true]){display:none}
 html,body{touch-action:manipulation}a,button,input,select,textarea,label,summary{touch-action:manipulation}
+details.rules summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;min-height:44px}details.rules summary::-webkit-details-marker{display:none}details.rules summary h3{margin:0}details.rules summary::after{content:'▾';color:var(--mut);transition:transform .2s}details.rules[open] summary::after{transform:rotate(180deg)}details.rules[open] summary{margin-bottom:8px}
 .dipt{margin:6px 0 0}.dips-sub{margin:0 0 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -2576,7 +2577,7 @@ function renderNutri0() {
   <div class="meals">${meals.map(x => { const mt = mealT(x, tr_); return `<article class="meal${m[x.id] ? ' done' : ''}">
     <button class="mh" data-meal="${x.id}" aria-pressed="${!!m[x.id]}"><span class="hr">${x.h === 'Pós' && LANG !== 'pt' ? (LANG === 'es' ? 'Post' : 'Post') : x.h}</span><span class="mt"><b>${mt.n}</b><span>${mt.tx}</span></span><span class="ck"></span></button>
     <details><summary>${U('swaps')}</summary><ul>${mt.tr.map(o => `<li>${esc(o)}</li>`).join('')}</ul>${x.arroz ? arrozHTML(x.arroz(tr_)) : ''}</details></article>`; }).join('')}</div>
-  <section class="card rules"><h3>${U('rulesT')}</h3>${RULES_T[LIX()]}</section>`;
+  <details class="card rules"><summary><h3>${U('rulesT')}</h3></summary>${RULES_T[LIX()]}</details>`;
 }
 function arrozHTML(c) {
   const a = v => LANG === 'pt' || !ARROZ_T[v] ? v : ARROZ_T[v][LI()];
