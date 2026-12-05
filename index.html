@@ -2181,15 +2181,19 @@ const vzNorm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 const vzCan = () => !!((NAT.on && NAT.srOk) || window.SpeechRecognition || window.webkitSpeechRecognition);
 const vzLang = () => LANG === 'pt' ? 'pt-BR' : LANG === 'en' ? 'en-US' : 'es-MX';
 let vzVoice = null, vzWake = null;
+// O microfone ouviria a própria confirmação ("Bien. 2 de 3") e contaria de novo: enquanto o app fala o
+// reconhecedor fica DESLIGADO e só volta numa sessão nova depois que a fala termina.
+function vzMicOff() { const r = VZ.rec; VZ.rec = null; clearTimeout(VZ.tm); if (r) try { r.stop(); } catch (e) {} }
 function vzSay(t) {
-  if (!window.speechSynthesis) return; try {
+  vzMicOff(); const id = ++VZ.sid; VZ.talk = true;
+  const done = () => { if (id !== VZ.sid) return; VZ.sid++; VZ.talk = false; if (VZ.on) setTimeout(vzListen, 250); };
+  if (!window.speechSynthesis) return done(); try {
     const ss = speechSynthesis, l = vzLang().slice(0, 2);
     if (!vzVoice || vzVoice.lang.slice(0, 2) !== l) { const vs = ss.getVoices(); vzVoice = vs.find(v => v.lang.replace('_', '-') === vzLang()) || vs.find(v => v.lang.slice(0, 2) === l) || null; }
     const u = new SpeechSynthesisUtterance(t); u.lang = vzVoice ? vzVoice.lang : vzLang(); if (vzVoice) u.voice = vzVoice; u.rate = 1.15; u.volume = 1;
-    // o microfone ouve a própria confirmação: o que chegar enquanto o app fala (e logo depois) é ignorado
-    const id = ++VZ.sid; VZ.talk = true; const done = () => { if (id !== VZ.sid) return; VZ.sid++; VZ.talk = false; VZ.quiet = Date.now() + 450; }; u.onend = done; u.onerror = done; setTimeout(done, 4000);
+    u.onend = done; u.onerror = done; setTimeout(done, Math.max(1500, t.length * 90));
     ss.cancel(); ss.speak(u);
-  } catch (e) { VZ.talk = false; }
+  } catch (e) { done(); }
 }
 async function vzAwake(on) {
   if (NAT.awake) { if (on || !T.run) NAT.awake(on); return; }
@@ -2201,35 +2205,40 @@ const vzName = c => U(c === 'lo' ? 'pcLo' : 'pcPk');
 const vzScore = r => `${r.ok} ${U('pcOf')} ${r.tot}`;
 function vzToday(c) { const hh = ((day(TODAY).prec || {})[c] || {}).h || []; return { ok: hh.filter(Boolean).length, tot: hh.length }; }
 function vzShow() { const e = $('#vzh'); if (e) e.textContent = VZ.heard ? '“' + VZ.heard + '”' : U('pcVzWait'); }
-// junta o que foi dito desde a última pausa e decide. Frase longa (> 4 palavras) é conversa, não comando.
+// Junta o que foi dito desde a última pausa e executa CADA palavra-comando, em ordem:
+// "bien, mal, bien" = 3 lances, 2 acertos. Muita palavra que não é comando = conversa, ignora;
+// número na frase = eco do placar falado pelo app, ignora.
+const VZFILL = new Set('e y and de da do el la o a the'.split(' ')), VZNUM = new Set('cero uno una dos tres cuatro cinco seis siete ocho nueve diez zero um uma dois duas quatro sete oito nove dez one two three four five six seven eight nine ten of'.split(' '));
 function vzRun() {
   clearTimeout(VZ.tm); const w = vzNorm(VZ.txt).split(' ').filter(Boolean);
   if (w.length < VZ.used) VZ.used = w.length;
   const nw = w.slice(VZ.used); VZ.used = w.length; if (!nw.length) return;
   VZ.heard = nw.join(' '); vzShow();
-  if (VZ.talk || Date.now() < VZ.quiet || nw.length > 4) return;
-  let sw = null, act = null;
+  if (VZ.talk) return;
+  const ops = []; let other = 0;
   for (let i = 0; i < nw.length; i++) {
-    let k = VZK[nw[i]]; if (nw[i] === 'line' && nw[i + 1] === 'out') i++;
-    if (!k) continue;
-    if (k === 'lo' || k === 'pk') sw = k; else if (!act) act = k;
+    const k = VZK[nw[i]]; if (nw[i] === 'line' && nw[i + 1] === 'out') i++;
+    if (k) ops.push(k); else if (/\d/.test(nw[i]) || VZNUM.has(nw[i])) return; else if (!VZFILL.has(nw[i])) other++;
   }
-  if (sw) VZ.c = sw;
-  if (act === 'st') { vzStop(true); return; }
-  if (act === 'ok' || act === 'ko' || act === 'un') {
-    const r = precMark(VZ.c, act === 'ok' ? 1 : act === 'ko' ? 0 : 'u');
-    if (!r) { beep(330, .2); vzSay(U('pcVzNo')); return; }
-    if (act !== 'un') beep(act === 'ok' ? 1046 : 392, .12);
-    let t = (act === 'ok' ? U('pcOk') : act === 'ko' ? U('pcKo') : U('pcVzUn')) + '. ' + vzScore(r);
-    if (r.fin) t += '. ' + U('pcVzFin') + ' ' + pct([r.fin.ok, r.fin.tot]);
-    vzSay(t); return;
+  if (!ops.length || other > 2) return;
+  if (ops.includes('st')) { vzStop(true); return; }
+  const said = []; let r = null, fin = null, none = false, show = false;
+  for (const k of ops) {
+    if (k === 'lo' || k === 'pk') { if (VZ.c !== k) { VZ.c = k; show = true; } continue; }
+    if (k === 'sc') { show = true; continue; }
+    const x = precMark(VZ.c, k === 'ok' ? 1 : k === 'ko' ? 0 : 'u');
+    if (!x) { none = true; continue; }
+    r = x; if (x.fin) fin = x.fin; said.push(k === 'ok' ? U('pcOk') : k === 'ko' ? U('pcKo') : U('pcVzUn'));
   }
-  if (sw || act === 'sc') { const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY); vzSay(vzName(VZ.c) + '. ' + vzScore(vzToday(VZ.c))); }
+  if (r) { const last = ops.filter(k => k === 'ok' || k === 'ko').pop(); if (last) beep(last === 'ok' ? 1046 : 392, .12);
+    let t = said.join(', ') + '. ' + vzScore(r); if (fin) t += '. ' + U('pcVzFin') + ' ' + pct([fin.ok, fin.tot]); vzSay(t); return; }
+  if (none) { beep(330, .2); vzSay(U('pcVzNo')); return; }
+  if (show) { const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY); vzSay(vzName(VZ.c) + '. ' + vzScore(vzToday(VZ.c))); }
 }
 function vzText(t) { VZ.txt = t || ''; clearTimeout(VZ.tm); VZ.tm = setTimeout(vzRun, 650); }
 function vzEnd() {
   if (VZ.rec) { vzRun(); VZ.rec = null; }
-  if (!VZ.on) return;
+  if (!VZ.on || VZ.talk || VZ.rec) return;
   // reconhecedor fecha sozinho (~1 min no iPhone, silêncio no navegador): reabre. Se fechar na hora várias vezes, desiste.
   VZ.fast = Date.now() - VZ.t0 < 1500 ? VZ.fast + 1 : 0;
   if (VZ.fast >= 5) { vzStop(); toast('🎙️ ' + U('pcVzErr')); return; }
@@ -2244,16 +2253,16 @@ function vzWeb() {
   return { stop: () => { r.onend = null; try { r.abort(); } catch (e) {} } };
 }
 async function vzListen() {
-  if (!VZ.on || VZ.rec) return; VZ.used = 0; VZ.txt = ''; VZ.t0 = Date.now();
+  if (!VZ.on || VZ.rec || VZ.talk) return; VZ.used = 0; VZ.txt = ''; VZ.t0 = Date.now();
   try {
-    if (NAT.on && NAT.srOk) { const r = await NAT.srStart(vzLang(), Object.keys(VZK), vzText, vzEnd); if (r === 'perm') { vzStop(); toast('🎙️ ' + U('pcVzPerm')); return; } if (!r) throw 0; VZ.rec = r; }
+    if (NAT.on && NAT.srOk) { const r = await NAT.srStart(vzLang(), Object.keys(VZK), vzText, vzEnd); if (r === 'perm') { vzStop(); toast('🎙️ ' + U('pcVzPerm')); return; } if (!r) throw 0; if (VZ.talk || !VZ.on) { r.stop(); return; } VZ.rec = r; }
     else VZ.rec = vzWeb();
   } catch (e) { VZ.rec = null; vzEnd(); }
 }
 function vzStart() {
   if (!vzCan()) { toast('🎙️ ' + U('pcVzNone')); return; }
   audio(); VZ.on = true; VZ.fast = 0; VZ.heard = ''; vzAwake(true);
-  vzListen(); const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY);
+  const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY);
   vzSay(U('pcVzOn') + ' ' + vzName(VZ.c) + '.');
 }
 function vzStop(spoken) {
