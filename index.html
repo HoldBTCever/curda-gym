@@ -358,6 +358,11 @@ body.circ-on{overflow:hidden}body.circ-on #rest{z-index:70;top:calc(8px + env(sa
 .langs:not(.open) button:not([aria-pressed=true]){display:none}
 html,body{touch-action:manipulation}a,button,input,select,textarea,label,summary{touch-action:manipulation}
 details.rules summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;min-height:44px}details.rules summary::-webkit-details-marker{display:none}details.rules summary h3{margin:0}details.rules summary::after{content:'▾';color:var(--mut);transition:transform .2s}details.rules[open] summary::after{transform:rotate(180deg)}details.rules[open] summary{margin-bottom:8px}
+.pct{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px}.pct .btn.sm{min-height:40px;padding:0 6px;flex:1 1 0;font-size:14px}.pct .btn.sm[data-precz$=":"]{flex:0 0 40px}.pct .btn[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pcd2{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 6px;flex:none;min-height:40px}.pcd2 input{width:36px;text-align:right;border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--ink);padding:0}.pcd2 span{color:var(--mut);font-size:13px}
+.pctn{margin:0 0 6px!important}.pcjg{margin:0 0 8px}.pcjg[aria-pressed=true]{background:var(--okbg);border-color:var(--ok)}
+.pctg{margin:6px 0 0}.pctg summary{cursor:pointer;font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center}.pctg ul{list-style:none;margin:4px 0;padding:0}.pctg li{display:grid;grid-template-columns:1fr 48px 52px;gap:6px;padding:4px 0;border-top:1px solid var(--line);font-size:14px}.pctg li b{text-align:right}.pctg li small{text-align:right;color:var(--mut)}
+.pcch{margin-top:8px}.pcch svg{width:100%;height:auto;display:block}.pcch rect.tr,.pcch .lg.tr{fill:var(--gold);color:var(--gold)}.pcch rect.jg,.pcch .lg.jg{fill:var(--ok);color:var(--ok)}.pcch .lg{font-size:14px}.pcch text{font:600 9px Inter,system-ui,sans-serif;fill:var(--mut)}.pcch text.pcv{font-size:8.5px;fill:var(--ink)}
 .dipt{margin:6px 0 0}.dips-sub{margin:0 0 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -1238,9 +1243,18 @@ Object.assign(UI, {
   dipsT: ['DIPs', 'DIPs', 'DIPs'],
   dipsSub: ['Destreza individual por posição', 'Destreza individual por puesto', 'Individual skills by position'],
   tmbL: ['Cronômetro', 'Cronómetro', 'Timer'],
-  pcT: ['Lineout e chute', 'Lineout y pateo', 'Lineout and kicking'],
-  pcTx: ['Marque cada arremesso de lineout e cada chute aos postes, no treino ou no jogo.', 'Marcá cada lanzamiento de lineout y cada patada a los palos, en el entreno o en el partido.', 'Log every lineout throw and every kick at goal, in training or matches.'],
+  pcT: ['Destrezas', 'Destrezas', 'Skills'],
+  pcTx: ['Marque cada lineout, chute ou passe, no treino ou no jogo, com distância e alvo se quiser.', 'Marcá cada lineout, patada o pase, en el entreno o en el partido, con distancia y objetivo si querés.', 'Log every lineout, kick or pass, in training or matches, with distance and target if you want.'],
   pcLo: ['Lineout', 'Lineout', 'Lineout'],
+  pcPs: ['Passe', 'Pase', 'Pass'],
+  pcZ_f: ['Frente', 'Adelante', 'Front'], pcZ_m: ['Meio', 'Medio', 'Middle'], pcZ_b: ['Fundo', 'Fondo', 'Back'],
+  pcZ_i: ['Esquerda', 'Izquierda', 'Left'], pcZ_c: ['Centro', 'Centro', 'Center'], pcZ_d: ['Direita', 'Derecha', 'Right'],
+  pcTag: ['Alvo', 'Objetivo', 'Target'], pcNoTag: ['Sem alvo', 'Sin objetivo', 'No target'], pcM: ['metros', 'metros', 'meters'],
+  pcByT: ['Por alvo (30 dias)', 'Por objetivo (30 días)', 'By target (30 days)'],
+  pcWk: ['Acerto por semana', 'Acierto por semana', 'Accuracy by week'], pcTr: ['Treino', 'Entreno', 'Training'], pcJg: ['Jogo', 'Partido', 'Match'],
+  pcMatch: ['🏉 Hoje é jogo', '🏉 Hoy es partido', '🏉 Today is a match'],
+  pcAll: ['Ver todas as destrezas', 'Ver todas las destrezas', 'Show all skills'], pcLess: ['Só as da minha posição', 'Solo las de mi puesto', 'Only my position'],
+  pcVzTx2: ['Para mudar o alvo, diga “5 metros”, “frente”, “meio” ou “fundo” (no chute e no passe: “esquerda”, “centro”, “direita”); os próximos lances contam para ele. “Limpar” tira o alvo. “Passe” troca para os passes.', 'Para cambiar el objetivo decí “5 metros”, “adelante”, “medio” o “fondo” (en patada y pase: “izquierda”, “centro”, “derecha”); los próximos cuentan para él. “Limpiar” lo quita. “Pase” cambia a los pases.', 'To change the target say “5 meters”, “front”, “middle” or “back” (kicks and passes: “left”, “center”, “right”); the next ones count for it. “Clear” removes it. “Pass” switches to passes.'],
   pcPk: ['Chute aos postes', 'Patada a los palos', 'Kick at goal'],
   pcOk: ['Certo', 'Bien', 'Good'],
   pcKo: ['Errado', 'Mal', 'Miss'],
@@ -2125,38 +2139,85 @@ function renderTreino() {
   $('#v-treino').innerHTML = h;
   FIG.mount($('#v-treino'));
 }
-/* ---------- lineout e pateo: acertos e erros ---------- */
-const PRECK = ['lo', 'pk'];
-function precSum(days, from, to) { const o = { lo: [0, 0], pk: [0, 0] }; for (const k in days || {}) { if (k < from || k > to) continue; const pr = (days[k] || {}).prec; if (!pr) continue; for (const c of PRECK) { const hh = (pr[c] || {}).h || []; o[c][0] += hh.filter(Boolean).length; o[c][1] += hh.length; } } return o; }
+/* ---------- DIPs: acertos e erros por destreza, com alvo (distância + zona) ---------- */
+// D.prec[c] = { h:[1,0..], t:['15|m',..] (alvo de cada lance, alinhado com h), cur:'15|m' (alvo atual), g, done, lastN }; D.prec.jg = jogo (true/false; sem valor = automático pela convocatória)
+const PRECK = ['lo', 'pk', 'ps'];
+const PRECZ = { lo: ['f', 'm', 'b'], pk: ['i', 'c', 'd'], ps: ['i', 'c', 'd'] };
+const PRECPOS = { lo: [2], pk: [10, 15], ps: [9] };
+const precLab = c => U(c === 'lo' ? 'pcLo' : c === 'pk' ? 'pcPk' : 'pcPs');
+const tagLab = tg => { if (!tg) return U('pcNoTag'); const [d, z] = tg.split('|'); return [d ? d + ' m' : '', z ? U('pcZ_' + z) : ''].filter(Boolean).join(' · '); };
+const tagSay = tg => { if (!tg) return U('pcNoTag'); const [d, z] = tg.split('|'); return [d ? d + ' ' + U('pcM') : '', z ? U('pcZ_' + z) : ''].filter(Boolean).join(', '); };
+function isMatchDay(d) { const p = (S.d[d] || {}).prec; if (p && p.jg != null) return !!p.jg; const P = (S.pub || {})[d]; return !!(P && (P.teams || []).some(t => (t.s || []).some(x => x.id === uid))); }
+function precSum(days, from, to) { const o = {}; for (const c of PRECK) o[c] = [0, 0]; for (const k in days || {}) { if (k < from || k > to) continue; const pr = (days[k] || {}).prec; if (!pr) continue; for (const c of PRECK) { const hh = (pr[c] || {}).h || []; o[c][0] += hh.filter(Boolean).length; o[c][1] += hh.length; } } return o; }
+// acertos por alvo: { '15|m': [ok, tot], ... }
+function precTags(c, from, to) { const o = {}; for (const k in S.d || {}) { if (k < from || k > to) continue; const x = ((S.d[k] || {}).prec || {})[c]; if (!x || !x.h) continue; x.h.forEach((v, i) => { const tg = (x.t || [])[i] || ''; const a = o[tg] = o[tg] || [0, 0]; a[0] += v ? 1 : 0; a[1]++; }); } return o; }
+function tagToday(c) { const x = ((day(TODAY).prec || {})[c]) || {}, tg = x.cur || '', hh = x.h || []; let ok = 0, tot = 0; hh.forEach((v, i) => { if (((x.t || [])[i] || '') === tg) { tot++; ok += v ? 1 : 0; } }); return { ok, tot }; }
 const pct = a => a[1] ? Math.round(100 * a[0] / a[1]) + '%' : '–';
+function precWeeks(c) {
+  const out = [], m0 = mondayOf(TODAY);
+  for (let i = 7; i >= 0; i--) { const f = addDays(m0, -7 * i), t = addDays(f, 6), w = { f, tr: [0, 0], jg: [0, 0] };
+    for (let d = f; d <= t; d = addDays(d, 1)) { const hh = ((((S.d[d] || {}).prec) || {})[c] || {}).h || []; if (!hh.length) continue; const a = isMatchDay(d) ? w.jg : w.tr; a[0] += hh.filter(Boolean).length; a[1] += hh.length; }
+    out.push(w); }
+  return out;
+}
+function precChart(c) {
+  const ws = precWeeks(c); if (!ws.some(w => w.tr[1] || w.jg[1])) return '';
+  const W = 320, H = 120, bw = 14, gap = W / ws.length;
+  const bar = (a, x, cls) => { if (!a[1]) return ''; const p = a[0] / a[1], h = Math.max(2, p * (H - 30)); return `<rect class="${cls}" x="${x}" y="${H - 18 - h}" width="${bw}" height="${h}" rx="3"><title>${Math.round(p * 100)}% (${a[0]}/${a[1]})</title></rect><text x="${x + bw / 2}" y="${H - 22 - h}" text-anchor="middle" class="pcv">${Math.round(p * 100)}</text>`; };
+  const g = ws.map((w, i) => { const x = i * gap + gap / 2 - bw; return bar(w.tr, x, 'tr') + bar(w.jg, x + bw, 'jg') + `<text x="${i * gap + gap / 2}" y="${H - 4}" text-anchor="middle" class="pcl">${br(w.f).slice(0, 5)}</text>`; }).join('');
+  return `<div class="pcch"><p class="mini"><b>${U('pcWk')}</b> · <span class="lg tr">■</span> ${U('pcTr')} <span class="lg jg">■</span> ${U('pcJg')}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${U('pcWk')}">${g}</svg></div>`;
+}
+function precRows() {
+  const posns = (S.prof && S.prof.posns) || [], from = addDays(TODAY, -365);
+  const mine = PRECK.filter(c => PRECPOS[c].some(n => posns.includes(n)) || precSum(S.d, from, TODAY)[c][1]);
+  return !mine.length || S.cfg.dipAll ? { show: PRECK, hid: mine.length && mine.length < PRECK.length } : { show: mine, hid: mine.length < PRECK.length ? 'more' : false };
+}
 function precHTML(dk) {
-  const D = day(dk), pr = D.prec || {}, posns = (S.prof && S.prof.posns) || [];
+  const D = day(dk), pr = D.prec || {};
   const m = precSum(S.d, addDays(dk, -29), dk), y = precSum(S.d, dk.slice(0, 4) + '-01-01', dk);
-  const row = c => { const x = pr[c] || {}, hh = x.h || [], ok = hh.filter(Boolean).length, g = x.g;
+  const row = c => { const x = pr[c] || {}, hh = x.h || [], ok = hh.filter(Boolean).length, g = x.g, cur = x.cur || '', [cd, cz] = cur.split('|');
     let gh = '';
     if (g) { const sl = hh.slice(g.from), so = sl.filter(Boolean).length; gh = `<p class="pcg">🎯 ${g.k === 't' ? `${sl.length}/${g.n} ${U('pcThrows')} · ${so} ${U('pcHits')} (${pct([so, sl.length])})` : `${so}/${g.n} ${U('pcHits')} · ${sl.length} ${U('pcThrows')} (${pct([so, sl.length])})`}</p><div class="pcbar"><i style="width:${Math.min(100, 100 * (g.k === 't' ? sl.length : so) / g.n)}%"></i></div><button class="lnk" data-precend="${c}">${U('pcEnd')}</button>`; }
     else gh = `<div class="pcm"><span class="mini">${U('pcGoal')}</span><input type="number" inputmode="numeric" min="1" value="${x.lastN || 100}" data-precn="${c}" aria-label="${U('pcGoal')}"><button class="btn" data-precg="${c}:t">${U('pcGt')}</button><button class="btn" data-precg="${c}:a">${U('pcGa')}</button></div>`;
-    const dn = (x.done || []).map(r => `<li>${r.k === 't' ? `${r.n} ${U('pcThrows')} → <b>${pct([r.ok, r.tot])}</b> (${r.ok} ${U('pcHits')})` : `${r.n} ${U('pcHits')} ${U('pcIn')} <b>${r.tot}</b> ${U('pcThrows')} (${pct([r.ok, r.tot])})`}</li>`).join('');
-    return `<div class="pcr${VZ.on && VZ.c === c ? ' vzact' : ''}"><p><b>${VZ.on && VZ.c === c ? '🎙️ ' : ''}${U(c === 'lo' ? 'pcLo' : 'pcPk')}</b> <span class="mini">${U('pcToday')}: <b>${ok}/${hh.length}</b> ${hh.length ? '(' + pct([ok, hh.length]) + ')' : ''} · 30 d: ${pct(m[c])} · ${dk.slice(0, 4)}: ${pct(y[c])}</span></p>${gh}
-    <div class="pcb"><button class="btn pri" data-prec="${c}:1">✓ ${U('pcOk')}</button><button class="btn" data-prec="${c}:0">✗ ${U('pcKo')}</button><button class="btn" data-prec="${c}:u" aria-label="${U('pcUndo')}" ${hh.length && (!g || hh.length > g.from) ? '' : 'disabled'}>↺</button></div>${dn ? `<ul class="pcd">${dn}</ul>` : ''}</div>`; };
-  return `<section class="card prec"><h3>🎯 ${U('pcT')}</h3><p class="mini">${U('pcTx')}</p>${vzHTML()}${row('lo')}${row('pk')}</section>`;
+    const dn = (x.done || []).map(r => `<li>${r.tg ? `<b>${esc(tagLab(r.tg))}</b> · ` : ''}${r.k === 't' ? `${r.n} ${U('pcThrows')} → <b>${pct([r.ok, r.tot])}</b> (${r.ok} ${U('pcHits')})` : `${r.n} ${U('pcHits')} ${U('pcIn')} <b>${r.tot}</b> ${U('pcThrows')} (${pct([r.ok, r.tot])})`}</li>`).join('');
+    const tt = tagToday(c);
+    const tag = `<div class="pct" role="group" aria-label="${U('pcTag')}"><label class="pcd2"><input type="number" inputmode="numeric" min="1" max="99" value="${esc(cd || '')}" placeholder="–" data-precd="${c}" aria-label="${U('pcM')}"><span>m</span></label>${PRECZ[c].map(z => `<button class="btn sm" data-precz="${c}:${z}" aria-pressed="${cz === z}">${U('pcZ_' + z)}</button>`).join('')}${cur ? `<button class="btn sm" data-precz="${c}:" aria-label="${U('pcNoTag')}">✕</button>` : ''}</div>${cur ? `<p class="mini pctn">🎯 <b>${esc(tagLab(cur))}</b> · ${U('pcToday')}: ${tt.ok}/${tt.tot}${tt.tot ? ' (' + pct([tt.ok, tt.tot]) + ')' : ''}</p>` : ''}`;
+    const tg30 = precTags(c, addDays(dk, -29), dk), ks = Object.keys(tg30).filter(k => k).sort((a, b) => (+a.split('|')[0] || 0) - (+b.split('|')[0] || 0) || a.localeCompare(b));
+    const bt = ks.length ? `<details class="pctg"><summary>${U('pcByT')}</summary><ul>${ks.map(k => `<li><span>${esc(tagLab(k))}</span><b>${pct(tg30[k])}</b><small>${tg30[k][0]}/${tg30[k][1]}</small></li>`).join('')}${tg30[''] ? `<li><span>${U('pcNoTag')}</span><b>${pct(tg30[''])}</b><small>${tg30[''][0]}/${tg30[''][1]}</small></li>` : ''}</ul></details>` : '';
+    return `<div class="pcr${VZ.on && VZ.c === c ? ' vzact' : ''}"><p><b>${VZ.on && VZ.c === c ? '🎙️ ' : ''}${precLab(c)}</b> <span class="mini">${U('pcToday')}: <b>${ok}/${hh.length}</b> ${hh.length ? '(' + pct([ok, hh.length]) + ')' : ''} · 30 d: ${pct(m[c])} · ${dk.slice(0, 4)}: ${pct(y[c])}</span></p>${tag}${gh}
+    <div class="pcb"><button class="btn pri" data-prec="${c}:1">✓ ${U('pcOk')}</button><button class="btn" data-prec="${c}:0">✗ ${U('pcKo')}</button><button class="btn" data-prec="${c}:u" aria-label="${U('pcUndo')}" ${hh.length && (!g || hh.length > g.from) ? '' : 'disabled'}>↺</button></div>${dn ? `<ul class="pcd">${dn}</ul>` : ''}${bt}${precChart(c)}</div>`; };
+  const R = precRows(), jg = isMatchDay(dk);
+  return `<section class="card prec"><p class="mini">${U('pcTx')}</p><button class="btn sm pcjg" data-precjg aria-pressed="${jg}">${U('pcMatch')}</button>${vzHTML()}${R.show.map(row).join('')}${R.hid ? `<button class="lnk" data-precall>${R.hid === 'more' ? U('pcAll') : U('pcLess')}</button>` : ''}</section>`;
 }
 function renderDips() {
   const el = $('#v-dips'); if (!el) return;
   const pn = ((S.prof && S.prof.posns) || []).filter(n => n <= 15).map(posName);
   el.innerHTML = `<h2 class="pt dipt">${U('dipsT')}</h2><p class="mini dips-sub">${U('dipsSub')}${pn.length ? ' · ' + esc([...new Set(pn)].join(', ')) : ''}</p><div id="prec">${precHTML(TODAY)}</div>`;
 }
-function precFin(x, auto) { const g = x.g, sl = x.h.slice(g.from), r = { k: g.k, n: g.n, ok: sl.filter(Boolean).length, tot: sl.length }; delete x.g; if (r.tot) { (x.done = x.done || []).push(r); if (auto) { vib([300, 120, 300]); beep(988, .12); setTimeout(() => beep(1319, .3), 140); toast('🎯 ' + (r.k === 't' ? `${r.n} ${U('pcThrows')}: ${pct([r.ok, r.tot])}` : `${r.n} ${U('pcHits')} ${U('pcIn')} ${r.tot} ${U('pcThrows')}`)); } } return r; }
+function precFin(x, auto) { const g = x.g, sl = x.h.slice(g.from), r = { k: g.k, n: g.n, ok: sl.filter(Boolean).length, tot: sl.length }; if (x.cur) r.tg = x.cur; delete x.g; if (r.tot) { (x.done = x.done || []).push(r); if (auto) { vib([300, 120, 300]); beep(988, .12); setTimeout(() => beep(1319, .3), 140); toast('🎯 ' + (r.k === 't' ? `${r.n} ${U('pcThrows')}: ${pct([r.ok, r.tot])}` : `${r.n} ${U('pcHits')} ${U('pcIn')} ${r.tot} ${U('pcThrows')}`)); } } return r; }
 // v: 1 acerto, 0 erro, 'u' desfazer. Devolve { ok, tot, fin } do dia (fin = série que acabou de fechar) ou null se não fez nada
 function precMark(c, v) {
   const dk = TODAY, D = day(dk), pr = D.prec = D.prec || {}, x = pr[c] = pr[c] || { h: [] }; let fin = null;
-  if (v === 'u') { if (!x.h.length || (x.g && x.h.length <= x.g.from)) return null; x.h.pop(); }
-  else { x.h.push(+v); vib(+v ? 30 : [60]); if (x.g) { const sl = x.h.slice(x.g.from); if ((x.g.k === 't' ? sl.length : sl.filter(Boolean).length) >= x.g.n) fin = precFin(x, true); } }
+  const tt = x.t = x.t || []; while (tt.length < x.h.length) tt.push('');
+  if (v === 'u') { if (!x.h.length || (x.g && x.h.length <= x.g.from)) return null; x.h.pop(); tt.length = x.h.length; }
+  else { x.h.push(+v); tt.push(x.cur || ''); vib(+v ? 30 : [60]); if (x.g) { const sl = x.h.slice(x.g.from); if ((x.g.k === 't' ? sl.length : sl.filter(Boolean).length) >= x.g.n) fin = precFin(x, true); } }
   persist(dk); const el = $('#prec'); if (el) el.innerHTML = precHTML(dk);
   return { ok: x.h.filter(Boolean).length, tot: x.h.length, fin };
 }
+// muda o alvo atual de c: d = metros (número ou '' p/ apagar; undefined = manter), z = zona ('' apaga; undefined = manter)
+function precSetTag(c, d, z) {
+  const D = day(TODAY), pr = D.prec = D.prec || {}, x = pr[c] = pr[c] || { h: [] }; let [cd, cz] = (x.cur || '').split('|');
+  if (d !== undefined) cd = d === '' ? '' : String(Math.max(1, Math.min(99, Math.round(+d))));
+  if (z !== undefined) cz = z; cd = cd || ''; cz = cz || '';
+  x.cur = cd || cz ? cd + '|' + cz : ''; if (!x.cur) delete x.cur; persist(TODAY); return x.cur || '';
+}
+$('#v-dips').addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.precd) return; precSetTag(t.dataset.precd, t.value === '' ? '' : t.value); const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY); });
 $('#v-dips').addEventListener('click', e => {
-  const t = e.target.closest('[data-prec],[data-precopen],[data-precg],[data-precend],[data-vz]'); if (!t) return; e.stopPropagation();
+  const t = e.target.closest('[data-prec],[data-precopen],[data-precg],[data-precend],[data-vz],[data-precz],[data-precjg],[data-precall]'); if (!t) return; e.stopPropagation();
+  if (t.dataset.precz != null) { const [c, z] = t.dataset.precz.split(':'); const cur = (((day(TODAY).prec || {})[c] || {}).cur || '').split('|'); if (!z) precSetTag(c, '', ''); else precSetTag(c, undefined, cur[1] === z ? '' : z); }
+  else if (t.dataset.precjg != null) { const P = day(TODAY).prec = day(TODAY).prec || {}; P.jg = !isMatchDay(TODAY); persist(TODAY); }
+  else if (t.dataset.precall != null) { S.cfg.dipAll = !S.cfg.dipAll; persist('cfg'); }
+  if (t.dataset.precz != null || t.dataset.precjg != null || t.dataset.precall != null) { const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY); return; }
   if (t.dataset.vz != null) { if (t.dataset.vz) { VZ.c = t.dataset.vz; const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY); vzSay(vzName(VZ.c) + '. ' + vzScore(vzToday(VZ.c))); } else if (VZ.on) vzStop(); else vzStart(); return; }
   if (t.dataset.prec) { const [c, v] = t.dataset.prec.split(':'); if (VZ.on) VZ.c = c; precMark(c, v); return; }
   const dk = TODAY, D = day(dk), pr = D.prec = D.prec || {}, X = c => pr[c] = pr[c] || { h: [] };
@@ -2175,6 +2236,13 @@ const VZW = {
   un: 'deshacer deshace borrar borra anular anula desfazer desfaz apagar apaga undo delete cancel',
   lo: 'lineout lineouts line lain laine lainaut lainau lanzamiento lanzamientos lancamento lancamentos arremesso',
   pk: 'patada patadas pateo palos palo chute chutes kick kicks kicking goal goals',
+  ps: 'pase pases passe passes pass passing',
+  zf: 'adelante delante frente front primero',
+  zm: 'medio meio middle centro center centre',
+  zb: 'fondo fundo back atras ultimo',
+  zl: 'izquierda esquerda left',
+  zr: 'derecha direita right',
+  cl: 'limpiar limpar clear',
   sc: 'marcador cuanto cuantos placar quanto quantos score resultado',
   st: 'terminar termina detener stop chega basta'
 };
@@ -2203,14 +2271,18 @@ async function vzAwake(on) {
 }
 // se o celular apagar e voltar, o navegador solta a trava da tela: pega de novo
 document.addEventListener('visibilitychange', () => { if (!document.hidden && VZ.on) vzAwake(true); });
-const vzName = c => U(c === 'lo' ? 'pcLo' : 'pcPk');
+const vzName = c => precLab(c);
 const vzScore = r => `${r.ok} ${U('pcOf')} ${r.tot}`;
+const vzTag = c => { const x = ((day(TODAY).prec || {})[c]) || {}; return x.cur ? tagToday(c) : vzToday(c); };
 function vzToday(c) { const hh = ((day(TODAY).prec || {})[c] || {}).h || []; return { ok: hh.filter(Boolean).length, tot: hh.length }; }
 function vzShow() { const e = $('#vzh'); if (e) e.textContent = VZ.heard ? '“' + VZ.heard + '”' : U('pcVzWait'); }
 // Junta o que foi dito desde a última pausa e executa CADA palavra-comando, em ordem:
 // "bien, mal, bien" = 3 lances, 2 acertos. Muita palavra que não é comando = conversa, ignora;
 // número na frase = eco do placar falado pelo app, ignora.
-const VZFILL = new Set('e y and de da do el la o a the'.split(' ')), VZNUM = new Set('cero uno una dos tres cuatro cinco seis siete ocho nueve diez zero um uma dois duas quatro sete oito nove dez one two three four five six seven eight nine ten of'.split(' '));
+const VZFILL = new Set('e y and de da do el la o a the al para objetivo alvo target'.split(' ')), VZNUM = new Set('cero uno una dos tres cuatro cinco seis siete ocho nueve diez zero um uma dois duas quatro sete oito nove dez one two three four five six seven eight nine ten of'.split(' '));
+const VZN = { un: 1, uno: 1, una: 1, um: 1, uma: 1, one: 1, dos: 2, dois: 2, duas: 2, two: 2, tres: 3, three: 3, cuatro: 4, quatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6, siete: 7, sete: 7, seven: 7, ocho: 8, oito: 8, eight: 8, nueve: 9, nove: 9, nine: 9, diez: 10, dez: 10, ten: 10, once: 11, onze: 11, eleven: 11, doce: 12, doze: 12, twelve: 12, trece: 13, treze: 13, thirteen: 13, catorce: 14, quatorze: 14, catorze: 14, fourteen: 14, quince: 15, quinze: 15, fifteen: 15, dieciseis: 16, dezesseis: 16, sixteen: 16, diecisiete: 17, dezessete: 17, seventeen: 17, dieciocho: 18, dezoito: 18, eighteen: 18, diecinueve: 19, dezenove: 19, nineteen: 19, veinte: 20, vinte: 20, twenty: 20, veinticinco: 25, treinta: 30, trinta: 30, thirty: 30, cuarenta: 40, quarenta: 40, forty: 40 };
+const VZMT = new Set('metro metros meter meters metre metres m mts mt'.split(' '));
+const vzNum = w => /^\d{1,2}$/.test(w) ? +w : VZN[w] || 0;
 function vzRun() {
   clearTimeout(VZ.tm); const w = vzNorm(VZ.txt).split(' ').filter(Boolean);
   if (w.length < VZ.used) VZ.used = w.length;
@@ -2219,23 +2291,29 @@ function vzRun() {
   if (VZ.talk) return;
   const ops = []; let other = 0;
   for (let i = 0; i < nw.length; i++) {
+    const n = vzNum(nw[i]); if (n && VZMT.has(nw[i + 1])) { ops.push('d' + n); i++; continue; }
+    if (/^\d+m$/.test(nw[i]) && +nw[i].slice(0, -1) < 100) { ops.push('d' + parseInt(nw[i])); continue; }
     const k = VZK[nw[i]]; if (nw[i] === 'line' && nw[i + 1] === 'out') i++;
     if (k) ops.push(k); else if (/\d/.test(nw[i]) || VZNUM.has(nw[i])) return; else if (!VZFILL.has(nw[i])) other++;
   }
   if (!ops.length || other > 2) return;
   if (ops.includes('st')) { vzStop(true); return; }
-  const said = []; let r = null, fin = null, none = false, show = false;
+  const said = []; let r = null, fin = null, none = false, show = false, tag = false;
+  const ZM = { zf: { lo: 'f' }, zm: { lo: 'm', pk: 'c', ps: 'c' }, zb: { lo: 'b' }, zl: { pk: 'i', ps: 'i' }, zr: { pk: 'd', ps: 'd' } };
   for (const k of ops) {
-    if (k === 'lo' || k === 'pk') { if (VZ.c !== k) { VZ.c = k; show = true; } continue; }
+    if (PRECK.includes(k)) { if (VZ.c !== k) { VZ.c = k; show = true; } continue; }
+    if (k[0] === 'd' && /^d\d+$/.test(k)) { precSetTag(VZ.c, k.slice(1)); tag = true; continue; }
+    if (ZM[k]) { const z = ZM[k][VZ.c]; if (z) { precSetTag(VZ.c, undefined, z); tag = true; } continue; }
+    if (k === 'cl') { precSetTag(VZ.c, '', ''); tag = true; continue; }
     if (k === 'sc') { show = true; continue; }
     const x = precMark(VZ.c, k === 'ok' ? 1 : k === 'ko' ? 0 : 'u');
     if (!x) { none = true; continue; }
     r = x; if (x.fin) fin = x.fin; said.push(k === 'ok' ? U('pcOk') : k === 'ko' ? U('pcKo') : U('pcVzUn'));
   }
   if (r) { const last = ops.filter(k => k === 'ok' || k === 'ko').pop(); if (last) beep(last === 'ok' ? 1046 : 392, .12);
-    let t = said.join(', ') + '. ' + vzScore(r); if (fin) t += '. ' + U('pcVzFin') + ' ' + pct([fin.ok, fin.tot]); vzSay(t); return; }
+    const tg = (((day(TODAY).prec || {})[VZ.c]) || {}).cur; let t = (tag ? tagSay(tg) + '. ' : '') + said.join(', ') + '. ' + vzScore(tg ? tagToday(VZ.c) : r); if (fin) t += '. ' + U('pcVzFin') + ' ' + pct([fin.ok, fin.tot]); vzSay(t); return; }
   if (none) { beep(330, .2); vzSay(U('pcVzNo')); return; }
-  if (show) { const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY); vzSay(vzName(VZ.c) + '. ' + vzScore(vzToday(VZ.c))); }
+  if (show || tag) { const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY); const tg = (((day(TODAY).prec || {})[VZ.c]) || {}).cur; vzSay((show ? vzName(VZ.c) + '. ' : '') + (tag || tg ? tagSay(tg) + '. ' : '') + vzScore(vzTag(VZ.c))); }
 }
 function vzText(t) { VZ.txt = t || ''; clearTimeout(VZ.tm); VZ.tm = setTimeout(vzRun, 650); }
 function vzEnd() {
@@ -2271,20 +2349,20 @@ function vzStop(spoken) {
   VZ.on = false; clearTimeout(VZ.tm); const r = VZ.rec; VZ.rec = null; if (r) try { r.stop(); } catch (e) {}
   vzAwake(false);
   const el = $('#prec'); if (el) el.innerHTML = precHTML(TODAY);
-  if (spoken) { const a = vzToday('lo'), b = vzToday('pk'); vzSay(U('pcVzOff') + (a.tot ? '. ' + vzName('lo') + ' ' + vzScore(a) : '') + (b.tot ? '. ' + vzName('pk') + ' ' + vzScore(b) : '')); }
+  if (spoken) vzSay(U('pcVzOff') + PRECK.map(c => { const a = vzToday(c); return a.tot ? '. ' + vzName(c) + ' ' + vzScore(a) : ''; }).join(''));
 }
 function vzHTML() {
   if (!vzCan()) return '';
-  if (!VZ.on) return `<button class="btn vzb" data-vz="">🎙️ ${U('pcVz')}</button><p class="mini vzx">${U('pcVzTx')}</p>`;
+  if (!VZ.on) return `<button class="btn vzb" data-vz="">🎙️ ${U('pcVz')}</button><p class="mini vzx">${U('pcVzTx')} ${U('pcVzTx2')}</p>`;
   return `<div class="vzon" role="status"><div class="vzt"><span class="vzdot" aria-hidden="true"></span><b>${U('pcVzL')}</b><span class="vzsc">${(r => `${r.ok}/${r.tot}`)(vzToday(VZ.c))}</span><button class="btn sm" data-vz="">${U('pcVzStop')}</button></div>
-  <div class="seg vzc">${PRECK.map(c => `<button data-vz="${c}" aria-pressed="${VZ.c === c}">${vzName(c)}</button>`).join('')}</div>
-  <p class="vzh" id="vzh">${VZ.heard ? '“' + esc(VZ.heard) + '”' : U('pcVzWait')}</p><p class="mini">${U('pcVzTx')}</p></div>`;
+  <div class="seg vzc">${precRows().show.map(c => `<button data-vz="${c}" aria-pressed="${VZ.c === c}">${vzName(c)}</button>`).join('')}</div>
+  <p class="vzh" id="vzh">${VZ.heard ? '“' + esc(VZ.heard) + '”' : U('pcVzWait')}</p><p class="mini">${U('pcVzTx')} ${U('pcVzTx2')}</p></div>`;
 }
 function precTeamHTML() {
   if (SPEC() || !TEAM || !TEAM.length) return '';
-  const from = addDays(TODAY, -29), ls = TEAM.map(p => ({ p, s: precSum(p.days, from, TODAY) })).filter(x => x.s.lo[1] || x.s.pk[1]);
+  const from = addDays(TODAY, -29), ls = TEAM.map(p => ({ p, s: precSum(p.days, from, TODAY) })).filter(x => PRECK.some(c => x.s[c][1]));
   if (!ls.length) return '';
-  return `<details class="card rk"><summary><span>🎯 <b>${U('pcT')}</b></span><small>${U('pcTeam')}</small></summary><ul>${ls.map(x => `<li><b>${esc(x.p.name || '–')}</b> <small>${x.s.lo[1] ? `${U('pcLo')} ${x.s.lo[0]}/${x.s.lo[1]} (${pct(x.s.lo)})` : ''}${x.s.lo[1] && x.s.pk[1] ? ' · ' : ''}${x.s.pk[1] ? `${U('pcPk')} ${x.s.pk[0]}/${x.s.pk[1]} (${pct(x.s.pk)})` : ''}</small></li>`).join('')}</ul></details>`;
+  return `<details class="card rk"><summary><span>🎯 <b>${U('pcT')}</b></span><small>${U('pcTeam')}</small></summary><ul>${ls.map(x => `<li><b>${esc(x.p.name || '–')}</b> <small>${PRECK.filter(c => x.s[c][1]).map(c => `${precLab(c)} ${x.s[c][0]}/${x.s[c][1]} (${pct(x.s[c])})`).join(' · ')}</small></li>`).join('')}</ul></details>`;
 }
 function hrHTML(D) {
   const hr = D.hr || {};
