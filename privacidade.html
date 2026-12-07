@@ -1,64 +1,206 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CURDA Gym · Política de privacidad</title>
+<meta name="robots" content="noindex">
 <style>
 body{margin:0;background:#1c1414;color:#f3ece4;font:16px/1.55 system-ui,-apple-system,sans-serif}
 main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 6px;color:#fac413}
-nav a,a{color:#fac413}nav{margin:8px 0 20px}nav a{margin-right:14px}
-.d{color:#b9aca0;font-size:14px}section{border-top:1px solid #3a2e2e;margin-top:30px;padding-top:6px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:20px;margin:0 0 6px}h3{font-size:17px;margin:24px 0 6px;color:#fac413}
+a{color:#fac413}nav{margin:8px 0 20px}nav a{margin-right:14px;display:inline-block;padding:6px 0}
+ul{padding-left:20px}li{margin:4px 0}
+.d{color:#b9aca0;font-size:14px}section{border-top:1px solid #3a2e2e;margin-top:30px;padding-top:16px}
 </style>
 </head>
 <body>
 <main>
 <h1>CURDA Gym</h1>
-<p class="d">Última actualización: 5 de diciembre de 2026</p>
+<p class="d">Última actualización / Última atualização / Last updated: 2026-12-07</p>
 <nav><a href="#es">Español</a><a href="#pt">Português</a><a href="#en">English</a></nav>
 
-<section id="es">
-<h1>Política de privacidad</h1>
-<p>CURDA Gym es la app de entrenamiento del plantel del CURDA. La usan jugadores y la comisión técnica (entrenadores, nutricionista y kinesiólogo).</p>
-<h2>Qué datos guardamos</h2>
-<p>Tu e-mail y contraseña (la contraseña se guarda cifrada). Tu perfil: nombre, puesto y plan. Lo que cargás en la app: cargas, repeticiones, esfuerzo percibido, minutos, notas, bienestar, dolor, post partido y vendajes. Lo que carga la comisión sobre vos: evaluaciones de composición corporal, objetivos, plan nutricional, estado físico y lesiones, y comentarios del entrenador.</p>
-<h2>Para qué</h2>
-<p>Solo para planificar y seguir tu entrenamiento, tu recuperación y tu nutrición dentro del club. No hay publicidad, no vendemos datos y no usamos rastreadores ni analítica de terceros.</p>
-<h2>Quién los ve</h2>
-<p>Vos y la comisión técnica del CURDA. El resto del plantel solo ve lo que la comisión publica para todos (convocatoria, agenda de la semana y avisos).</p>
-<h2>Dónde se guardan</h2>
-<p>En Supabase (base de datos y archivos), con acceso cifrado. El sitio se sirve desde GitHub Pages.</p>
-<h2>Cuánto tiempo</h2>
+<section id="es" lang="es">
+<h2>Política de privacidad</h2>
+<p>CURDA Gym es la app del plantel del CURDA, club de rugby de Asunción (Paraguay). La usan los jugadores y la comisión técnica (entrenadores, nutricionista y kinesiólogo). Esta política vale para la app de iPhone, la de Android y la versión web.</p>
+
+<h3>Qué datos guardamos</h3>
+<ul>
+<li><b>Cuenta:</b> tu e-mail y tu contraseña (la contraseña se guarda cifrada; nadie la puede leer).</li>
+<li><b>Perfil:</b> nombre, puestos, plan elegido, idioma, cargas máximas, récords y vendajes.</li>
+<li><b>Entrenos:</b> series, kilos, repeticiones, notas, esfuerzo de la sesión (RPE), minutos, bienestar (sueño, dolor muscular, cansancio, ánimo), pulsaciones media y máxima, y el post partido (minutos, esfuerzo, cómo te sentís, dolor, regenerativo).</li>
+<li><b>DIPs:</b> cada lanzamiento como bien o mal (1 o 0), con distancia y zona.</li>
+<li><b>Nutrición:</b> plan nutricional, informes (PDF o fotos), evaluaciones de composición corporal (peso, masa adiposa, % de grasa, masa muscular, pliegues) y metas.</li>
+<li><b>Lo que carga la comisión sobre vos:</b> estado físico y lesiones (disponible, limitado o lesionado, restricciones e historial), tolerancia al dolor, comentarios del entrenador y tus puestos para la convocatoria.</li>
+</ul>
+
+<h3>Para qué</h3>
+<p>Solo para planificar y seguir tu entrenamiento, tu recuperación y tu nutrición dentro del club. No hay publicidad, no vendemos datos, no hacemos perfiles para marketing y no usamos rastreadores ni analítica de terceros.</p>
+
+<h3>Quién los ve</h3>
+<p>Vos y la comisión técnica del CURDA. El resto del plantel solo ve lo que la comisión publica para todos: la convocatoria (con los nombres de los convocados), la agenda de la semana y los avisos del mural. La comisión puede descargar una copia de seguridad de los datos del club; esa copia queda con el administrador de la app.</p>
+
+<h3>Dónde se guardan</h3>
+<p>En Supabase (base de datos, cuentas y archivos), que trabaja como proveedor del club y guarda los datos en servidores de Amazon Web Services en Estados Unidos. La conexión entre la app y Supabase va siempre cifrada (HTTPS). Para que la app funcione sin internet, una copia de tus datos queda también en tu teléfono hasta que se sincroniza.</p>
+
+<h3>Salud (Apple Health) y Health Connect</h3>
+<ul>
+<li>Es opcional. La app solo lee cuando tocás «Traer del reloj», y ahí te pide permiso. Lee los entrenos del día: duración, pulsaciones media y máxima y calorías. No lee nada en segundo plano.</li>
+<li>Vos confirmás los números. Solo se guarda lo que confirmás (pulsaciones y minutos), junto con tu entreno.</li>
+<li>Guardar en Salud o Health Connect también es opcional: solo si activás «Guardar en Salud» en el Perfil. Ahí la app guarda tus entrenos de fuerza, tus partidos y, desde Nutrición, tu peso y % de grasa. Nunca borra ni cambia nada de lo que ya está.</li>
+<li>Los datos de Salud y Health Connect no se venden, no se usan para publicidad ni marketing, no se comparten con terceros y no se guardan en iCloud. Solo sirven para tu entrenamiento en el club.</li>
+<li>El uso de la información recibida de Health Connect cumple la Política de permisos de Health Connect, incluidos los requisitos de Uso Limitado.</li>
+<li>Podés quitar el permiso cuando quieras en Ajustes &gt; Salud (iPhone) o en Health Connect (Android).</li>
+</ul>
+
+<h3>Micrófono y reconocimiento de voz</h3>
+<p>Solo en DIPs, mientras tocás «Marcar hablando». La voz se pasa a texto en el teléfono cuando el teléfono lo permite; si no, lo hace el servicio de reconocimiento de voz del sistema (Apple o Google). El audio nunca se graba, nunca se guarda y nunca llega a nuestros servidores. Solo guardamos el resultado: bien (1) o mal (0).</p>
+
+<h3>Cámara y fotos</h3>
+<p>Solo para subir tu plan nutricional o el informe, y para leer las pulsaciones de una captura del resumen de tu reloj. La lectura de la captura (OCR) se hace en el teléfono y la foto no se sube. Las fotos del plan nutricional sí se guardan, porque las ve la comisión.</p>
+
+<h3>Plan individual con Claude</h3>
+<p>Para cargar tu plan individual, la app arma un texto que vos copiás y pegás en Claude (de Anthropic) por tu cuenta. La app no manda nada a Claude ni a ningún otro servicio de inteligencia artificial. Lo que pegues ahí queda bajo la política de privacidad de ese servicio.</p>
+
+<h3>Notificaciones y Face ID</h3>
+<p>Los recordatorios y los avisos del cronómetro son notificaciones locales: las programa tu teléfono y no pasan por ningún servidor. Si usás Face ID o huella, el teléfono es el que la verifica; la app no ve tu cara ni tu huella. Tus datos para entrar quedan guardados en el llavero del teléfono.</p>
+
+<h3>Cuánto tiempo</h3>
 <p>Mientras tengas cuenta. Si la eliminás, se borran tus datos.</p>
-<h2>Eliminar tu cuenta</h2>
-<p>En la app: <b>Perfil &gt; Eliminar mi cuenta</b>. Se borran tu cuenta, tus registros y tus archivos. Lo que creaste para todo el equipo (por ejemplo una convocatoria) queda en el club.</p>
-<h2>Contacto</h2>
+
+<h3 id="eliminar">Eliminar tu cuenta</h3>
+<p>En la app: <b>Perfil &gt; Eliminar mi cuenta</b>. Se borran al momento tu cuenta, tu perfil, tus entrenos, tu bienestar, tu post partido, tus DIPs, tu nutrición y composición, tu estado del kine, los comentarios sobre vos y tus archivos. Lo que creaste para todo el equipo (por ejemplo una convocatoria o un aviso) queda en el club, y tu nombre puede seguir en convocatorias pasadas. Lo que hayas guardado en Salud o Health Connect queda en tu teléfono y lo borrás desde ahí. Si no podés entrar a la app, pedí la eliminación por e-mail a drfabiosilva@icloud.com desde el e-mail de tu cuenta.</p>
+
+<h3>Menores de edad</h3>
+<p>Si sos menor de edad, usá la app con permiso de tus padres o tutores.</p>
+
+<h3>Cambios</h3>
+<p>Si cambiamos esta política, actualizamos la fecha de arriba y avisamos en el mural de la app.</p>
+
+<h3>Contacto</h3>
 <p>Para dudas o pedidos sobre tus datos, escribí al desarrollador de la app y jugador del CURDA: <a href="mailto:drfabiosilva@icloud.com">drfabiosilva@icloud.com</a>.</p>
 </section>
 
-<section id="pt">
-<h1>Política de privacidade</h1>
-<p>CURDA Gym é o app de treino do elenco do CURDA, usado pelos jogadores e pela comissão técnica (treinadores, nutricionista e fisioterapeuta).</p>
-<h2>Que dados guardamos</h2>
-<p>Seu e-mail e senha (a senha fica criptografada). Seu perfil: nome, posição e plano. O que você lança no app: cargas, repetições, esforço percebido, minutos, notas, bem-estar, dor, pós-jogo e bandagens. O que a comissão lança sobre você: composição corporal, metas, plano nutricional, estado físico e lesões, e comentários do treinador.</p>
-<h2>Para quê</h2>
-<p>Só para planejar e acompanhar seu treino, recuperação e nutrição no clube. Sem anúncios, sem venda de dados, sem rastreadores ou análise de terceiros.</p>
-<h2>Quem vê</h2>
-<p>Você e a comissão técnica do CURDA. O resto do elenco só vê o que a comissão publica para todos (convocação, agenda da semana e avisos).</p>
-<h2>Onde ficam</h2>
-<p>No Supabase (banco de dados e arquivos), com acesso criptografado. O site é servido pelo GitHub Pages.</p>
-<h2>Por quanto tempo</h2>
+<section id="pt" lang="pt">
+<h2>Política de privacidade</h2>
+<p>O CURDA Gym é o app do elenco do CURDA, clube de rugby de Assunção (Paraguai). Quem usa são os jogadores e a comissão técnica (treinadores, nutricionista e fisioterapeuta). Esta política vale para o app de iPhone, o de Android e a versão web.</p>
+
+<h3>Que dados guardamos</h3>
+<ul>
+<li><b>Conta:</b> seu e-mail e sua senha (a senha fica criptografada; ninguém consegue ler).</li>
+<li><b>Perfil:</b> nome, posições, plano escolhido, idioma, cargas máximas, recordes e bandagens.</li>
+<li><b>Treinos:</b> séries, quilos, repetições, notas, esforço da sessão (RPE), minutos, bem-estar (sono, dor muscular, cansaço, ânimo), batimentos médio e máximo, e o pós-jogo (minutos, esforço, como se sente, dor, regenerativo).</li>
+<li><b>DIPs:</b> cada lançamento como certo ou errado (1 ou 0), com distância e zona.</li>
+<li><b>Nutrição:</b> plano nutricional, relatórios (PDF ou fotos), avaliações de composição corporal (peso, massa adiposa, % de gordura, massa muscular, dobras) e metas.</li>
+<li><b>O que a comissão lança sobre você:</b> estado físico e lesões (disponível, limitado ou lesionado, restrições e histórico), tolerância à dor, comentários do treinador e suas posições para a convocação.</li>
+</ul>
+
+<h3>Para quê</h3>
+<p>Só para planejar e acompanhar seu treino, sua recuperação e sua nutrição no clube. Sem anúncios, sem venda de dados, sem perfis para marketing e sem rastreadores ou análise de terceiros.</p>
+
+<h3>Quem vê</h3>
+<p>Você e a comissão técnica do CURDA. O resto do elenco só vê o que a comissão publica para todos: a convocação (com os nomes dos convocados), a agenda da semana e os avisos do mural. A comissão pode baixar uma cópia de segurança dos dados do clube; essa cópia fica com o administrador do app.</p>
+
+<h3>Onde ficam</h3>
+<p>No Supabase (banco de dados, contas e arquivos), que trabalha como fornecedor do clube e guarda os dados em servidores da Amazon Web Services nos Estados Unidos. A conexão entre o app e o Supabase é sempre criptografada (HTTPS). Para o app funcionar sem internet, uma cópia dos seus dados fica também no seu celular até sincronizar.</p>
+
+<h3>Saúde (Apple Health) e Health Connect</h3>
+<ul>
+<li>É opcional. O app só lê quando você toca em «Trazer do relógio», e aí pede permissão. Lê os treinos do dia: duração, batimentos médio e máximo e calorias. Não lê nada em segundo plano.</li>
+<li>Você confirma os números. Só fica guardado o que você confirma (batimentos e minutos), junto com seu treino.</li>
+<li>Salvar no Saúde ou no Health Connect também é opcional: só se você ligar «Salvar no Saúde» no Perfil. Aí o app salva seus treinos de força, seus jogos e, pela Nutrição, seu peso e % de gordura. Nunca apaga nem muda nada do que já está lá.</li>
+<li>Os dados do Saúde e do Health Connect não são vendidos, não são usados para anúncios nem marketing, não são compartilhados com terceiros e não são guardados no iCloud. Só servem para o seu treino no clube.</li>
+<li>O uso das informações recebidas do Health Connect segue a Política de permissões do Health Connect, incluindo os requisitos de Uso Limitado.</li>
+<li>Você pode tirar a permissão quando quiser em Ajustes &gt; Saúde (iPhone) ou no Health Connect (Android).</li>
+</ul>
+
+<h3>Microfone e reconhecimento de voz</h3>
+<p>Só no DIPs, enquanto você toca em «Marcar falando». A voz vira texto no celular quando o celular permite; se não, quem faz é o serviço de reconhecimento de voz do sistema (Apple ou Google). O áudio nunca é gravado, nunca é guardado e nunca chega aos nossos servidores. Só guardamos o resultado: certo (1) ou errado (0).</p>
+
+<h3>Câmera e fotos</h3>
+<p>Só para enviar seu plano nutricional ou o relatório, e para ler os batimentos de um print do resumo do seu relógio. A leitura do print (OCR) é feita no celular e a foto não é enviada. As fotos do plano nutricional ficam guardadas, porque a comissão vê.</p>
+
+<h3>Plano individual com o Claude</h3>
+<p>Para carregar seu plano individual, o app monta um texto que você copia e cola no Claude (da Anthropic) por conta própria. O app não manda nada ao Claude nem a nenhum outro serviço de inteligência artificial. O que você colar lá fica sob a política de privacidade desse serviço.</p>
+
+<h3>Notificações e Face ID</h3>
+<p>Os lembretes e os avisos do cronômetro são notificações locais: o seu celular agenda e elas não passam por nenhum servidor. Se você usa Face ID ou digital, quem confere é o celular; o app não vê seu rosto nem sua digital. Seus dados de acesso ficam guardados no chaveiro do celular.</p>
+
+<h3>Por quanto tempo</h3>
 <p>Enquanto você tiver conta. Se apagar a conta, seus dados são apagados.</p>
-<h2>Apagar sua conta</h2>
-<p>No app: <b>Perfil &gt; Apagar minha conta</b>. Apaga sua conta, seus registros e seus arquivos. O que você criou para o time todo (uma convocação, por exemplo) fica com o clube.</p>
-<h2>Contato</h2>
+
+<h3>Apagar sua conta</h3>
+<p>No app: <b>Perfil &gt; Apagar minha conta</b>. Na hora são apagados sua conta, seu perfil, seus treinos, seu bem-estar, seu pós-jogo, seus DIPs, sua nutrição e composição, seu estado no fisioterapeuta, os comentários sobre você e seus arquivos. O que você criou para o time todo (uma convocação ou um aviso, por exemplo) fica com o clube, e seu nome pode continuar em convocações passadas. O que você salvou no Saúde ou no Health Connect fica no seu celular e você apaga por lá. Se não conseguir entrar no app, peça a exclusão por e-mail para drfabiosilva@icloud.com usando o e-mail da sua conta.</p>
+
+<h3>Menores de idade</h3>
+<p>Se você é menor de idade, use o app com permissão dos seus pais ou responsáveis.</p>
+
+<h3>Mudanças</h3>
+<p>Se mudarmos esta política, atualizamos a data lá em cima e avisamos no mural do app.</p>
+
+<h3>Contato</h3>
 <p>Dúvidas ou pedidos sobre seus dados: escreva para o desenvolvedor do app e jogador do CURDA: <a href="mailto:drfabiosilva@icloud.com">drfabiosilva@icloud.com</a>.</p>
 </section>
 
-<section id="en">
-<h1>Privacy policy</h1>
-<p>CURDA Gym is the training app of the CURDA squad, used by players and coaching staff. We store your email, an encrypted password, your profile, the training and wellness data you log (loads, reps, perceived effort, pain, post-match, taping) and what staff log about you (body composition, goals, nutrition plan, injury status, coach comments). Data is used only to plan and follow your training inside the club. No ads, no data sales, no third-party tracking. Only you and the coaching staff see your data; the whole squad sees only what staff publish for everyone. Data is stored on Supabase and the site is served by GitHub Pages. You can delete your account and data anytime in the app: <b>Profile &gt; Delete my account</b>. Questions: contact the app developer and CURDA player at <a href="mailto:drfabiosilva@icloud.com">drfabiosilva@icloud.com</a>.</p>
+<section id="en" lang="en">
+<h2>Privacy policy</h2>
+<p>CURDA Gym is the squad app of CURDA, a rugby club in Asunción (Paraguay). Players and coaching staff (coaches, nutritionist and physio) use it. This policy covers the iPhone app, the Android app and the web version.</p>
+
+<h3>What we store</h3>
+<ul>
+<li><b>Account:</b> your email and password (the password is stored encrypted; nobody can read it).</li>
+<li><b>Profile:</b> name, positions, chosen plan, language, max lifts, records and taping.</li>
+<li><b>Training:</b> sets, weights, reps, notes, session effort (RPE), minutes, wellness (sleep, muscle soreness, fatigue, mood), average and maximum heart rate, and post-match data (minutes, effort, how you feel, pain, recovery session).</li>
+<li><b>DIPs:</b> each throw or kick as good or miss (1 or 0), with distance and zone.</li>
+<li><b>Nutrition:</b> nutrition plan, reports (PDF or photos), body composition assessments (weight, fat mass, body fat %, muscle mass, skinfolds) and goals.</li>
+<li><b>What staff log about you:</b> fitness and injury status (available, limited or injured, restrictions and history), pain tolerance, coach comments and your positions for team selection.</li>
+</ul>
+
+<h3>Why</h3>
+<p>Only to plan and follow your training, recovery and nutrition inside the club. No ads, no data sales, no marketing profiles, no third-party trackers or analytics.</p>
+
+<h3>Who sees it</h3>
+<p>You and the CURDA coaching staff. The rest of the squad only sees what staff publish for everyone: the team selection (with the names of selected players), the weekly schedule and notice board posts. Staff can download a backup of the club's data; that backup stays with the app administrator.</p>
+
+<h3>Where it is stored</h3>
+<p>On Supabase (database, accounts and files), which works as the club's service provider and stores the data on Amazon Web Services servers in the United States. The connection between the app and Supabase is always encrypted (HTTPS). So the app works offline, a copy of your data also stays on your phone until it syncs.</p>
+
+<h3>Apple Health and Health Connect</h3>
+<ul>
+<li>It is optional. The app only reads when you tap "Bring from watch", and asks for permission then. It reads today's workouts: duration, average and maximum heart rate and calories. It reads nothing in the background.</li>
+<li>You confirm the numbers. Only what you confirm (heart rate and minutes) is saved, with your training log.</li>
+<li>Writing to Health or Health Connect is optional too: only if you turn on "Save to Health" in your Profile. Then the app saves your strength workouts, your matches and, from Nutrition, your weight and body fat %. It never deletes or changes anything already there.</li>
+<li>Health and Health Connect data is not sold, not used for advertising or marketing, not shared with third parties and not stored in iCloud. It is only used for your training at the club.</li>
+<li>The use of information received from Health Connect will adhere to the Health Connect Permissions policy, including the Limited Use requirements.</li>
+<li>You can remove the permission at any time in Settings &gt; Health (iPhone) or in Health Connect (Android).</li>
+</ul>
+
+<h3>Microphone and speech recognition</h3>
+<p>Only in DIPs, while you tap "Log by voice". Speech is turned into text on the phone when the phone supports it; otherwise the system speech recognition service (Apple or Google) does it. Audio is never recorded, never stored and never reaches our servers. We only save the result: good (1) or miss (0).</p>
+
+<h3>Camera and photos</h3>
+<p>Only to upload your nutrition plan or report, and to read heart rate from a screenshot of your watch summary. The screenshot is read (OCR) on the phone and the photo is not uploaded. Nutrition plan photos are stored, because staff see them.</p>
+
+<h3>Individual plan with Claude</h3>
+<p>To load your individual plan, the app builds a text that you copy and paste into Claude (by Anthropic) yourself. The app does not send anything to Claude or to any other AI service. What you paste there falls under that service's privacy policy.</p>
+
+<h3>Notifications and Face ID</h3>
+<p>Reminders and timer alerts are local notifications: your phone schedules them and they do not go through any server. If you use Face ID or fingerprint, the phone checks it; the app never sees your face or fingerprint. Your sign-in details are kept in the phone's keychain.</p>
+
+<h3>How long</h3>
+<p>As long as you have an account. If you delete it, your data is deleted.</p>
+
+<h3>Delete your account</h3>
+<p>In the app: <b>Profile &gt; Delete my account</b>. It deletes right away your account, profile, training logs, wellness, post-match data, DIPs, nutrition and body composition, injury status, comments about you and your files. What you created for the whole team (a team selection or a notice, for example) stays with the club, and your name may remain in past team selections. Anything you saved to Health or Health Connect stays on your phone and you delete it there. If you cannot sign in, ask for deletion by email at drfabiosilva@icloud.com from your account's email address.</p>
+
+<h3>Minors</h3>
+<p>If you are a minor, use the app with permission from your parents or guardians.</p>
+
+<h3>Changes</h3>
+<p>If we change this policy, we update the date at the top and post a notice on the app's notice board.</p>
+
+<h3>Contact</h3>
+<p>Questions or requests about your data: write to the app developer and CURDA player at <a href="mailto:drfabiosilva@icloud.com">drfabiosilva@icloud.com</a>.</p>
 </section>
 </main>
 </body>
