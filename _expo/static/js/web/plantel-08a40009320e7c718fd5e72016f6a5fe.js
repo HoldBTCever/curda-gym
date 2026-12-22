@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return f}});var t=r(d[0]),n=r(d[1]),u=r(d[2]),c=r(d[3]),s=r(d[4]);function f(){return'kine'===(0,t.plantelKind)((0,n.useAuth)().access)?(0,s.jsx)(u.KineView,{}):(0,s.jsx)(c.NutriView,{})}},768,[787,788,1019,1020,6]);
